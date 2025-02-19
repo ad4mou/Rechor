@@ -1,12 +1,14 @@
-package ch.epfl.rechor.journey;
+package ch.epfl.journey;
 
+import ch.epfl.rechor.journey.Journey;
+import ch.epfl.rechor.journey.Stop;
+import ch.epfl.rechor.journey.Vehicle;
 import org.junit.jupiter.api.Test;
 
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.Month;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;

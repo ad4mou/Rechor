@@ -1,5 +1,6 @@
-package ch.epfl.rechor.journey;
+package ch.epfl.journey;
 
+import ch.epfl.rechor.journey.Stop;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

@@ -1,5 +1,6 @@
-package ch.epfl.rechor.journey;
+package ch.epfl.journey;
 
+import ch.epfl.rechor.journey.Vehicle;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
