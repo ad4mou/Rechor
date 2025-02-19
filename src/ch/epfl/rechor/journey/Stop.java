@@ -1,11 +1,14 @@
 package ch.epfl.rechor.journey;
 
-public record Stop(String name, String plateformName, double lg, double lat) {
+import ch.epfl.rechor.Preconditions;
+
+public record Stop(String name, String plateformName, double longitude, double latitude) {
 
 
     public Stop {
-        if ((lg >= -180 && lg <= 180 )|| (lat >= -90 && lat<= 90) )
-            throw new IllegalArgumentException();
-        if (name==null)
-            throw new  NullPointerException();
-    }}
+        Preconditions.checkArgument((longitude >= -180 && longitude <= 180 )|| (latitude >= -90 && latitude<= 90));
+        Preconditions.checkArgument(plateformName != null);
+        Preconditions.checkArgument(name != null);
+    }
+
+}
