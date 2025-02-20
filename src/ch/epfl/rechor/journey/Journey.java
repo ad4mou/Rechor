@@ -9,19 +9,95 @@ import java.util.List;
 import java.util.Objects;
 
 public record Journey(List<Leg> legs) {
+
+    public sealed interface Leg {
+        Stop depStop();
+        LocalDateTime depTime();
+        Stop arrStop();
+        LocalDateTime arrTime();
+        List<IntermediateStop> intermediateStops();
+        default Duration duration() {
+            return Duration.between(depTime(), arrTime());
+        }
+
+        //To know if a Leg is Transport of Foot
+        boolean legType();
+
+
+        public record IntermediateStop(Stop stop, LocalDateTime arrTime, LocalDateTime depTime) {
+            public IntermediateStop {
+                Objects.requireNonNull(stop);
+                Preconditions.checkArgument(depTime.isBefore(arrTime));
+
+            }
+
+        }
+
+        public record Transport(Stop depStop, LocalDateTime depTime, Stop arrStop, LocalDateTime arrTime, List<IntermediateStop>
+                intermediateStops, Vehicle vehicle, String route, String destination) implements Leg  {
+            public Transport {
+                Objects.requireNonNull(depStop);
+                Objects.requireNonNull(depTime);
+                Objects.requireNonNull(arrStop);
+                Objects.requireNonNull(arrTime);
+                Objects.requireNonNull(vehicle);
+                Objects.requireNonNull(route);
+                Objects.requireNonNull(destination);
+                Preconditions.checkArgument(depTime.isBefore(arrTime));
+
+                intermediateStops = List.copyOf(intermediateStops);
+
+            }
+            @Override
+            public boolean legType() {
+                return true;
+            }
+        }
+
+        public record Foot(Stop depStop, LocalDateTime depTime, Stop arrStop, LocalDateTime arrTime) implements Leg{
+            public Foot {
+                Objects.requireNonNull(depStop);
+                Objects.requireNonNull(depTime);
+                Objects.requireNonNull(arrStop);
+                Objects.requireNonNull(arrTime);
+                Preconditions.checkArgument(!arrTime.isBefore(depTime));
+            }
+            public boolean isTransfer() {
+                return depStop.equals(arrStop);
+            }
+            @Override
+            public boolean legType() {
+                return false;
+            }
+
+            @Override
+            public List<IntermediateStop> intermediateStops() {
+                return Collections.emptyList();
+            }
+
+        }
+    }
+
     public Journey {
         legs = List.copyOf(legs);
         if (legs.size() == 0) throw new IllegalArgumentException();
-        for (int i = 1; i < legs.size() - 1; i++) {
-            if (depTime().isBefore(arrTime())) throw new IllegalArgumentException();
-            if (!arrStop().equals(depStop())) throw new IllegalArgumentException();
-            //if pour verifier que ca alterne jsp pas comment faire
+        for (int i = 1; i < legs.size(); i++) {
+
+            Preconditions.checkArgument((legs.get(i).depTime()).isAfter(legs.get(i-1).arrTime()));
+            Preconditions.checkArgument((legs.get(i).depStop()).equals(legs.get(i-1).arrStop()));
+            //Risque que ca marche pas ici a cause du equals
+
+            if (legs.get(i).legType()) Preconditions.checkArgument(!legs.get(i-1).legType());
+            else Preconditions.checkArgument(legs.get(i-1).legType());
+            //Ca devrait marcher pour check que ca alterne
+
+
         }
 
     }
 
     Stop depStop() {
-       return legs.getFirst().depStop();
+        return legs.getFirst().depStop();
     }
 
     Stop arrStop() {
@@ -37,67 +113,7 @@ public record Journey(List<Leg> legs) {
     }
 
     Duration duration() {
-        return Duration.between(arrTime(), arrTime());
+        return Duration.between(arrTime(), depTime());
     }
 
-
-    public interface Leg {
-        Stop depStop();
-        LocalDateTime depTime();
-        Stop arrStop();
-        LocalDateTime arrTime();
-        List<IntermediateStop> intermediateStops();
-        default Duration duration() {
-            return Duration.between(depTime(), arrTime());
-        }
-
-
-
-        public record IntermediateStop(Stop stop, LocalDateTime arrTime, LocalDateTime depTime){
-            public IntermediateStop {
-                Objects.requireNonNull(stop, "L'arrêt ne peut pas être null.");
-                Objects.requireNonNull(depTime, "L'heure de départ ne peut pas être null.");
-                Objects.requireNonNull(arrTime, "L'heure d'arrive ne peut pas être null.");
-                Preconditions.checkArgument(!arrTime.isBefore(depTime));
-
-            }
-        }
-
-        public record Transport(Stop depStop, LocalDateTime depTime, Stop arrStop, LocalDateTime arrTime, List<IntermediateStop> intermediateStops, Vehicle vehicle, String route, String destination) implements Leg  {
-            public Transport {
-                Objects.requireNonNull(depStop, "L'arrêt de départ ne peut pas être null.");
-                Objects.requireNonNull(depTime, "L'heure de départ ne peut pas être null.");
-                Objects.requireNonNull(arrStop, "L'arrêt d'arrivée ne peut pas être null.");
-                Objects.requireNonNull(arrTime, "L'heure d'arrivée ne peut pas être null.");
-                Objects.requireNonNull(vehicle, "Le véhicule ne peut pas être null.");
-                Objects.requireNonNull(route, "La ligne de transport ne peut pas être null.");
-                Objects.requireNonNull(destination, "La destination ne peut pas être null.");
-                Preconditions.checkArgument(!arrTime.isBefore(depTime));
-
-                intermediateStops = List.copyOf(intermediateStops);
-
-            }
-        }
-
-        public record Foot(Stop depStop, LocalDateTime depTime, Stop arrStop, LocalDateTime arrTime) implements Leg{
-            public Foot {
-                Objects.requireNonNull(depStop, "L'arrêt de départ ne peut pas être null.");
-                Objects.requireNonNull(depTime, "L'heure de départ ne peut pas être null.");
-                Objects.requireNonNull(arrStop, "L'arrêt d'arrivée ne peut pas être null.");
-                Objects.requireNonNull(arrTime, "L'heure d'arrivée ne peut pas être null.");
-                Preconditions.checkArgument(!arrTime.isBefore(depTime));
-            }
-            public boolean isTransfer() {
-                boolean equals = depStop.equals(arrStop);
-                return equals;
-            }
-
-            @Override
-            public List<IntermediateStop> intermediateStops() {
-                return Collections.emptyList();
-            }
-
-            //EST CE QUE CA DOIT IMPLEMENT LEGS ???????
-        }
-    }
 }
