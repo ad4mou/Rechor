@@ -4,6 +4,11 @@ import ch.epfl.rechor.Preconditions;
 
 import java.util.Objects;
 
+/*
+ *	@author:      Adam Damou (391907)
+ *  @author: Sacha Barnave-Gaffney (391280)
+ */
+
 /**
  * class to represent a Transport Stop of a Journey
  * @param name the name of the stop

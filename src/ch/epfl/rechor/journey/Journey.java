@@ -8,6 +8,11 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
+/*
+ *	@author:      Adam Damou (391907)
+ *  @author: Sacha Barnave-Gaffney (391280)
+ */
+
 /**
  * class to represent a journey to go from one place to another.
  * @param legs the different steps taken during the journey

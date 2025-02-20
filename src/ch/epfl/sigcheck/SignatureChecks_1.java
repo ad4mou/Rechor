@@ -9,6 +9,11 @@ import ch.epfl.rechor.journey.Journey;
 import ch.epfl.rechor.journey.Stop;
 import ch.epfl.rechor.journey.Vehicle;
 
+/*
+ *	@author:      Adam Damou (391907)
+ *  @author: Sacha Barnave-Gaffney (391280)
+ */
+
 final class SignatureChecks_1 {
     private SignatureChecks_1() {}
 

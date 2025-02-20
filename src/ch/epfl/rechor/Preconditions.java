@@ -1,5 +1,10 @@
 package ch.epfl.rechor;
 
+/*
+ *	@author:      Adam Damou (391907)
+ *  @author: Sacha Barnave-Gaffney (391280)
+ */
+
 public final class Preconditions{
 
     /**
