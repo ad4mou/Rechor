@@ -24,16 +24,16 @@ public record Journey(List<Leg> legs) {
         boolean legType();
 
 
-        public record IntermediateStop(Stop stop, LocalDateTime arrTime, LocalDateTime depTime) {
+        record IntermediateStop(Stop stop, LocalDateTime arrTime, LocalDateTime depTime) {
             public IntermediateStop {
                 Objects.requireNonNull(stop);
-                Preconditions.checkArgument(depTime.isBefore(arrTime));
+                Preconditions.checkArgument(!depTime.isBefore(arrTime));
 
             }
 
         }
 
-        public record Transport(Stop depStop, LocalDateTime depTime, Stop arrStop, LocalDateTime arrTime, List<IntermediateStop>
+        record Transport(Stop depStop, LocalDateTime depTime, Stop arrStop, LocalDateTime arrTime, List<IntermediateStop>
                 intermediateStops, Vehicle vehicle, String route, String destination) implements Leg  {
             public Transport {
                 Objects.requireNonNull(depStop);
@@ -43,7 +43,7 @@ public record Journey(List<Leg> legs) {
                 Objects.requireNonNull(vehicle);
                 Objects.requireNonNull(route);
                 Objects.requireNonNull(destination);
-                Preconditions.checkArgument(depTime.isBefore(arrTime));
+                Preconditions.checkArgument(!arrTime.isBefore(depTime));
 
                 intermediateStops = List.copyOf(intermediateStops);
 
@@ -54,7 +54,7 @@ public record Journey(List<Leg> legs) {
             }
         }
 
-        public record Foot(Stop depStop, LocalDateTime depTime, Stop arrStop, LocalDateTime arrTime) implements Leg{
+        record Foot(Stop depStop, LocalDateTime depTime, Stop arrStop, LocalDateTime arrTime) implements Leg{
             public Foot {
                 Objects.requireNonNull(depStop);
                 Objects.requireNonNull(depTime);
@@ -63,7 +63,7 @@ public record Journey(List<Leg> legs) {
                 Preconditions.checkArgument(!arrTime.isBefore(depTime));
             }
             public boolean isTransfer() {
-                return depStop.equals(arrStop);
+                return depStop.name().equals(arrStop.name());
             }
             @Override
             public boolean legType() {
@@ -83,7 +83,7 @@ public record Journey(List<Leg> legs) {
         if (legs.size() == 0) throw new IllegalArgumentException();
         for (int i = 1; i < legs.size(); i++) {
 
-            Preconditions.checkArgument((legs.get(i).depTime()).isAfter(legs.get(i-1).arrTime()));
+            Preconditions.checkArgument(!(legs.get(i-1).arrTime()).isAfter(legs.get(i).depTime()));
             Preconditions.checkArgument((legs.get(i).depStop()).equals(legs.get(i-1).arrStop()));
             //Risque que ca marche pas ici a cause du equals
 
@@ -96,24 +96,24 @@ public record Journey(List<Leg> legs) {
 
     }
 
-    Stop depStop() {
+    public Stop depStop() {
         return legs.getFirst().depStop();
     }
 
-    Stop arrStop() {
+    public Stop arrStop() {
         return legs.getLast().arrStop();
     }
 
-    LocalDateTime depTime() {
+    public LocalDateTime depTime() {
         return legs.getFirst().depTime();
     }
 
-    LocalDateTime arrTime() {
+    public LocalDateTime arrTime() {
         return legs.getLast().arrTime();
     }
 
-    Duration duration() {
-        return Duration.between(arrTime(), depTime());
+    public Duration duration() {
+        return Duration.between(depTime(), arrTime());
     }
 
 }

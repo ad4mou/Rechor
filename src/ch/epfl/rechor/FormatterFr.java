@@ -16,20 +16,20 @@ public final class FormatterFr {
 
     private FormatterFr() {}
 
-    String formatDuration(Duration duration){
+    public static String formatDuration(Duration duration){
 
         int hours = ((int)duration.getSeconds())/3600;
         int minutes =(((int)duration.getSeconds()) - hours*3600)/60;
 
         if (hours<1) return minutes+ " min";
-        else return hours+ " h " + minutes + " min";
+        else return hours + " h " + minutes + " min";
     }
 
-    String formatTime(LocalDateTime dateTime){
+    public static String formatTime(LocalDateTime dateTime){
         DateTimeFormatter fmt = new DateTimeFormatterBuilder()
                 .appendValue(ChronoField.HOUR_OF_DAY)
                 .appendLiteral('h')
-                .appendValue(ChronoField.MINUTE_OF_DAY)
+                .appendValue(ChronoField.MINUTE_OF_HOUR,2)
                 .toFormatter();
 
         return fmt.format(dateTime);
@@ -37,7 +37,7 @@ public final class FormatterFr {
 
     }
 
-    String formatPlatformName(Stop stop){
+    public static String formatPlatformName(Stop stop){
         if (stop.platformName() == null || stop.platformName().equals("")) return "";
 
         else if (Character.isDigit(stop.platformName().charAt(0))) {
@@ -48,7 +48,7 @@ public final class FormatterFr {
 
     }
 
-    String formatLeg(Journey.Leg.Foot footLeg){
+    public static String formatLeg(Journey.Leg.Foot footLeg){
 
         if (footLeg.isTransfer()){
             return "changement (" + formatDuration(footLeg.duration()) + ")";
@@ -64,11 +64,29 @@ public final class FormatterFr {
 
     }
 
-    String formatLeg(Journey.Leg.Transport leg){
+    public static String formatLeg(Journey.Leg.Transport leg){
+        StringBuilder fleg = new StringBuilder()
+                .append(formatTime(leg.depTime()))
+                .append(" ")
+                .append(leg.depStop().name());
+                if (leg.depStop().platformName() != null) fleg.append(" ("+formatPlatformName(leg.depStop())+")");
+                fleg.append(" → ")
+                        .append(leg.arrStop().name())
+                        .append(" (arr. ")
+                        .append(formatTime(leg.arrTime()));
+                if (leg.arrStop().platformName() != null) fleg.append(" "+formatPlatformName(leg.arrStop()));
+                fleg.append(")");
+                return fleg.toString();
+
 
     }
 
-    String formatRouteDestination(Journey.Leg.Transport transportLeg){
+    public static String formatRouteDestination(Journey.Leg.Transport transportLeg){
+        StringBuilder fleg = new StringBuilder()
+                .append(transportLeg.route())
+                .append(" Direction ")
+                .append(transportLeg.destination());
+        return fleg.toString();
 
     }
 
