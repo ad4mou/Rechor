@@ -2,6 +2,9 @@ package ch.epfl.rechor.journey;
 
 import java.util.List;
 
+/**
+ * Class to represent a Vehicle(a means of Transport)
+ */
 public enum Vehicle {
     TRAM,
     METRO,
