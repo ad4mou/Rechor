@@ -68,6 +68,8 @@ public final class FormatterFr {
 
     }
 
+
+
     /**
      * @param footLeg is a walk to take another transport
      * @return the footleg type and duration formatted

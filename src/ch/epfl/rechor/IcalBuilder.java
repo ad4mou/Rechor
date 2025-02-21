@@ -6,18 +6,26 @@ package ch.epfl.rechor;
  *  @author: Sacha Barnave-Gaffney (391280)
  */
 
-import java.text.DecimalFormat;
+import java.text.*;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeFormatterBuilder;
+import java.time.temporal.ChronoField;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * class to create Icalendar Events
  */
 public class IcalBuilder {
-    private Component component;
-    private String event;
+    private StringBuilder event;
+    private boolean hasEnded;
+    private List<Component> components;
 
-    public IcalBuilder(Component component){
-        this.component = component;
+    public IcalBuilder(){
+        event = new StringBuilder();
+        components = new ArrayList<>();
+        hasEnded = true;
 
     }
 
@@ -31,51 +39,70 @@ public class IcalBuilder {
 
 
     public IcalBuilder add(Name name, String value){
-        if (value.length()>75){
-            int length = value.length();
-            String[] lines = new String[100];
-            String foldedValue = value.substring(0,75) + "\n";
-            for (int i = 75; i <=length; i+=75){
-                lines[i] = " " + value.substring(i, i+75);
-                foldedValue += lines[i] + "\n";
-            }
-            value = foldedValue;
+        event.append(name);
+        event.append(":");
+        if (value.length()<=75) {
+            event.append(value);
         }
-        event += name + value + "\n";
+        else {
+            event.append(value.substring(0,75));
+            int length = value.length();
+            for (int i = 1; i <= length/75; i += 1) {
+                event.append("\n\r");
+                event.append(" ") ;
+                event.append(value.substring(i*75, Math.min((i+1)*75,length)));
+            }
+        }
         return this;
 
     }
 
     public IcalBuilder add(Name name, LocalDateTime dateTime){
-        float year = dateTime.getYear();
-        float month = dateTime.getMonthValue();
-        float day = dateTime.getDayOfMonth();
-        float hour = dateTime.getHour();
-        float minute = dateTime.getMinute();
-        float second = dateTime.getSecond();
-        float value = (year);
-        DecimalFormat l = new DecimalFormat("####");
-        DecimalFormat d = new DecimalFormat("##");
-        float t = Float.valueOf(l.format(year))+Float.valueOf(d.format(month))+Float.valueOf(d.format(day))
-                +Float.valueOf(d.format(hour))+Float.valueOf(d.format(minute))+Float.valueOf(d.format(second));
-
-
-        event += name + t +"\n";
-
-
-
-
+        DateTimeFormatter formatter = new DateTimeFormatterBuilder()
+                .appendValue(ChronoField.YEAR_OF_ERA,4)
+                .appendValue(ChronoField.MONTH_OF_YEAR,2)
+                .appendValue(ChronoField.DAY_OF_MONTH,2)
+                .appendLiteral("T")
+                .appendValue(ChronoField.HOUR_OF_DAY,2)
+                .appendValue(ChronoField.MINUTE_OF_HOUR,2)
+                .appendValue(ChronoField.SECOND_OF_MINUTE,2)
+                .toFormatter();
+        event.append(name)
+                .append(":")
+                .append(formatter.format(dateTime))
+                .append("\n\r");
         return this;
     }
 
     public IcalBuilder begin(Component component){
-
+        hasEnded = false;
+        event.append("BEGIN");
+        event.append(":");
+        event.append(component);
+        event.append("\n\r");
+        components.add(component);
+        return this;
     }
 
     public IcalBuilder end(){
+        if (components.isEmpty()) throw new IllegalArgumentException();
 
+        else if (!hasEnded) {
+            hasEnded = true;
+            event.append("END");
+            event.append(":");
+            event.append(components.get(0));
+            components.removeFirst();
+            event.append("\n\r");
+        }
+        return this;
     }
-    public String build(){
 
+
+
+
+    public String build(){
+        if (!hasEnded) throw new IllegalArgumentException();
+        return event.toString();
     }
 }
