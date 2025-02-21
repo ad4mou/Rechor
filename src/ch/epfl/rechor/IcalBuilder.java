@@ -6,6 +6,7 @@ package ch.epfl.rechor;
  *  @author: Sacha Barnave-Gaffney (391280)
  */
 
+import java.text.DecimalFormat;
 import java.time.LocalDateTime;
 
 /**
@@ -46,9 +47,22 @@ public class IcalBuilder {
     }
 
     public IcalBuilder add(Name name, LocalDateTime dateTime){
-        int year = dateTime.getYear();
-        event += name;
-        //galere
+        float year = dateTime.getYear();
+        float month = dateTime.getMonthValue();
+        float day = dateTime.getDayOfMonth();
+        float hour = dateTime.getHour();
+        float minute = dateTime.getMinute();
+        float second = dateTime.getSecond();
+        float value = (year);
+        DecimalFormat l = new DecimalFormat("####");
+        DecimalFormat d = new DecimalFormat("##");
+        float t = Float.valueOf(l.format(year))+Float.valueOf(d.format(month))+Float.valueOf(d.format(day))
+                +Float.valueOf(d.format(hour))+Float.valueOf(d.format(minute))+Float.valueOf(d.format(second));
+
+
+        event += name + t +"\n";
+
+
 
 
         return this;
