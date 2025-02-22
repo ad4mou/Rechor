@@ -17,7 +17,7 @@ public class JourneyIcalConverter {
     private JourneyIcalConverter(){}
 
 
-    public String toIcalendar(Journey journey){
+    public static String toIcalendar(Journey journey){
         IcalBuilder trip = new IcalBuilder();
         trip.begin(IcalBuilder.Component.VCALENDAR);
         trip.add(IcalBuilder.Name.VERSION, "2.0");

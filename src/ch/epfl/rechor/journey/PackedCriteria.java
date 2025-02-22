@@ -67,13 +67,29 @@ public class PackedCriteria {
     }
 
     public static long withoutDepMins(long criteria){
-        //jsp cmt faire
-        return 0;
+        long minus1 = (long) -1 >>> 13;
+        return criteria & minus1;
+    }
+
+    public static long withDepMins(long criteria, int depMins1){
+        return criteria & ((long) depMins1<<51);
+    }
+
+    public static long withAdditionalChange(long criteria){
+        return criteria + (1 << 32);
+
+    }
+
+    public static long withPayload(long criteria, int payload1){
+        long criteria1 = criteria >> 32;
+        long criteria2 = criteria << 32;
+        return criteria2 | payload1;
     }
 
 
 
-    
+
+
 
 
 
