@@ -1,8 +1,5 @@
-package ch.epfl.journey;
+package ch.epfl.rechor.journey;
 
-import ch.epfl.rechor.journey.Journey;
-import ch.epfl.rechor.journey.Stop;
-import ch.epfl.rechor.journey.Vehicle;
 import org.junit.jupiter.api.Test;
 
 import java.time.Duration;

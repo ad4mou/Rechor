@@ -72,7 +72,7 @@ public class PackedCriteria {
     }
 
     public static long withDepMins(long criteria, int depMins1){
-        return criteria & ((long) depMins1<<51);
+        return criteria | ((long) depMins1<<51);
     }
 
     public static long withAdditionalChange(long criteria){
@@ -81,8 +81,8 @@ public class PackedCriteria {
     }
 
     public static long withPayload(long criteria, int payload1){
-        long criteria1 = criteria >> 32;
-        long criteria2 = criteria << 32;
+        long criteria2 = criteria >> 32;
+        criteria2 = criteria << 32;
         return criteria2 | payload1;
     }
 
