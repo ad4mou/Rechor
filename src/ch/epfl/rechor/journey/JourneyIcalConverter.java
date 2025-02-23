@@ -18,6 +18,12 @@ public class JourneyIcalConverter {
 
     public static String id;
 
+    /**
+     * Converts a given Journey object into an iCalendar event string.
+     * The method generates an iCalendar format (.ics).
+     * @param journey The journey object containing the details of the trip.
+     * @return A string in iCalendar format representing the event.
+     */
     public static String toIcalendar(Journey journey){
         IcalBuilder trip = new IcalBuilder();
         trip.begin(IcalBuilder.Component.VCALENDAR);
