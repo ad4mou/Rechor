@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class Bits32_24_8Test {
+class MyBits32_24_8Test {
 
     @Test
     void testPackValidValues() {

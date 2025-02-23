@@ -12,7 +12,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class FormatterFrTest {
+class MyFormatterFrTest {
     @Test
     void formatterFrFormatDurationWorksWithLessThanSixtyMinutes() {
         for (var m = 0; m < 60; m += 1) {

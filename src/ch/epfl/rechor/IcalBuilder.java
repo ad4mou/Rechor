@@ -19,44 +19,63 @@ import java.util.List;
  */
 public class IcalBuilder {
     private StringBuilder event;
-    private boolean hasEnded;
     private List<Component> components;
 
+    /**
+     * Constructor for IcalBuilder
+     */
     public IcalBuilder(){
         event = new StringBuilder();
         components = new ArrayList<>();
-        hasEnded = true;
-
     }
 
+    /**
+     * the two types of components
+     */
     public enum Component{
         VCALENDAR, VEVENT;
     }
 
+    /**
+     * all the possible attributes to be added to events
+     */
     public enum Name{
         BEGIN, END, PRODID, VERSION, UID, DTSTAMP, DTSTART, DTEND, SUMMARY, DESCRIPTION;
     }
 
 
+    /**
+     * adds an attribute to the event with a string
+     * @param name the name of the attribute
+     * @param value the string of the attribute which is folded if its length exceeds 75 characters
+     * @return the event with this attribute added to it
+     */
     public IcalBuilder add(Name name, String value){
-        event.append(name);
-        event.append(":");
+        value = name + ":" + value;
         if (value.length()<=75) {
             event.append(value);
+            event.append("\r\n");
         }
         else {
             event.append(value.substring(0,75));
+            event.append("\r\n");
             int length = value.length();
             for (int i = 1; i <= length/75; i += 1) {
-                event.append("\n\r");
                 event.append(" ") ;
-                event.append(value.substring(i*75, Math.min((i+1)*75,length)));
+                event.append(value.substring(75 +(i-1)*74, Math.min(75 + i*74, length)));
+                event.append("\r\n");
             }
         }
         return this;
 
     }
 
+    /**
+     * adds an attribute to the event with a date
+     * @param name the name of the attribute
+     * @param dateTime the date of that attribute
+     * @return the event with this attribute added to it
+     */
     public IcalBuilder add(Name name, LocalDateTime dateTime){
         DateTimeFormatter formatter = new DateTimeFormatterBuilder()
                 .appendValue(ChronoField.YEAR_OF_ERA,4)
@@ -70,39 +89,46 @@ public class IcalBuilder {
         event.append(name)
                 .append(":")
                 .append(formatter.format(dateTime))
-                .append("\n\r");
+                .append("\r\n");
         return this;
     }
 
+    /**
+     * Begins a component of the event
+     * @param component the component, can be VEVENT or VCALENDAR
+     * @return the event with the component started
+     */
     public IcalBuilder begin(Component component){
-        hasEnded = false;
         event.append("BEGIN");
         event.append(":");
         event.append(component);
-        event.append("\n\r");
+        event.append("\r\n");
         components.add(component);
         return this;
     }
 
+    /**
+     * ends the last component to have been started
+     * @return the event with the last component ended
+     */
     public IcalBuilder end(){
         if (components.isEmpty()) throw new IllegalArgumentException();
+        event.append("END");
+        event.append(":");
+        event.append(components.getLast());
+        components.removeLast();
+        event.append("\r\n");
 
-        else if (!hasEnded) {
-            hasEnded = true;
-            event.append("END");
-            event.append(":");
-            event.append(components.get(0));
-            components.removeFirst();
-            event.append("\n\r");
-        }
         return this;
     }
 
 
-
-
+    /**
+     * builds the event
+     * @return the event as a string in iCalendar format
+     */
     public String build(){
-        if (!hasEnded) throw new IllegalArgumentException();
+        if (!components.isEmpty()) throw new IllegalArgumentException();
         return event.toString();
     }
 }

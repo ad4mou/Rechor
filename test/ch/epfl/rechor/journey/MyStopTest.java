@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class StopTest {
+class MyStopTest {
     @Test
     void stopConstructorThrowsWhenNameIsNull() {
         assertThrows(NullPointerException.class, () -> {

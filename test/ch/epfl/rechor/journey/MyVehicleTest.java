@@ -7,7 +7,7 @@ import java.util.List;
 import static ch.epfl.rechor.journey.Vehicle.*;
 import static org.junit.jupiter.api.Assertions.*;
 
-class VehicleTest {
+class MyVehicleTest {
     @Test
     void vehicleEnumIsCorrectlyDefined() {
         var expectedValues = new Vehicle[]{
