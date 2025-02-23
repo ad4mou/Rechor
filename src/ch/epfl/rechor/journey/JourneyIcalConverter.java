@@ -16,19 +16,23 @@ public class JourneyIcalConverter {
 
     private JourneyIcalConverter(){}
 
+    public static String id;
 
     public static String toIcalendar(Journey journey){
         IcalBuilder trip = new IcalBuilder();
         trip.begin(IcalBuilder.Component.VCALENDAR);
         trip.add(IcalBuilder.Name.VERSION, "2.0");
         trip.add(IcalBuilder.Name.PRODID, "ReCHor");
-        trip.add(IcalBuilder.Name.UID, UUID.randomUUID().toString());
+        trip.begin(IcalBuilder.Component.VEVENT);
+        //Faut trouver comment tester sans avoir a faire ca
+        id = UUID.randomUUID().toString();
+        trip.add(IcalBuilder.Name.UID, id);
         trip.add(IcalBuilder.Name.DTSTAMP, LocalDateTime.now());
         trip.add(IcalBuilder.Name.DTSTART, journey.depTime());
         trip.add(IcalBuilder.Name.DTEND, journey.arrTime());
-        trip.add(IcalBuilder.Name.SUMMARY, journey.depStop().name() + "->" + journey.arrStop().name() );
+        trip.add(IcalBuilder.Name.SUMMARY, journey.depStop().name() + " → " + journey.arrStop().name() );
 
-        StringJoiner legs = new StringJoiner("\n ");
+        StringJoiner legs = new StringJoiner("\r\n ");
         for (Journey.Leg leg : journey.legs()){
             switch (leg) {
                 case Journey.Leg.Foot f ->
@@ -41,9 +45,11 @@ public class JourneyIcalConverter {
 
 
         trip.add(IcalBuilder.Name.DESCRIPTION, legs.toString());
+        trip.end();
+        trip.end();
 
 
-        return trip.toString();
+        return trip.build();
 
 
 

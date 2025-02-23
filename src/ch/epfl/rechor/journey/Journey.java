@@ -108,7 +108,8 @@ public record Journey(List<Leg> legs) {
                 Objects.requireNonNull(destination);
                 Preconditions.checkArgument(!arrTime.isBefore(depTime));
 
-                intermediateStops = List.copyOf(intermediateStops);
+                // A voir si c'est bon ca ou pas
+                if (intermediateStops !=null)  intermediateStops = List.copyOf(intermediateStops);
 
             }
 
