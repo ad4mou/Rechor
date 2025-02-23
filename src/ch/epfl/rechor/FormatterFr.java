@@ -99,12 +99,12 @@ public final class FormatterFr {
                 .append(formatTime(leg.depTime()))
                 .append(" ")
                 .append(leg.depStop().name());
-                if (leg.depStop().platformName() != null) fleg.append(" ("+formatPlatformName(leg.depStop())+")");
+                if (leg.depStop().platformName() != null & leg.depStop().platformName() != "") fleg.append(" ("+formatPlatformName(leg.depStop())+")");
                 fleg.append(" → ")
                         .append(leg.arrStop().name())
                         .append(" (arr. ")
                         .append(formatTime(leg.arrTime()));
-                if (leg.arrStop().platformName() != null) fleg.append(" "+formatPlatformName(leg.arrStop()));
+                if (leg.arrStop().platformName() != null & leg.arrStop().platformName() != "") fleg.append(" "+formatPlatformName(leg.arrStop()));
                 fleg.append(")");
                 return fleg.toString();
 

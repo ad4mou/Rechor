@@ -24,16 +24,16 @@ public class PackedCriteria {
     }
 
     public static boolean hasDepMins( long criteria){
-        return criteria >>> 51 != 0;
+        return criteria >> 51 != 0;
     }
 
     public static int depMins(long criteria){
         Preconditions.checkArgument(hasDepMins(criteria));
 
-        criteria = criteria >>> 51;
+        criteria = criteria >> 51;
         int depMins = (int) criteria;
 
-        return depMins - 240;
+        return depMins ; // j ai enleve le -240 car a aucun moment on le met en place enfaite
     }
 
     public static int arrMins(long criteria){
@@ -57,13 +57,20 @@ public class PackedCriteria {
     }
 
     public static boolean dominatesOrIsEqual(long criteria1, long criteria2){
-        Preconditions.checkArgument(hasDepMins(criteria1) == hasDepMins(criteria2));
-
-        boolean dep = depMins(criteria1) >= depMins(criteria2);
+        boolean one = hasDepMins(criteria1);
+        boolean two = hasDepMins(criteria2);
+        boolean equal = (one == two);
+        Preconditions.checkArgument(equal);
         boolean arr = arrMins(criteria1) <= arrMins(criteria2);
         boolean changes = changes(criteria1) <= changes(criteria2);
+        if (one) {
+        boolean dep = depMins(criteria1) >= depMins(criteria2);
+            return dep && arr && changes;
+        }
+        return arr && changes;
 
-        return dep && arr && changes;
+
+
     }
 
     public static long withoutDepMins(long criteria){
@@ -76,7 +83,7 @@ public class PackedCriteria {
     }
 
     public static long withAdditionalChange(long criteria){
-        return criteria + (1 << 32);
+        return criteria + (1L << 32);
 
     }
 

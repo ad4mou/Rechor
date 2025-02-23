@@ -52,17 +52,19 @@ public class IcalBuilder {
      */
     public IcalBuilder add(Name name, String value){
         value = name + ":" + value;
-        if (value.length()<=75) {
+        int length = value.length();
+        int maxFirstLineLength = 75;
+        int maxContinuationLength = 74;
+        if (length<=maxFirstLineLength) {
             event.append(value);
             event.append("\r\n");
         }
         else {
-            event.append(value.substring(0,75));
+            event.append(value.substring(0,maxFirstLineLength));
             event.append("\r\n");
-            int length = value.length();
-            for (int i = 1; i <= length/75; i += 1) {
+            for (int i = maxFirstLineLength; i < length; i += maxContinuationLength) {
                 event.append(" ") ;
-                event.append(value.substring(75 +(i-1)*74, Math.min(75 + i*74, length)));
+                event.append(value.substring(i, Math.min(i+maxContinuationLength, length)));
                 event.append("\r\n");
             }
         }

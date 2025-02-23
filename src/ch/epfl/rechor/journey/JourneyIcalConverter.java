@@ -32,7 +32,7 @@ public class JourneyIcalConverter {
         trip.add(IcalBuilder.Name.DTEND, journey.arrTime());
         trip.add(IcalBuilder.Name.SUMMARY, journey.depStop().name() + " → " + journey.arrStop().name() );
 
-        StringJoiner legs = new StringJoiner("\r\n ");
+        StringJoiner legs = new StringJoiner("\\n ");
         for (Journey.Leg leg : journey.legs()){
             switch (leg) {
                 case Journey.Leg.Foot f ->
