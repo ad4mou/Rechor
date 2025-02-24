@@ -21,7 +21,7 @@ class MyJourneyIcalConverterTest {
                 LocalDateTime.of(2025, 02,18, 16, 13, 0),
                 new Stop("Renens VD, gare", "", 7, 47),
                 LocalDateTime.of(2025, 02, 18, 16, 19, 0),
-                null , Vehicle.METRO, "m1", "Renens VD, gare" ));
+                new ArrayList<>() , Vehicle.METRO, "m1", "Renens VD, gare" ));
 
 
         legs.add( new Journey.Leg.Foot(
@@ -36,7 +36,7 @@ class MyJourneyIcalConverterTest {
                 LocalDateTime.of(2025, 02,18, 16, 26, 0),
                 new Stop("Lausanne", "5", 7, 47),
                 LocalDateTime.of(2025, 02, 18, 16, 33, 0),
-                null, Vehicle.TRAIN, "R4", "Bex"));
+                new ArrayList<>(), Vehicle.TRAIN, "R4", "Bex"));
 
         legs.add( new Journey.Leg.Foot(
                 new Stop("Lausanne","5", 7, 47 ),
@@ -49,7 +49,7 @@ class MyJourneyIcalConverterTest {
                 LocalDateTime.of(2025, 02,18, 16, 40, 0),
                 new Stop("Romont FR", "2", 7, 47),
                 LocalDateTime.of(2025, 02, 18, 17, 13, 0),
-                null, Vehicle.TRAIN, "IR15", "Lucerne"));
+                new ArrayList<>(), Vehicle.TRAIN, "IR15", "Lucerne"));
 
         legs.add( new Journey.Leg.Foot(
                 new Stop("Romont FR","2", 7, 47 ),
@@ -62,7 +62,7 @@ class MyJourneyIcalConverterTest {
                 LocalDateTime.of(2025, 02,18, 17, 22, 0),
                 new Stop("Bulle", "2", 7, 47),
                 LocalDateTime.of(2025, 02, 18, 17, 41, 0),
-                null, Vehicle.TRAIN, "RE2", "Broc-Chocolaterie"));
+                new ArrayList<>(), Vehicle.TRAIN, "RE2", "Broc-Chocolaterie"));
 
         legs.add( new Journey.Leg.Foot(
                 new Stop("Bulle","2", 7, 47 ),
@@ -77,7 +77,7 @@ class MyJourneyIcalConverterTest {
                 LocalDateTime.of(2025, 02,18, 17, 50, 0),
                 new Stop("Gruyères", "2", 7, 47),
                 LocalDateTime.of(2025, 02, 18, 17, 57, 0),
-                null, Vehicle.TRAIN, "RE3", "Broc-Chocolaterie"));
+                new ArrayList<>(), Vehicle.TRAIN, "RE3", "Broc-Chocolaterie"));
 
         String actual = JourneyIcalConverter.toIcalendar(new Journey(legs));
 
