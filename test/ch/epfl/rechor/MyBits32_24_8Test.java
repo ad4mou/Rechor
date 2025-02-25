@@ -9,7 +9,7 @@ class MyBits32_24_8Test {
     @Test
     void testPackValidValues() {
         int bits24 = 0xABCDEF;
-        int bits8 = 0x12;
+        int bits8 =  0x12;
         int packed = Bits32_24_8.pack(bits24, bits8);
         assertEquals(0xABCDEF12, packed);
     }
@@ -31,7 +31,7 @@ class MyBits32_24_8Test {
     @Test
     void packInvalidBits8() {
         int bits24 = 0xABCDEF;
-        int bits8 = 0x1FF;
+        int bits8 = -128;
         assertThrows(IllegalArgumentException.class, () -> Bits32_24_8.pack(bits24, bits8));
     }
 

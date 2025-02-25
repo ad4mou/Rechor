@@ -8,15 +8,20 @@ class MyPackedCriteriaTest {
     @Test
     void testPackValid() {
         long packed = PackedCriteria.pack(300, 5, 123456);
-        assertEquals(300, PackedCriteria.arrMins(packed));
-        assertEquals(5, PackedCriteria.changes(packed));
-        assertEquals(123456, PackedCriteria.payload(packed));
+        assertAll(
+                () -> assertEquals(300, PackedCriteria.arrMins(packed)),
+                () -> assertEquals(5, PackedCriteria.changes(packed)),
+                () -> assertEquals(123456, PackedCriteria.payload(packed)));
     }
 
     @Test
     void testPackInvalidArrivalTime() {
         assertThrows(IllegalArgumentException.class, () -> PackedCriteria.pack(-300, 5, 123));
-        assertThrows(IllegalArgumentException.class, () -> PackedCriteria.pack(3000, 5, 123));
+    }
+
+    @Test
+    void testPackInvalidArrivalTime2() {
+            assertThrows(IllegalArgumentException.class, () -> PackedCriteria.pack(3000, 5, 123));
     }
 
     @Test
@@ -56,9 +61,9 @@ class MyPackedCriteriaTest {
 
     @Test
     void testWithAdditionalChange() {
-        long packed = PackedCriteria.pack(600, 2, 777);
+        long packed = PackedCriteria.pack(600, 3, 777);
         long modified = PackedCriteria.withAdditionalChange(packed);
-        assertEquals(3, PackedCriteria.changes(modified));
+        assertEquals(4, PackedCriteria.changes(modified));
     }
 
     @Test
@@ -73,6 +78,13 @@ class MyPackedCriteriaTest {
         long criteria1 = PackedCriteria.pack(800, 3, 333);
         long criteria2 = PackedCriteria.pack(800, 3, 333);
         assertTrue(PackedCriteria.dominatesOrIsEqual(criteria1, criteria2));
+    }
+
+    @Test
+    void testDominatesOrIsEqual2() {
+        long criteria1 = PackedCriteria.pack(801, 1, 333);
+        long criteria2 = PackedCriteria.pack(800, 3, 333);
+        assertFalse(PackedCriteria.dominatesOrIsEqual(criteria1, criteria2));
     }
 
     @Test

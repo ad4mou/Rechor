@@ -91,7 +91,7 @@ public interface TimeTable {
         if (isStationId(stopId)) {
             return stopId;
         } else {
-            return 0; //Platforms.stationId() je crosi faut uilsier  ca mais n peut pas!!!
+            return platforms().stationId(stopId); //Platforms.stationId() je crosi faut uilsier  ca mais n peut pas!!!
         }
     }
 

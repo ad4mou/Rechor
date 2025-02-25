@@ -99,27 +99,18 @@ public class PackedCriteria {
     }
 
     /**
-     * Compares two packed criteria to determine if the first criteria either dominates or is equal to the second.
-     * A criteria dominates another if:
-     * - It has the same presence of departure minutes (either both have them or neither do).
-     * - Its arrival minutes are less than or equal to the second criteria.
-     * - Its number of changes is less than or equal to the second criteria.
-     * - If both criteria contain departure minutes, the departure minutes of the first must be greater than or equal to the second.
-     *
-     * @param criteria1 The first packed criteria.
-     * @param criteria2 The second packed criteria.
+     * @param criteria1 packed criteria 1
+     * @param criteria2  packed criteria 2
      * @return True if the first criteria dominates or is equal to the second; false otherwise.
-     * @throws IllegalArgumentException If the two criteria do not have the same departure minutes status.
+     * @throws IllegalArgumentException If a criteria  has departure minutes whilst the other doesn't.
      */
     public static boolean dominatesOrIsEqual(long criteria1, long criteria2){
-        boolean one = hasDepMins(criteria1);
-        boolean two = hasDepMins(criteria2);
-        boolean equal = (one == two);
-        Preconditions.checkArgument(equal);
+        Preconditions.checkArgument(hasDepMins(criteria1) == hasDepMins(criteria2));
+
         boolean arr = arrMins(criteria1) <= arrMins(criteria2);
         boolean changes = changes(criteria1) <= changes(criteria2);
-        if (one) {
-        boolean dep = depMins(criteria1) >= depMins(criteria2);
+        if (hasDepMins(criteria1)) {
+            boolean dep = depMins(criteria1) >= depMins(criteria2);
             return dep && arr && changes;
         }
         return arr && changes;
@@ -132,8 +123,7 @@ public class PackedCriteria {
      * @return The packed criteria with the departure minutes removed.
      */
     public static long withoutDepMins(long criteria){
-        long minus1 = (long) -1 >>> 13;
-        return criteria & minus1;
+        return criteria & ( -1L >>> 13);
     }
 
     /**
@@ -159,15 +149,12 @@ public class PackedCriteria {
 
     /**
      * Sets the payload in the packed criteria.
-     *
      * @param criteria The packed criteria.
      * @param payload1 The new payload to set.
      * @return The packed criteria with the updated payload.
      */
     public static long withPayload(long criteria, int payload1){
-        long criteria2 = criteria >> 32;
-        criteria2 = criteria << 32;
-        return criteria2 | payload1;
+        return (criteria & 0xFFFFFFFF00000000L) | payload1;
     }
 
 
