@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class PackedCriteriaTest {
+class MyPackedCriteriaTest {
     @Test
     void testPackValid() {
         long packed = PackedCriteria.pack(300, 5, 123456);
