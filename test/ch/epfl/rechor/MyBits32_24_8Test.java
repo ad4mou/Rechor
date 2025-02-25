@@ -15,14 +15,21 @@ class MyBits32_24_8Test {
     }
 
     @Test
-    void testPackInvalidBits24() {
+    void packInvalidBits24() {
         int bits24 = 0x1000000;
         int bits8 = 0x12;
         assertThrows(IllegalArgumentException.class, () -> Bits32_24_8.pack(bits24, bits8));
     }
 
     @Test
-    void testPackInvalidBits8() {
+    void packWithShortBits24(){
+        int bits24 = 0xCDEF;
+        int bits8 = 0x12;
+        assertEquals(0xCDEF12, Bits32_24_8.pack(bits24, bits8));
+    }
+
+    @Test
+    void packInvalidBits8() {
         int bits24 = 0xABCDEF;
         int bits8 = 0x1FF;
         assertThrows(IllegalArgumentException.class, () -> Bits32_24_8.pack(bits24, bits8));

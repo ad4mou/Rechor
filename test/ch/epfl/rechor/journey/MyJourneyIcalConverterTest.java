@@ -7,6 +7,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 
@@ -81,32 +82,26 @@ class MyJourneyIcalConverterTest {
                 LocalDateTime.of(2025, 02, 18, 17, 57, 0),
                 new ArrayList<>(), Vehicle.TRAIN, "RE3", "Broc-Chocolaterie"));
 
-        String actual = JourneyIcalConverter.toIcalendar(new Journey(legs));
-
-        IcalBuilder a = new IcalBuilder();
-        a.add(IcalBuilder.Name.DTSTAMP, LocalDateTime.now());
-        String expected =
-                "BEGIN:VCALENDAR\r\n"
-                        + "VERSION:2.0\r\n"
-                        + "PRODID:ReCHor\r\n"
-                        + "BEGIN:VEVENT\r\n"
-                        + "UID:"+ JourneyIcalConverter.id +    "\r\n"
-                        + a.build()
-                        + "DTSTART:20250218T161300\r\n"
-                        + "DTEND:20250218T175700\r\n"
-                        + "SUMMARY:Ecublens VD, EPFL → Gruyères\r\n"
-                        + "DESCRIPTION:16h13 Ecublens VD, EPFL → Renens VD, gare (arr. 16h19)\\ntrajet \r\n" +
-                        " à pied (3 min)\\n16h26 Renens VD (voie 4) → Lausanne (arr. 16h33 voie 5)\\nc\r\n" +
-                        " hangement (5 min)\\n16h40 Lausanne (voie 1) → Romont FR (arr. 17h13 voie 2)\r\n" +
-                        " \\nchangement (3 min)\\n17h22 Romont FR (voie 1) → Bulle (arr. 17h41 voie 2)\r\n" +
-                        " \\nchangement (3 min)\\n17h50 Bulle (voie 4) → Gruyères (arr. 17h57 voie 2)\r\n"
-                        + "END:VEVENT\r\n"
-                        + "END:VCALENDAR\r\n";
-
-        assertEquals(expected, actual );
 
 
+        String [] actual = JourneyIcalConverter.toIcalendar(new Journey(legs)).split("\\r\\n");
 
+        assertAll(
 
+                () -> assertEquals("BEGIN:VCALENDAR", actual[0]),
+                () -> assertEquals("VERSION:2.0", actual[1]),
+                () -> assertEquals("PRODID:ReCHor", actual[2]),
+                () -> assertEquals("BEGIN:VEVENT", actual[3]),
+                () -> assertEquals("DTSTART:20250218T161300", actual[6]),
+                () -> assertEquals("DTEND:20250218T175700", actual[7]),
+                () -> assertEquals("SUMMARY:Ecublens VD, EPFL → Gruyères", actual[8]),
+                () -> assertEquals("DESCRIPTION:16h13 Ecublens VD, EPFL → Renens VD, gare (arr. 16h19)\\ntrajet ", actual[9]),
+                () -> assertEquals(" à pied (3 min)\\n16h26 Renens VD (voie 4) → Lausanne (arr. 16h33 voie 5)\\nc", actual[10]),
+                () -> assertEquals(" hangement (5 min)\\n16h40 Lausanne (voie 1) → Romont FR (arr. 17h13 voie 2)", actual[11]),
+                () ->assertEquals(" \\nchangement (3 min)\\n17h22 Romont FR (voie 1) → Bulle (arr. 17h41 voie 2)", actual[12]),
+                () -> assertEquals(" \\nchangement (3 min)\\n17h50 Bulle (voie 4) → Gruyères (arr. 17h57 voie 2)", actual[13]),
+                () -> assertEquals("END:VEVENT", actual[14]),
+                () ->assertEquals("END:VCALENDAR", actual[15])
+        );
     }
 }

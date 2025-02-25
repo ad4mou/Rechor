@@ -16,8 +16,6 @@ public class JourneyIcalConverter {
 
     private JourneyIcalConverter(){}
 
-    public static String id;
-
     /**
      * Converts a given Journey object into an iCalendar event string.
      * The method generates an iCalendar format (.ics).
@@ -30,9 +28,7 @@ public class JourneyIcalConverter {
         trip.add(IcalBuilder.Name.VERSION, "2.0");
         trip.add(IcalBuilder.Name.PRODID, "ReCHor");
         trip.begin(IcalBuilder.Component.VEVENT);
-        //Faut trouver comment tester sans avoir a faire ca
-        id = UUID.randomUUID().toString();
-        trip.add(IcalBuilder.Name.UID, id);
+        trip.add(IcalBuilder.Name.UID, UUID.randomUUID().toString());
         trip.add(IcalBuilder.Name.DTSTAMP, LocalDateTime.now());
         trip.add(IcalBuilder.Name.DTSTART, journey.depTime());
         trip.add(IcalBuilder.Name.DTEND, journey.arrTime());
