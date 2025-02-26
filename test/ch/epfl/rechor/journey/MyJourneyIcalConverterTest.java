@@ -22,7 +22,7 @@ class MyJourneyIcalConverterTest {
         legs.add(new Journey.Leg.Transport(
                 new Stop("Ecublens VD, EPFL","", 7, 47 ),
                 LocalDateTime.of(2025, 02,18, 16, 13, 0),
-                new Stop("Renens VD, gare", "", 7, 47),
+                new Stop("Renens VD, gare", null, 7, 47),
                 LocalDateTime.of(2025, 02, 18, 16, 19, 0),
                 new ArrayList<>() , Vehicle.METRO, "m1", "Renens VD, gare" ));
 

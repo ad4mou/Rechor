@@ -8,7 +8,7 @@ class MyPackedRangeTest {
 
     @Test
     void testPackValidValues() {
-        assertEquals(0b1000000001111, PackedRange.pack(16, 32));
+        assertEquals(0b1000000010000, PackedRange.pack(16, 32));
     }
 
     @Test

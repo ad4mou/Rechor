@@ -16,7 +16,7 @@ public class PackedRange {
      * @throws IllegalArgumentException If the start value or the length exceeds the allowed range.
      */
     public static int pack(int startInclusive, int endExclusive){
-        int length = endExclusive - startInclusive - 1;
+        int length = endExclusive - startInclusive;
         Preconditions.checkArgument(startInclusive >>> 24 == 0 );
         Preconditions.checkArgument(length >>> 8 == 0);
 
@@ -30,7 +30,7 @@ public class PackedRange {
      * @return The length of the range.
      */
     public static int length(int interval){
-        return Bits32_24_8.unpack8(interval+1);
+        return Bits32_24_8.unpack8(interval);
     }
 
     /**
@@ -48,7 +48,7 @@ public class PackedRange {
      * @return The end value (exclusive) of the range.
      */
     public static int endExclusive(int interval ){
-        return Bits32_24_8.unpack24(interval) + Bits32_24_8.unpack8(interval) + 1;
+        return Bits32_24_8.unpack24(interval) + Bits32_24_8.unpack8(interval);
 
     }
 

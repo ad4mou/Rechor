@@ -57,7 +57,7 @@ public class PackedCriteria {
         criteria = criteria >> 51;
         int depMins = (int) criteria;
 
-        return depMins ; // j ai enleve le -240 car a aucun moment on le met en place enfaite
+        return 4095 - depMins - 240 ;
     }
 
     /**
@@ -134,7 +134,10 @@ public class PackedCriteria {
      * @return The packed criteria with the added departure minutes.
      */
     public static long withDepMins(long criteria, int depMins1){
-        return criteria | ((long) depMins1<<51);
+
+        depMins1+=240;
+        depMins1 = 4095 - depMins1;
+        return criteria | (Integer.toUnsignedLong(depMins1) <<51);
     }
 
     /**
@@ -154,7 +157,7 @@ public class PackedCriteria {
      * @return The packed criteria with the updated payload.
      */
     public static long withPayload(long criteria, int payload1){
-        return (criteria & 0xFFFFFFFF00000000L) | payload1;
+        return (criteria & 0xFFFFFFFF00000000L) | Integer.toUnsignedLong(payload1);
     }
 
 

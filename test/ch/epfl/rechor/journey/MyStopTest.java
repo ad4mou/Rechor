@@ -8,7 +8,7 @@ class MyStopTest {
     @Test
     void stopConstructorThrowsWhenNameIsNull() {
         assertThrows(NullPointerException.class, () -> {
-            new Stop(null, "", 0, 0);
+            new Stop(null, null, 0, 0);
         });
     }
 
@@ -19,27 +19,27 @@ class MyStopTest {
 
     @Test
     void stopConstructorWorksWithExtremeLonLat() {
-        new Stop("Arrêt", "", -180d, -90d);
-        new Stop("Arrêt", "", +180d, +90d);
+        new Stop("Arrêt", null, -180d, -90d);
+        new Stop("Arrêt", null, +180d, +90d);
     }
 
     @Test
     void stopConstructorThrowsWhenLongitudeIsInvalid() {
         assertThrows(IllegalArgumentException.class, () -> {
-            new Stop("Arrêt", "", Math.nextUp(180d), 0);
+            new Stop("Arrêt", null, Math.nextUp(180d), 0);
         });
         assertThrows(IllegalArgumentException.class, () -> {
-            new Stop("Arrêt", "", Math.nextDown(-180d), 0);
+            new Stop("Arrêt", null, Math.nextDown(-180d), 0);
         });
     }
 
     @Test
     void stopConstructorThrowsWhenLatitudeIsInvalid() {
         assertThrows(IllegalArgumentException.class, () -> {
-            new Stop("Arrêt", "", 0, Math.nextUp(90d));
+            new Stop("Arrêt", null, 0, Math.nextUp(90d));
         });
         assertThrows(IllegalArgumentException.class, () -> {
-            new Stop("Arrêt", "", 0, Math.nextDown(-90d));
+            new Stop("Arrêt", null, 0, Math.nextDown(-90d));
         });
     }
 }
