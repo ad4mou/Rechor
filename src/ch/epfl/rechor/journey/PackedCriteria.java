@@ -135,6 +135,7 @@ public class PackedCriteria {
      */
     public static long withDepMins(long criteria, int depMins1){
 
+        criteria = criteria & ~(0x1FFFL<<51);
         depMins1+=240;
         depMins1 = 4095 - depMins1;
         return criteria | (Integer.toUnsignedLong(depMins1) <<51);

@@ -177,8 +177,8 @@ public record Journey(List<Leg> legs) {
         for (int i = 1; i < legs.size(); i++) {
 
             Preconditions.checkArgument(!(legs.get(i-1).arrTime()).isAfter(legs.get(i).depTime()));
-            Preconditions.checkArgument((legs.get(i).depStop()).equals(legs.get(i-1).arrStop()));
-
+            Preconditions.checkArgument((legs.get(i).depStop().name()).equals(legs.get(i-1).arrStop().name()));
+// j ai du mettre name car sinon c incomparabel a verif
             if (legs.get(i).legType()) Preconditions.checkArgument(!legs.get(i-1).legType());
             else Preconditions.checkArgument(legs.get(i-1).legType());
 
