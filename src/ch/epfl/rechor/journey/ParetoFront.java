@@ -1,5 +1,7 @@
 package ch.epfl.rechor.journey;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.function.LongConsumer;
 
@@ -8,51 +10,158 @@ import java.util.function.LongConsumer;
  *  @author: Sacha Barnave-Gaffney (391280)
  */
 public final class ParetoFront {
-    private static long [] tableau;
-    private ParetoFront(long [] tableau) {
-        this.tableau = tableau;
+    private static long [] front;
+    private ParetoFront(long [] front) {
+        this.front = front;
     }
     public static final ParetoFront EMPTY = new ParetoFront(new long[0]);
-    public static int size(){
-        return tableau.length;
+
+
+    public class Builder {
+
+        private long[] builder;
+        private int actualSize;
+
+        public Builder(){
+            builder = new long[2];
+            actualSize = 0;
+        }
+
+        public Builder(Builder that){
+
+            this.builder = new long[that.builder.length];
+            System.arraycopy(that.builder,0, this.builder, 0, that.actualSize);
+            this.actualSize = that.actualSize;
+        }
+
+        public boolean isEmpty(){
+            return actualSize == 0;
+        }
+
+
+        public Builder clear(){
+            builder = new long[2];
+            actualSize = 0;
+            return this;
+        }
+
+        public Builder add(long packedTuple){
+            int i = 0;
+            long temp = packedTuple | (0xFFFFFFF);
+            //Search for the insert position of the Tuple
+            while ((i < actualSize) && (builder[i] < temp ) ) {
+                if (PackedCriteria.dominatesOrIsEqual(builder[i], packedTuple)) return this;
+                i++;
+            }
+            int count = 0;
+            //See if the new tuple dominates some of the tuples after it
+            long[] nonDominated = new long[actualSize - i];
+            for (int j = i; j<actualSize; j++){
+                if (PackedCriteria.dominatesOrIsEqual(packedTuple,builder[j])){
+                    count++;
+                }
+                else {
+                    nonDominated[count] = builder[j];
+                }
+            }
+
+            //if there is at least one tuple dominated by the new one
+            if (count > 0) {
+                while (!PackedCriteria.dominatesOrIsEqual(packedTuple, builder[i])) i++;
+                builder[i] = packedTuple;
+                System.arraycopy(nonDominated,0, builder, i, nonDominated.length);
+            }
+
+            // if no tuple is dominated by the new one
+            else if (count == 0){
+                // if capacity is equal to actual size, we increase the front size
+                if (actualSize == builder.length){
+                    long[] newFront = new long[(int)Math.round( builder.length * 1.5)];
+                    System.arraycopy(builder, 0, newFront, 0, i);
+                    newFront[i] = packedTuple;
+                    System.arraycopy(builder, i, newFront, i+1, builder.length - i-1);
+                    builder = newFront;
+                }
+                //if it's not, we simply add the tuple to its position
+                else {
+                    builder[i] = packedTuple;
+                }
+                actualSize +=1;
+            }
+            return this;
+        }
+
+        public Builder add(int arrMins, int changes, int payload){
+            return this;
+        }
+
+        public Builder addAll(Builder that){
+            return this;
+        }
+
+        public boolean fullyDominates(Builder that, int depMins){
+
+            return true;
+        }
+
+        public void forEach(LongConsumer action){
+            for (int i = 0; i< actualSize; i++){
+                action.accept(builder[i]);
+            }
+        }
+
+        public ParetoFront build(){
+            //est ce qu'on retire les éléments vides de la liste ?
+            return new ParetoFront(builder);
+        }
+
+        public String toString(){
+            return this.build().toString();
+        }
+
     }
+
+
+
+    public static int size(){
+        return front.length;
+    }
+
+
     public static long get(int arrMins, int changes) {
-        for (int i = 0; i < tableau.length; i++) {
-            if (tableau[i]>>32 == (PackedCriteria.pack(arrMins, changes, 0)>>32))
-                return tableau[i];
+        for (int i = 0; i < front.length; i++) {
+            if (front[i]>>32 == (PackedCriteria.pack(arrMins, changes, 0)>>32))
+                return front[i];
         }
         throw new NoSuchElementException();
-    // a verfie la methode
+    // a verfie la methode -> parait correct mais ca depend de si on doit retourner un critere ou tous les criteres
     }
+
+
     public static void forEach(LongConsumer action){
-        for (int i = 0; i < tableau.length; i++) {
-            action.accept(tableau[i]);
+        for (int i = 0; i < front.length; i++) {
+            action.accept(front[i]);
         }
     }
+
+
+    //Pas mal comme ca mais peut etre mieux
     @Override
     public String toString(){
         StringBuilder sb = new StringBuilder();
         sb.append("ParetoFront [");
-        for (int i = 0; i < tableau.length; i++) {
-            int arrival = PackedCriteria.arrMins(tableau[i]);
-            int changes = PackedCriteria.changes(tableau[i]);
-            if (PackedCriteria.hasDepMins(tableau[i])){
-                int departure = PackedCriteria.depMins(tableau[i]);
-                sb.append("(Departure: ").
-                        append(departure).
-                        append(", Arrival: ").
-                        append(arrival).
-                        append(", Changes: ").
-                        append(changes).
-                        append(")");
 
-            }else sb.append("(Arrival: ")
-                    .append(arrival)
+        forEach(value -> {
+            if (PackedCriteria.hasDepMins(value)) {
+                sb.append("(Departure: ").append(PackedCriteria.depMins(value));
+            }
+            sb.append(", Arrival: ")
+                    .append(PackedCriteria.arrMins(value))
                     .append(", Changes: ")
-                    .append(changes)
-                    .append(")");
-            if (i != tableau.length - 1) sb.append(", ");
-        }
+                    .append(PackedCriteria.changes(value))
+                    .append(")")
+                    .append("\n");
+        });
         sb.append("]");
         return sb.toString();
 

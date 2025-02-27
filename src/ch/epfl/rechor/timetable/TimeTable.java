@@ -59,9 +59,6 @@ public interface TimeTable {
     Connections connectionsFor(LocalDate date);
 
     /**
-     * Returns true if and only if the given stop index corresponds to a station
-     * (and not a platform).
-     *
      * @param stopId the stop index to check.
      * @return true if the given index is a station index, false otherwise.
      */
