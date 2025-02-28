@@ -9,25 +9,43 @@ import java.util.function.LongConsumer;
  *	@author:      Adam Damou (391907)
  *  @author: Sacha Barnave-Gaffney (391280)
  */
+
+/**
+ * Represents a Pareto Front of optimisation criteria
+ */
 public final class ParetoFront {
     private static long [] front;
-    private ParetoFront(long [] front) {
 
-        this.front = front;
+    /**
+     * Constructor of ParetoFront
+     * @param front list of criteria
+     */
+    private ParetoFront(long [] front) {
+        ParetoFront.front = front;
     }
     public static final ParetoFront EMPTY = new ParetoFront(new long[0]);
 
 
+    /**
+     * Builder of ParetoFront
+     */
     public static class Builder {
 
         private long[] builder;
         private int actualSize;
 
+        /**
+         * Default Constructor, creates an empty front
+         */
         public Builder(){
             builder = new long[2];
             actualSize = 0;
         }
 
+        /**
+         * Copy Constructor
+         * @param that the ParetoFront builder to copy
+         */
         public Builder(Builder that){
 
             this.builder = new long[that.builder.length];
@@ -35,23 +53,33 @@ public final class ParetoFront {
             this.actualSize = that.actualSize;
         }
 
+        /**
+         * @return true if the front is empty and false otherwise
+         */
         public boolean isEmpty(){
             return actualSize == 0;
         }
 
-
+        /**
+         * @return the front builder with all the criteria removed
+         */
         public Builder clear(){
             builder = new long[2];
             actualSize = 0;
             return this;
         }
 
+        /**
+         * add
+         * @param packedTuple
+         * @return
+         */
         public Builder add(long packedTuple){
             int i = 0;
-            long temp = packedTuple | (0xFFFFFFF);
+            long temp = packedTuple | (0xFFFFFFFL);
 
             //Search for the insert position of the Tuple
-            while ((i < actualSize) && (builder[i] < temp ) ) {
+            while ((i < actualSize) && (builder[i] <= temp ) ) {
                 if (PackedCriteria.dominatesOrIsEqual(builder[i], packedTuple)) return this;
                 i++;
             }
@@ -59,20 +87,24 @@ public final class ParetoFront {
 
             //See if the new tuple dominates some of the tuples after it
             long[] nonDominated = new long[actualSize - i];
-            for (int j = i; j< actualSize; j++){
+            for (int j = i+1; j< actualSize; j++){
                 if (PackedCriteria.dominatesOrIsEqual(packedTuple,builder[j])){
                     count++;
                 }
                 else {
-                    nonDominated[j - count + 1] = builder[j];
+                    nonDominated[j - i - count] = builder[j];
                 }
             }
 
             //if there is at least one tuple dominated by the new one
             if (count > 0) {
                 while (!PackedCriteria.dominatesOrIsEqual(packedTuple, builder[i])) i++;
-                builder[i] = packedTuple;
-                System.arraycopy(nonDominated,0, builder, i + 1, nonDominated.length);
+                //builder[i] = packedTuple;
+                long[] newFront = new long[builder.length];
+                System.arraycopy(builder, 0, newFront, 0, i );
+                newFront[i] = packedTuple;
+                System.arraycopy(nonDominated,0, newFront, i + 1, nonDominated.length);
+                actualSize = i + nonDominated.length;
             }
 
             // if no tuple is dominated by the new one
@@ -82,7 +114,7 @@ public final class ParetoFront {
                     long[] newFront = new long[(int)Math.round( builder.length * 1.5)];
                     System.arraycopy(builder, 0, newFront, 0, i);
                     newFront[i] = packedTuple;
-                    System.arraycopy(builder, i, newFront, i+1, builder.length - i + 1);
+                    System.arraycopy(builder, i, newFront, i+1, builder.length - i);
                     builder = newFront;
                 }
                 //if it's not, we simply add the tuple to its position
@@ -146,12 +178,12 @@ public final class ParetoFront {
 
 
 
-    public static int size(){
+    public int size(){
         return front.length;
     }
 
 
-    public static long get(int arrMins, int changes) {
+    public long get(int arrMins, int changes) {
         for (int i = 0; i < front.length; i++) {
             if (PackedCriteria.withoutDepMins(front[i])>>32 == (PackedCriteria.pack(arrMins, changes, 0)>>32))
                 return front[i];
@@ -160,7 +192,7 @@ public final class ParetoFront {
     }
 
 
-    public static void forEach(LongConsumer action){
+    public void forEach(LongConsumer action){
         for (int i = 0; i < front.length; i++) {
             action.accept(front[i]);
         }
