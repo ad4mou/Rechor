@@ -63,7 +63,7 @@ public interface TimeTable {
      * @return true if the given index is a station index, false otherwise.
      */
     default boolean isStationId(int stopId) {
-        return (stopId < stations().size() & stopId >= 0);
+        return ((stopId < stations().size()) && (stopId >= 0));
     }
 
     /**
@@ -74,7 +74,7 @@ public interface TimeTable {
      * @return true if the given index is a platform index, false otherwise.
      */
     default boolean isPlatformId(int stopId) {
-        return (stopId >= stations().size() & stopId <= stations().size()+ platforms().size());
+        return ((stopId >= stations().size())) & ((stopId <= stations().size()+ platforms().size()));
     }
 
     /**

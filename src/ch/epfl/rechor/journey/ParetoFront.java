@@ -12,6 +12,7 @@ import java.util.function.LongConsumer;
 public final class ParetoFront {
     private static long [] front;
     private ParetoFront(long [] front) {
+
         this.front = front;
     }
     public static final ParetoFront EMPTY = new ParetoFront(new long[0]);
@@ -101,25 +102,14 @@ public final class ParetoFront {
         }
 
         public Builder addAll(Builder that){
-            that.forEach(value -> {
-                add(value);
-            });
+            that.forEach(this::add);
             return this;
         }
 
         public boolean fullyDominates(Builder that, int depMins){
 
 
-            //galere
-            /*this.forEach(tuple -> {
-                boolean dominates = true;
-                //if (that.forEach(value ->{PackedCriteria.dominatesOrIsEqual(tuple, value)})){
 
-
-
-            });*/
-
-            //sans lambda :
 
 
             for (long l : builder) {
@@ -143,8 +133,9 @@ public final class ParetoFront {
         }
 
         public ParetoFront build(){
-            //est ce qu'on retire les éléments vides de la liste ?
-            return new ParetoFront(builder);
+            long [] front = new long[actualSize];
+            System.arraycopy(builder, 0, front, 0, actualSize);
+            return new ParetoFront(front);
         }
 
         public String toString(){
