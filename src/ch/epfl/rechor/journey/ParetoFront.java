@@ -17,7 +17,7 @@ public final class ParetoFront {
     public static final ParetoFront EMPTY = new ParetoFront(new long[0]);
 
 
-    public class Builder {
+    public static class Builder {
 
         private long[] builder;
         private int actualSize;
@@ -48,20 +48,22 @@ public final class ParetoFront {
         public Builder add(long packedTuple){
             int i = 0;
             long temp = packedTuple | (0xFFFFFFF);
+
             //Search for the insert position of the Tuple
             while ((i < actualSize) && (builder[i] < temp ) ) {
                 if (PackedCriteria.dominatesOrIsEqual(builder[i], packedTuple)) return this;
                 i++;
             }
             int count = 0;
+
             //See if the new tuple dominates some of the tuples after it
             long[] nonDominated = new long[actualSize - i];
-            for (int j = i; j<actualSize; j++){
+            for (int j = i; j< actualSize; j++){
                 if (PackedCriteria.dominatesOrIsEqual(packedTuple,builder[j])){
                     count++;
                 }
                 else {
-                    nonDominated[count] = builder[j];
+                    nonDominated[j - count + 1] = builder[j];
                 }
             }
 
@@ -69,7 +71,7 @@ public final class ParetoFront {
             if (count > 0) {
                 while (!PackedCriteria.dominatesOrIsEqual(packedTuple, builder[i])) i++;
                 builder[i] = packedTuple;
-                System.arraycopy(nonDominated,0, builder, i, nonDominated.length);
+                System.arraycopy(nonDominated,0, builder, i + 1, nonDominated.length);
             }
 
             // if no tuple is dominated by the new one
@@ -79,7 +81,7 @@ public final class ParetoFront {
                     long[] newFront = new long[(int)Math.round( builder.length * 1.5)];
                     System.arraycopy(builder, 0, newFront, 0, i);
                     newFront[i] = packedTuple;
-                    System.arraycopy(builder, i, newFront, i+1, builder.length - i-1);
+                    System.arraycopy(builder, i, newFront, i+1, builder.length - i + 1);
                     builder = newFront;
                 }
                 //if it's not, we simply add the tuple to its position
@@ -91,17 +93,34 @@ public final class ParetoFront {
             return this;
         }
 
-        public Builder add(int arrMins, int changes, int payload){
+        public Builder add(int arrMins, int changes, int payload) {
+
+            add(PackedCriteria.pack(arrMins, changes, payload));
+
             return this;
         }
 
         public Builder addAll(Builder that){
+            that.forEach(value -> {
+                add(value);
+            });
             return this;
         }
 
         public boolean fullyDominates(Builder that, int depMins){
 
-            return true;
+
+            //galere
+            this.forEach(tuple -> {
+                boolean dominates = true;
+                //if (that.forEach(value ->{PackedCriteria.dominatesOrIsEqual(tuple, value)})){
+
+
+
+            });
+
+
+            return false;
         }
 
         public void forEach(LongConsumer action){
@@ -130,11 +149,10 @@ public final class ParetoFront {
 
     public static long get(int arrMins, int changes) {
         for (int i = 0; i < front.length; i++) {
-            if (front[i]>>32 == (PackedCriteria.pack(arrMins, changes, 0)>>32))
+            if (PackedCriteria.withoutDepMins(front[i])>>32 == (PackedCriteria.pack(arrMins, changes, 0)>>32))
                 return front[i];
         }
         throw new NoSuchElementException();
-    // a verfie la methode -> parait correct mais ca depend de si on doit retourner un critere ou tous les criteres
     }
 
 

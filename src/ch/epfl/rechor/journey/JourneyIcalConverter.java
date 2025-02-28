@@ -44,8 +44,6 @@ public class JourneyIcalConverter {
             }
         }
 
-
-
         trip.add(IcalBuilder.Name.DESCRIPTION, legs.toString());
         trip.end();
         trip.end();
