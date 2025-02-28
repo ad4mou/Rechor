@@ -41,7 +41,7 @@ public class PackedCriteria {
      * @return True if the packed criteria contains departure minutes; false otherwise.
      */
     public static boolean hasDepMins( long criteria){
-        return criteria >> 51 != 0;
+        return (criteria & 0x7FF8000000000000L) != 0;
     }
 
     /**
@@ -54,7 +54,8 @@ public class PackedCriteria {
     public static int depMins(long criteria){
         Preconditions.checkArgument(hasDepMins(criteria));
 
-        criteria = criteria >> 51;
+        criteria = criteria >>> 51;
+        criteria = criteria & 0xFFF;
         int depMins = (int) criteria;
 
         return 4095 - depMins - 240 ;
@@ -123,7 +124,7 @@ public class PackedCriteria {
      * @return The packed criteria with the departure minutes removed.
      */
     public static long withoutDepMins(long criteria){
-        return criteria & ( -1L >>> 13);
+        return criteria & 0x8007FFFFFFFFFFFFL;
     }
 
     /**
@@ -135,10 +136,9 @@ public class PackedCriteria {
      */
     public static long withDepMins(long criteria, int depMins1){
 
-        criteria = criteria & ~(0x1FFFL<<51);
         depMins1+=240;
         depMins1 = 4095 - depMins1;
-        return criteria | (Integer.toUnsignedLong(depMins1) <<51);
+        return withoutDepMins(criteria) | (Integer.toUnsignedLong(depMins1) <<51);
     }
 
     /**
