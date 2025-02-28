@@ -30,7 +30,7 @@ public class PackedCriteria {
         arrMins = arrMins << 7;
         int criteria = arrMins | changes;
 
-        return (long) criteria << 32 | Integer.toUnsignedLong(payload);
+        return  Integer.toUnsignedLong(criteria) << 32 | Integer.toUnsignedLong(payload);
 
     }
 
@@ -84,9 +84,8 @@ public class PackedCriteria {
     public static int changes(long criteria){
         criteria = criteria >>> 32;
         criteria = criteria & 127;
-        int changes = (int) criteria;
 
-        return changes;
+        return  (int) criteria;
     }
 
     /**
