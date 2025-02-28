@@ -111,15 +111,28 @@ public final class ParetoFront {
 
 
             //galere
-            this.forEach(tuple -> {
+            /*this.forEach(tuple -> {
                 boolean dominates = true;
                 //if (that.forEach(value ->{PackedCriteria.dominatesOrIsEqual(tuple, value)})){
 
 
 
-            });
+            });*/
+
+            //sans lambda :
 
 
+            for (long l : builder) {
+                boolean dominates = true;
+                for (long value : that.builder) {
+                    if (dominates) {
+                        if (!PackedCriteria.dominatesOrIsEqual(l, PackedCriteria.withDepMins(value, depMins))) {
+                            dominates = false;
+                        }
+                    }
+                }
+                if (dominates) return true;
+            }
             return false;
         }
 
