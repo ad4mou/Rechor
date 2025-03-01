@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.function.LongConsumer;
 
+import static java.lang.String.valueOf;
+
 /*
  *	@author:      Adam Damou (391907)
  *  @author: Sacha Barnave-Gaffney (391280)
@@ -14,14 +16,14 @@ import java.util.function.LongConsumer;
  * Represents a Pareto Front of optimisation criteria
  */
 public final class ParetoFront {
-    private static long [] front;
+    private long [] front;
 
     /**
      * Constructor of ParetoFront
      * @param front list of criteria
      */
     private ParetoFront(long [] front) {
-        ParetoFront.front = front;
+        this.front = front;
     }
     public static final ParetoFront EMPTY = new ParetoFront(new long[0]);
 
@@ -76,52 +78,52 @@ public final class ParetoFront {
          */
         public Builder add(long packedTuple){
             int i = 0;
-            long temp = packedTuple | (0xFFFFFFFL);
+            long temp = packedTuple | 0xFFFFFFFL;
 
-            //Search for the insert position of the Tuple
-            while ((i < actualSize) && (builder[i] <= temp ) ) {
+            // Search for the insert position of the Tuple
+            while ((i < actualSize) && (builder[i] <= temp)) {
                 if (PackedCriteria.dominatesOrIsEqual(builder[i], packedTuple)) return this;
                 i++;
             }
             int count = 0;
 
-            //See if the new tuple dominates some of the tuples after it
+            // See if the new tuple dominates some of the tuples after it
             long[] nonDominated = new long[actualSize - i];
-            for (int j = i+1; j< actualSize; j++){
-                if (PackedCriteria.dominatesOrIsEqual(packedTuple,builder[j])){
+            for (int j = i + 1; j < actualSize; j++) {
+                if (PackedCriteria.dominatesOrIsEqual(packedTuple, builder[j])) {
                     count++;
-                }
-                else {
+                } else {
                     nonDominated[j - i - count] = builder[j];
                 }
             }
 
-            //if there is at least one tuple dominated by the new one
+            // If there is at least one tuple dominated by the new one
             if (count > 0) {
                 while (!PackedCriteria.dominatesOrIsEqual(packedTuple, builder[i])) i++;
-                //builder[i] = packedTuple;
                 long[] newFront = new long[builder.length];
-                System.arraycopy(builder, 0, newFront, 0, i );
+                System.arraycopy(builder, 0, newFront, 0, i);
                 newFront[i] = packedTuple;
-                System.arraycopy(nonDominated,0, newFront, i + 1, nonDominated.length);
+                System.arraycopy(nonDominated, 0, newFront, i + 1, nonDominated.length);
                 actualSize = i + nonDominated.length;
+                builder = newFront;
             }
 
-            // if no tuple is dominated by the new one
-            else if (count == 0){
-                // if capacity is equal to actual size, we increase the front size
-                if (actualSize == builder.length){
-                    long[] newFront = new long[(int)Math.round( builder.length * 1.5)];
+            // If no tuple is dominated by the new one
+            else {
+                // If capacity is equal to actual size, we increase the front size
+                if (actualSize == builder.length) {
+                    long[] newFront = new long[(int) Math.round(builder.length * 1.5)];
                     System.arraycopy(builder, 0, newFront, 0, i);
                     newFront[i] = packedTuple;
-                    System.arraycopy(builder, i, newFront, i+1, builder.length - i);
+                    System.arraycopy(builder, i, newFront, i + 1, builder.length - i);
                     builder = newFront;
                 }
-                //if it's not, we simply add the tuple to its position
+                // If it's not, we simply add the tuple to its position
                 else {
+                    System.arraycopy(builder, i, builder, i + 1, actualSize - i);
                     builder[i] = packedTuple;
                 }
-                actualSize +=1;
+                actualSize += 1;
             }
             return this;
         }
@@ -139,11 +141,6 @@ public final class ParetoFront {
         }
 
         public boolean fullyDominates(Builder that, int depMins){
-
-
-
-
-
             for (long l : builder) {
                 boolean dominates = true;
                 for (long value : that.builder) {
@@ -206,16 +203,18 @@ public final class ParetoFront {
         sb.append("ParetoFront [");
 
         forEach(value -> {
+            sb.append("(");
             if (PackedCriteria.hasDepMins(value)) {
-                sb.append("(Departure: ").append(PackedCriteria.depMins(value));
+                sb.append("Departure: ").append(PackedCriteria.depMins(value)).append(", ");
             }
-            sb.append(", Arrival: ")
+            sb.append("Arrival: ")
                     .append(PackedCriteria.arrMins(value))
                     .append(", Changes: ")
                     .append(PackedCriteria.changes(value))
                     .append(")")
-                    .append("\n");
+                    .append(",");
         });
+        if (sb.length() > 15) sb.deleteCharAt(sb.length()-1);
         sb.append("]");
         return sb.toString();
 
