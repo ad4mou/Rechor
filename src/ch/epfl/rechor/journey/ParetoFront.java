@@ -72,9 +72,9 @@ public final class ParetoFront {
         }
 
         /**
-         * add
-         * @param packedTuple
-         * @return
+         * will add the given criteria to the front if it is not dominated by the others (and removes those it dominates)
+         * @param packedTuple the criteria to add
+         * @return the builder with this addition done
          */
         public Builder add(long packedTuple){
             int i = 0;
@@ -128,6 +128,12 @@ public final class ParetoFront {
             return this;
         }
 
+        /**
+         * @param arrMins the arrival minutes
+         * @param changes the changes during the trip
+         * @param payload the useful data
+         * @return the Builder a criteria that has the given values added to it
+         */
         public Builder add(int arrMins, int changes, int payload) {
 
             add(PackedCriteria.pack(arrMins, changes, payload));
@@ -135,11 +141,21 @@ public final class ParetoFront {
             return this;
         }
 
+        /**
+         *
+         * @param that another Builder
+         * @return the Builder with all the criteria of the given Builder added to it
+         */
         public Builder addAll(Builder that){
             that.forEach(this::add);
             return this;
         }
 
+        /**
+         * @param that another Builder
+         * @param depMins departure minutes
+         * @return True if at least on criteria dominates all the other Builder's criteria with the given departure minutes and False otherwise
+         */
         public boolean fullyDominates(Builder that, int depMins){
             for (long l : builder) {
                 boolean dominates = true;
@@ -155,18 +171,29 @@ public final class ParetoFront {
             return false;
         }
 
+        /**
+         * makes all the criteria of the builder do a given action
+         * @param action the action to do
+         */
         public void forEach(LongConsumer action){
             for (int i = 0; i< actualSize; i++){
                 action.accept(builder[i]);
             }
         }
 
+        /**
+         * Makes the Builder into a Pareto Front
+         * @return the built Pareto Front
+         */
         public ParetoFront build(){
             long [] front = new long[actualSize];
             System.arraycopy(builder, 0, front, 0, actualSize);
             return new ParetoFront(front);
         }
 
+        /**
+         * @return the Builder and all its criteria in string format
+         */
         public String toString(){
             return this.build().toString();
         }
@@ -174,12 +201,19 @@ public final class ParetoFront {
     }
 
 
-
+    /**
+     * @return the size of the Pareto Front
+     */
     public int size(){
         return front.length;
     }
 
-
+    /**
+     * @param arrMins arrival Minutes
+     * @param changes number of changes
+     * @return the criteria in the Pareto Front that has these values
+     * @throws  NoSuchElementException if there is no such element in the front
+     */
     public long get(int arrMins, int changes) {
         for (int i = 0; i < front.length; i++) {
             if (PackedCriteria.withoutDepMins(front[i])>>32 == (PackedCriteria.pack(arrMins, changes, 0)>>32))
@@ -188,15 +222,19 @@ public final class ParetoFront {
         throw new NoSuchElementException();
     }
 
-
+    /**
+     * makes all the criteria of the front do a given action
+     * @param action the action to do
+     */
     public void forEach(LongConsumer action){
         for (int i = 0; i < front.length; i++) {
             action.accept(front[i]);
         }
     }
 
-
-    //Pas mal comme ca mais peut etre mieux
+    /**
+     * @return the front and all its criteria in string format
+     */
     @Override
     public String toString(){
         StringBuilder sb = new StringBuilder();
