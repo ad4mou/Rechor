@@ -1,10 +1,16 @@
 package ch.epfl.rechor.journey;
 
+import ch.epfl.rechor.FormatterFr;
+
+import java.time.Duration;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.function.LongConsumer;
 
+import static ch.epfl.rechor.journey.PackedCriteria.arrMins;
+import static ch.epfl.rechor.journey.PackedCriteria.depMins;
 import static java.lang.String.valueOf;
 
 /*
@@ -66,7 +72,6 @@ public final class ParetoFront {
          * @return the front builder with all the criteria removed
          */
         public Builder clear(){
-            builder = new long[2];
             actualSize = 0;
             return this;
         }
@@ -89,7 +94,7 @@ public final class ParetoFront {
 
             // See if the new tuple dominates some of the tuples after it
             long[] nonDominated = new long[actualSize - i];
-            for (int j = i + 1; j < actualSize; j++) {
+            for (int j = i; j < actualSize; j++) {
                 if (PackedCriteria.dominatesOrIsEqual(packedTuple, builder[j])) {
                     count++;
                 } else {
@@ -101,9 +106,9 @@ public final class ParetoFront {
             if (count > 0) {
                 while (!PackedCriteria.dominatesOrIsEqual(packedTuple, builder[i])) i++;
                 long[] newFront = new long[builder.length];
-                System.arraycopy(builder, 0, newFront, 0, i);
+                System.arraycopy(builder, 0, newFront, 0, i-1);
                 newFront[i] = packedTuple;
-                System.arraycopy(nonDominated, 0, newFront, i + 1, nonDominated.length);
+                if (count < actualSize - i)  System.arraycopy(nonDominated, 0, newFront, i + 1, nonDominated.length);
                 actualSize = i + nonDominated.length;
                 builder = newFront;
             }
@@ -186,9 +191,11 @@ public final class ParetoFront {
          * @return the built Pareto Front
          */
         public ParetoFront build(){
-            long [] front = new long[actualSize];
+            if (actualSize == 0) return EMPTY;
+            else {long [] front = new long[actualSize];
             System.arraycopy(builder, 0, front, 0, actualSize);
             return new ParetoFront(front);
+            }
         }
 
         /**
@@ -238,22 +245,21 @@ public final class ParetoFront {
     @Override
     public String toString(){
         StringBuilder sb = new StringBuilder();
-        sb.append("ParetoFront [");
+        sb.append("ParetoFront {");
 
         forEach(value -> {
             sb.append("(");
             if (PackedCriteria.hasDepMins(value)) {
-                sb.append("Departure: ").append(PackedCriteria.depMins(value)).append(", ");
+                sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,depMins(value)/60 ,depMins(value)%60, 0 ))).append(", ");
             }
-            sb.append("Arrival: ")
-                    .append(PackedCriteria.arrMins(value))
-                    .append(", Changes: ")
+            sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,arrMins(value)/60 ,arrMins(value)%60, 0 )))
+                    .append(", ")
                     .append(PackedCriteria.changes(value))
                     .append(")")
-                    .append(",");
+                    .append(", ");
         });
-        if (sb.length() > 15) sb.deleteCharAt(sb.length()-1);
-        sb.append("]");
+        if (sb.length() > 15) sb.delete(sb.length()-2, sb.length());
+        sb.append("}");
         return sb.toString();
 
     }
