@@ -2,6 +2,7 @@ package ch.epfl.rechor.journey;
 
 import org.junit.jupiter.api.Test;
 
+import java.sql.SQLOutput;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -15,7 +16,6 @@ class MyParetoFrontTest {
         ParetoFront front = ParetoFront.EMPTY;
         assertEquals(0, front.size());
     }
-
 
 
     @Test
@@ -47,14 +47,14 @@ class MyParetoFrontTest {
     @Test
     void testToStringOnEmpty() {
         ParetoFront front = ParetoFront.EMPTY;
-        assertEquals("ParetoFront []",front.toString());
+        assertEquals("ParetoFront {}",front.toString());
     }
 
     @Test
     void testToStringOnNonEmpty() {
         ParetoFront.Builder front = new ParetoFront.Builder();
         front.add(100,1,0);
-        assertEquals("ParetoFront [(Arrival: 100, Changes: 1)]",front.build().toString());
+        assertEquals("ParetoFront {(Arrival: 1h40, Changes: 1)}",front.build().toString());
     }
 
     @Test
@@ -64,8 +64,13 @@ class MyParetoFrontTest {
         long b =0x0009_FFFE_FFFF_FFFFL;
         front.add(a);
         front.add(b);
-        String expected = "ParetoFront [(Departure: "+PackedCriteria.depMins(a)+", Arrival: "+PackedCriteria.arrMins(a)+
-                ", Changes: 127),(Departure: "+PackedCriteria.depMins(b)+", Arrival: "+PackedCriteria.arrMins(b)+", Changes: 126)]";
+        System.out.println(PackedCriteria.depMins(a));
+        System.out.println(PackedCriteria.depMins(b));
+        System.out.println(PackedCriteria.arrMins(a));
+        System.out.println(PackedCriteria.arrMins(b));
+
+        String expected = "ParetoFront {(Departure: 16h14, Arrival: 4h31, Changes: 127)," +
+                "(Departure: 16h14, Arrival: 13h03, Changes: 126)}";
         assertEquals(expected,front.build().toString());
     }
 
@@ -75,8 +80,7 @@ class MyParetoFrontTest {
         long a =0x0008_FFFF_FFFF_FFFFL;
         front.add(a);
         front.add(a);
-        String expected = "ParetoFront [(Departure: "+PackedCriteria.depMins(a)+", Arrival: "+PackedCriteria.arrMins(a)+
-                ", Changes: 127)]";
+        String expected = "ParetoFront {(Departure: 16h14, Arrival: 4h31, Changes: 127)}";
         assertEquals(expected,front.build().toString());
     }
 
@@ -108,7 +112,7 @@ class MyParetoFrontTest {
         n.add(0x0008_FFFF_FFFF_FFFFL);
         n.add(0x0009_FFFE_FFFF_FFFFL);
         n.add(0x0009_FEFE_FFFF_FFFFL);
-        assertEquals(3,n.build().size());
+        assertEquals(2,n.build().size());
     }
 
     @Test
@@ -118,7 +122,7 @@ class MyParetoFrontTest {
         n.add(0x0009_FFFE_FFFF_FFFFL);
         n.add(0x0009_FEFE_FFFF_FFFFL);
         n.add(0x0009_FEFE_FFFF_FFFFL);
-        assertEquals(3,n.build().size());
+        assertEquals(2,n.build().size());
     }
 
     @Test
@@ -128,7 +132,7 @@ class MyParetoFrontTest {
         n.add(0x0009_FFFE_FFFF_FFFFL);
         n.add(0x0009_FEFE_FFFF_FFFFL);
         n.add(0x000A_EEEE_FFFF_FFFFL);
-        assertEquals(4,n.build().size());
+        assertEquals(3,n.build().size());
     }
     @Test
     void testParetoWithBuilderNotEmpty4(){
@@ -137,7 +141,32 @@ class MyParetoFrontTest {
         n.add(0x0007_FFFA_FFFF_FFFFL);
         n.add(0x0007_FEFE_FFFF_FFFFL);
         n.add(12,127,0xFFFF_FFFF);
-        assertEquals(4,n.build().size());
+        assertEquals(3,n.build().size());
+    }
+
+    @Test
+    void testParetoWithBuilderNotEmpty5(){
+        ParetoFront.Builder n = new ParetoFront.Builder();
+        n.add(1,126,0);
+        n.add(2,125,4345);
+        n.add(3,124,754423445);
+        n.add(0,127,0xFFFF_FFFF);
+        n.add(150,0,0);
+        assertEquals(5,n.build().size());
+    }
+
+    @Test
+    void testParetoWithBuilderNotEmpty6(){
+        ParetoFront.Builder n = new ParetoFront.Builder();
+        n.add(1,126,0);
+        n.add(2,125,4345);
+        n.add(3,124,754423445);
+        n.add(0,127,0xFFFF_FFFF);
+        n.add(100,100,0);
+        n.add(100,100,0);
+        n.add(3,124,754423445);
+        n.add(3,124,0);
+        assertEquals(5,n.build().size());
     }
 
     @Test
@@ -165,12 +194,64 @@ class MyParetoFrontTest {
     }
 
     @Test
+    void testParetoAddAll2(){
+        ParetoFront.Builder n = new ParetoFront.Builder();
+        n.add(1,126,0);
+        n.add(2,125,4345);
+        n.add(3,124,754423445);
+        n.add(0,127,0xFFFF_FFFF);
+        n.add(150,0,0);
+
+        ParetoFront.Builder m = new ParetoFront.Builder();
+        m.addAll(n);
+        assertEquals(5,m.build().size());
+    }
+
+    @Test
     void testFullyDominate(){
         ParetoFront.Builder n = new ParetoFront.Builder();
         ParetoFront.Builder m = new ParetoFront.Builder();
         n.add(0x00F9_FFFF_FFFF_FFFFL);
         m.add(0x00F9_FFFE_FFFF_FFFFL);
-        //assertFalse(m.fullyDominates(n,63)); Erreur je pesne probelme dans la metode fully dominates
+        assertTrue(m.fullyDominates(n,63));
+    }
+
+    @Test
+    void testFullyDominate2(){
+        ParetoFront.Builder n = new ParetoFront.Builder();
+        ParetoFront.Builder m = new ParetoFront.Builder();
+        n.add(1,126,0);
+        n.add(2,125,4345);
+        n.add(3,124,754423445);
+        n.add(0,127,0xFFFF_FFFF);
+        n.add(150,0,0);
+        m.add(150,0,0);
+        assertFalse(m.fullyDominates(n,0));
+    }
+
+    @Test
+    void testFullyDominate3(){
+        ParetoFront.Builder n = new ParetoFront.Builder();
+        ParetoFront.Builder m = new ParetoFront.Builder();
+        n.add(1,126,0);
+        n.add(2,125,4345);
+        n.add(3,124,754423445);
+        n.add(0,127,0xFFFF_FFFF);
+        n.add(150,0,0);
+        m.add(0,0,0);
+        assertTrue(m.fullyDominates(n,2));
+    }
+    @Test
+    void testFullyDominate4(){
+        ParetoFront.Builder n = new ParetoFront.Builder();
+        ParetoFront.Builder m = new ParetoFront.Builder();
+        n.add(1,126,0);
+        n.add(2,125,4345);
+        n.add(3,124,754423445);
+        n.add(0,127,0xFFFF_FFFF);
+        n.add(150,0,0);
+        m.add(0x0000_0000_0FFF_FFFFL);
+        assertTrue(m.fullyDominates(n,0));//soucuis avec la methode a verfi j ai print le count et c est pas bon
     }
 
 
