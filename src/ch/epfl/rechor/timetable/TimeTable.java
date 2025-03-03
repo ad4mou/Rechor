@@ -73,7 +73,7 @@ public interface TimeTable {
         if (isStationId(stopId)) {
             return stopId;
         } else {
-            return platforms().stationId(stopId);
+            return platforms().stationId(stopId - stations().size());
         }
     }
 
@@ -83,7 +83,7 @@ public interface TimeTable {
      */
     default String platformName(int stopId) {
         if (isPlatformId(stopId)) {
-            return platforms().name(stationId(stopId));
+            return platforms().name(stopId - stations().size());
         } else {
             return null;
         }
