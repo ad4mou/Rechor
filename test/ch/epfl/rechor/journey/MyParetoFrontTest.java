@@ -171,6 +171,41 @@ class MyParetoFrontTest {
     }
 
     @Test
+    void testParetoWithBuilderNotEmpty7(){
+        ParetoFront.Builder n = new ParetoFront.Builder();
+        n.add(PackedCriteria.withDepMins(pack(0,120,0), 6));
+        n.add(PackedCriteria.withDepMins(pack(1000,0,6855), 5));
+        n.add(PackedCriteria.withDepMins(pack(50,50,0), 4));
+        n.add(PackedCriteria.withDepMins(pack(10,119,0), 3));
+        n.add(PackedCriteria.withDepMins(pack(100,12,0), 2));
+        n.add(PackedCriteria.withDepMins(pack(0,25,0), 1));
+        n.add(PackedCriteria.withDepMins(pack(0,0,0), 0));
+        assertEquals(7,n.build().size());
+    }
+
+    @Test
+    void testParetoWithBuilderNotEmpty8(){
+        ParetoFront.Builder n = new ParetoFront.Builder();
+        n.add(PackedCriteria.withDepMins(pack(0,120,0), 6));
+        n.add(PackedCriteria.withDepMins(pack(1000,0,6855), 5));
+        n.add(PackedCriteria.withDepMins(pack(50,50,0), 4));
+        n.add(PackedCriteria.withDepMins(pack(10,119,0), 3));
+        n.add(PackedCriteria.withDepMins(pack(100,12,0), 2));
+        n.add(PackedCriteria.withDepMins(pack(0,25,0), 1));
+        n.add(PackedCriteria.withDepMins(pack(0,0,0), 0));
+        n.add(PackedCriteria.withDepMins(pack(0,120,0), 6));
+        n.add(PackedCriteria.withDepMins(pack(1000,0,6855), 5));
+        n.add(PackedCriteria.withDepMins(pack(50,50,0), 4));
+        n.add(PackedCriteria.withDepMins(pack(10,119,0), 3));
+        n.add(PackedCriteria.withDepMins(pack(100,12,0), 2));
+        n.add(PackedCriteria.withDepMins(pack(0,25,0), 1));
+        n.add(PackedCriteria.withDepMins(pack(0,0,0), 0));
+        n.add(PackedCriteria.withDepMins(pack(0,1,0), 1));
+
+        assertEquals(7,n.build().size());
+    }
+
+    @Test
     void testParetoClear(){
         ParetoFront.Builder n = new ParetoFront.Builder();
         n.add(0x0007_FBFF_FFFF_FFFFL);
