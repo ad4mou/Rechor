@@ -93,12 +93,12 @@ public final class ParetoFront {
             int count = 0;
 
             // See if the new tuple dominates some of the tuples after it
-            long[] nonDominated = new long[actualSize - i];
-            for (int j = i; j < actualSize; j++) {
+            long[] nonDominated = new long[actualSize];//enlever le -i ici aussi
+            for (int j = 0; j < actualSize; j++) {
                 if (PackedCriteria.dominatesOrIsEqual(packedTuple, builder[j])) {
                     count++;
                 } else {
-                    nonDominated[j - i - count] = builder[j];
+                    nonDominated[j - count] = builder[j]; //enleve le i du au corriger
                 }
             }
 
@@ -106,10 +106,10 @@ public final class ParetoFront {
             if (count > 0) {
                 while (!PackedCriteria.dominatesOrIsEqual(packedTuple, builder[i])) i++;
                 long[] newFront = new long[builder.length];
-                System.arraycopy(builder, 0, newFront, 0, i-1);
+                System.arraycopy(builder, 0, newFront, 0, i);//enlevr le -1
                 newFront[i] = packedTuple;
-                if (count < actualSize - i)  System.arraycopy(nonDominated, 0, newFront, i + 1, nonDominated.length);
-                actualSize = i + nonDominated.length;
+                if (count < actualSize - i)  System.arraycopy(nonDominated, 0, newFront, i + 1, actualSize-count-i);
+                actualSize = actualSize-count+1;
                 builder = newFront;
             }
 
@@ -117,7 +117,7 @@ public final class ParetoFront {
             else {
                 // If capacity is equal to actual size, we increase the front size
                 if (actualSize == builder.length) {
-                    long[] newFront = new long[(int) Math.round(builder.length * 1.5)];
+                    long[] newFront = new long[(int) Math.round(builder.length * 1.5)+1];
                     System.arraycopy(builder, 0, newFront, 0, i);
                     newFront[i] = packedTuple;
                     System.arraycopy(builder, i, newFront, i + 1, builder.length - i);
@@ -159,19 +159,24 @@ public final class ParetoFront {
         /**
          * @param that another Builder
          * @param depMins departure minutes
-         * @return True if at least on criteria dominates all the other Builder's criteria with the given departure minutes and False otherwise
+         * @return True if at least one criteria dominates all the other Builder's criterias with the given departure minutes and False otherwise
          */
         public boolean fullyDominates(Builder that, int depMins){
             for (long l : builder) {
                 boolean dominates = true;
+                int count = 0;
+                long withDepMins = PackedCriteria.withDepMins(l, depMins);
                 for (long value : that.builder) {
-                    if (dominates) {
-                        if (!PackedCriteria.dominatesOrIsEqual(l, PackedCriteria.withDepMins(value, depMins))) {
-                            dominates = false;
-                        }
+                    long adjustedValue = PackedCriteria.withDepMins(value, depMins);
+                    if (PackedCriteria.dominatesOrIsEqual(withDepMins, adjustedValue)) {
+                        count=count+1;
                     }
+                    System.out.println(count);
+
                 }
-                if (dominates) return true;
+                if (count == that.build().size()) {
+                    return true;
+                }
             }
             return false;
         }
@@ -250,15 +255,18 @@ public final class ParetoFront {
         forEach(value -> {
             sb.append("(");
             if (PackedCriteria.hasDepMins(value)) {
-                sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,depMins(value)/60 ,depMins(value)%60, 0 ))).append(", ");
+                sb.append("Departure: ");
+                sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,(depMins(value)/60)%24 ,depMins(value)%60, 0 ))).append(", ");
             }
-            sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,arrMins(value)/60 ,arrMins(value)%60, 0 )))
+            sb.append("Arrival: ");
+            sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,(arrMins(value)/60)%24 ,arrMins(value)%60, 0 )))
                     .append(", ")
+                    .append("Changes: ")
                     .append(PackedCriteria.changes(value))
                     .append(")")
-                    .append(", ");
+                    .append(",");
         });
-        if (sb.length() > 15) sb.delete(sb.length()-2, sb.length());
+        if (sb.length() > 15) sb.delete(sb.length()-1, sb.length());
         sb.append("}");
         return sb.toString();
 
