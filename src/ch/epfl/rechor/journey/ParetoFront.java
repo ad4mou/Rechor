@@ -9,8 +9,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.function.LongConsumer;
 
-import static ch.epfl.rechor.journey.PackedCriteria.arrMins;
-import static ch.epfl.rechor.journey.PackedCriteria.depMins;
+import static ch.epfl.rechor.journey.PackedCriteria.*;
 import static java.lang.String.valueOf;
 
 /*
@@ -90,26 +89,26 @@ public final class ParetoFront {
                 if (PackedCriteria.dominatesOrIsEqual(builder[i], packedTuple)) return this;
                 i++;
             }
-            int count = 0;
 
+            int Dominated = 0;
+            int notDominated = 0;
             // See if the new tuple dominates some of the tuples after it
-            long[] nonDominated = new long[actualSize];//enlever le -i ici aussi
-            for (int j = 0; j < actualSize; j++) {
-                if (PackedCriteria.dominatesOrIsEqual(packedTuple, builder[j])) {
-                    count++;
-                } else {
-                    nonDominated[j - count] = builder[j]; //enleve le i du au corriger
+            for (int j = i; j < actualSize; j++) { // il ne peut pas y avoir d'éléments dominés derrière le nouveau, Impossible.
+                if (!PackedCriteria.dominatesOrIsEqual(packedTuple, builder[j])) {
+                    notDominated++;
+                    builder[i - 1 + notDominated] = builder[j]; //enleve le i du au corriger
                 }
+                else Dominated++;
             }
 
             // If there is at least one tuple dominated by the new one
-            if (count > 0) {
-                while (!PackedCriteria.dominatesOrIsEqual(packedTuple, builder[i])) i++;
+            if (Dominated>0){
+                //while (!PackedCriteria.dominatesOrIsEqual(packedTuple, builder[i])) i++;
                 long[] newFront = new long[builder.length];
-                System.arraycopy(builder, 0, newFront, 0, i);//enlevr le -1
+                System.arraycopy(builder, 0, newFront, 0, i);//enlevé le -1
                 newFront[i] = packedTuple;
-                if (count < actualSize - i)  System.arraycopy(nonDominated, 0, newFront, i + 1, actualSize-count-i);
-                actualSize = actualSize-count+1;
+                if (notDominated != 0)  System.arraycopy(builder, i, newFront, i + 1, notDominated);
+                actualSize = i + 1 + notDominated; //+1 for element 0
                 builder = newFront;
             }
 
@@ -162,24 +161,22 @@ public final class ParetoFront {
          * @return True if at least one criteria dominates all the other Builder's criterias with the given departure minutes and False otherwise
          */
         public boolean fullyDominates(Builder that, int depMins){
-            for (long l : builder) {
-                boolean dominates = true;
-                int count = 0;
-                long withDepMins = PackedCriteria.withDepMins(l, depMins);
-                for (long value : that.builder) {
-                    long adjustedValue = PackedCriteria.withDepMins(value, depMins);
-                    if (PackedCriteria.dominatesOrIsEqual(withDepMins, adjustedValue)) {
-                        count=count+1;
+            boolean dominates = true;
+            for (int i = 0; i<actualSize ; i++){
+                dominates = true;
+                for (int j = 0; j< that.actualSize; j++){
+                    if (dominates) {
+                        if (!PackedCriteria.dominatesOrIsEqual(builder[i], withDepMins(that.builder[j], depMins))) {
+                            dominates = false;
+                        }
                     }
-                    System.out.println(count);
 
                 }
-                if (count == that.build().size()) {
-                    return true;
-                }
+                if (dominates) return true;
             }
             return false;
         }
+
 
         /**
          * makes all the criteria of the builder do a given action

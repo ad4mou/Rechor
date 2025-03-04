@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 
+import static ch.epfl.rechor.journey.PackedCriteria.pack;
 import static org.junit.jupiter.api.Assertions.*;
 
 class MyParetoFrontTest {
@@ -29,7 +30,7 @@ class MyParetoFrontTest {
         ParetoFront.Builder front = new ParetoFront.Builder();
         front.add(100,1,0);
         ParetoFront l = front.build();
-        assertEquals(PackedCriteria.pack(100,1,0), l.get(100, 1));
+        assertEquals(pack(100,1,0), l.get(100, 1));
     }
 
     @Test
@@ -40,7 +41,7 @@ class MyParetoFrontTest {
         ParetoFront l = front.build();
         List<Long> collected = new ArrayList<>();
         l.forEach(collected::add);
-        assertEquals(List.of(PackedCriteria.pack(99, 2,0), PackedCriteria.pack(100, 1,0)), collected);
+        assertEquals(List.of(pack(99, 2,0), pack(100, 1,0)), collected);
 
     }
 
@@ -217,16 +218,19 @@ class MyParetoFrontTest {
     }
 
     @Test
-    void testFullyDominate2(){
+    void testFullyDominateWithOnlyOneNotDominated(){
         ParetoFront.Builder n = new ParetoFront.Builder();
         ParetoFront.Builder m = new ParetoFront.Builder();
-        n.add(1,126,0);
-        n.add(2,125,4345);
-        n.add(3,124,754423445);
-        n.add(0,127,0xFFFF_FFFF);
-        n.add(150,0,0);
-        m.add(150,0,0);
-        assertFalse(m.fullyDominates(n,0));
+        n.add(9*60,126,0);
+        n.add(12*60,125,4345);
+        n.add(10*60+10,124,754423445);
+        n.add(8*60+59,127,0xFFFF_FFFF);
+        n.add(8*30,12,0);
+        m.add(PackedCriteria.withDepMins(pack(8*60+ 45,3,0), 8*60 + 3));
+        m.add(PackedCriteria.withDepMins(pack(8* 60 + 48,4,0), 8*60));
+
+
+        assertFalse(m.fullyDominates(n,7*60 + 59));
     }
 
     @Test
@@ -238,20 +242,21 @@ class MyParetoFrontTest {
         n.add(3,124,754423445);
         n.add(0,127,0xFFFF_FFFF);
         n.add(150,0,0);
-        m.add(0,0,0);
+        m.add(PackedCriteria.withDepMins(pack(0,0,0), 3));
         assertTrue(m.fullyDominates(n,2));
     }
     @Test
     void testFullyDominate4(){
         ParetoFront.Builder n = new ParetoFront.Builder();
         ParetoFront.Builder m = new ParetoFront.Builder();
-        n.add(1,126,0);
-        n.add(2,125,4345);
-        n.add(3,124,754423445);
-        n.add(0,127,0xFFFF_FFFF);
-        n.add(150,0,0);
-        m.add(0x0000_0000_0FFF_FFFFL);
-        assertTrue(m.fullyDominates(n,0));//soucuis avec la methode a verfi j ai print le count et c est pas bon
+        n.add(60 + 30,3,0);
+        n.add(60 + 32,5,4345);
+        n.add(60 + 33,8,754423445);
+        n.add(60 +20,10,0xFFFF_FFFF);
+        n.add(2* 60,2,0);
+
+        m.add(PackedCriteria.withDepMins(pack(60 + 10, 1, 4728), 61));
+        assertTrue(m.fullyDominates(n,60));
     }
 
 

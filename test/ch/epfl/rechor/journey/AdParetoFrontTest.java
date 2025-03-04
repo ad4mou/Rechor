@@ -20,8 +20,8 @@ class AdParetoFrontTest {
         front.add(8*60 + 4, 1, 0xA7F32CF1 );
         // { (8h00, 3), (8h00, 4), (8h01, 2), (8h02, 1), (8h03, 0), (8h04, 1)}
 
-        assertEquals("ParetoFront {(8h00, 3), (8h01, 2), (8h02, 1), (8h03, 0)}",   front.toString());
-
+        //assertEquals("ParetoFront {(8h00, 3), (8h01, 2), (8h02, 1), (8h03, 0)}",   front.toString());
+        assertEquals("ParetoFront {(Arrival: 8h00, Changes: 3),(Arrival: 8h01, Changes: 2),(Arrival: 8h02, Changes: 1),(Arrival: 8h03, Changes: 0)}",   front.toString());
 
 
     }
@@ -47,8 +47,8 @@ class AdParetoFrontTest {
 
 
         //Probleme: le tri se fait mal car il garde (12h00, 0)
-        assertEquals("ParetoFront {(6h12, 8), (7h59, 1), (8h03, 0)}",   front.toString());
-
+        //assertEquals("ParetoFront {(6h12, 8), (7h59, 1), (8h03, 0)}",   front.toString());
+        assertEquals("ParetoFront {(Arrival: 6h12, Changes: 8),(Arrival: 7h59, Changes: 1),(Arrival: 8h03, Changes: 0)}",   front.toString());
 
 
     }
