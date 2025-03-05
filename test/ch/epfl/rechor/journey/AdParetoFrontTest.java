@@ -1,6 +1,7 @@
 package ch.epfl.rechor.journey;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.aggregator.AggregateWith;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -175,6 +176,23 @@ class AdParetoFrontTest {
         assertThrows(IllegalArgumentException.class, () ->{
             front.add(10 * 60, 3, 0x11111111);
         });
+    }
+
+    @Test
+    void getWorksWithNonTrivialFront(){
+
+        ParetoFront.Builder front = new ParetoFront.Builder();
+
+        front.add(PackedCriteria.withDepMins(PackedCriteria.pack(24 * 60 + 2, 4, 0x12345678), 24 * 60));
+        front.add(PackedCriteria.withDepMins(PackedCriteria.pack(14 * 60 + 41, 2, 0x12345678), 12 * 60 + 8));
+        front.add(PackedCriteria.withDepMins(PackedCriteria.pack(-120, 0, 0x12345678), -180));
+        front.add(PackedCriteria.withDepMins(PackedCriteria.pack(9 * 60 + 30, 1, 0x12345678), 8 * 60 + 1));
+        front.add(PackedCriteria.withDepMins(PackedCriteria.pack(29 * 60 + 49, 5, 0x12345678), 29 * 60 + 22));
+        front.add(PackedCriteria.withDepMins(PackedCriteria.pack(20 * 60 + 58, 3, 0x12345678), 18 * 60));
+
+        assertEquals( 0x61BA308212345678L, front.build().get(14*60+41, 2));
+
+
 
     }
 
