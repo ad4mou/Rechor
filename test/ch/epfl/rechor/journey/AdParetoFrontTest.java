@@ -192,7 +192,18 @@ class AdParetoFrontTest {
 
         assertEquals( 0x61BA308212345678L, front.build().get(14*60+41, 2));
 
+    }
 
+    @Test
+    void fullyDominatesWithEmptyBuilders(){
+
+        ParetoFront.Builder front1 = new ParetoFront.Builder();
+        ParetoFront.Builder front2 = new ParetoFront.Builder();
+
+        assertTrue(front1.fullyDominates(front2, 8*60));
+
+        front2.add(8*60+30, 3, 0x12345678);
+        assertFalse(front1.fullyDominates(front2, 8*60));
 
     }
 

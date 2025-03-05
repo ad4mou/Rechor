@@ -161,7 +161,8 @@ public final class ParetoFront {
          * @return True if at least one criteria dominates all the other Builder's criterias with the given departure minutes and False otherwise
          */
         public boolean fullyDominates(Builder that, int depMins){
-            boolean dominates = true;
+            if (that.actualSize == 0) return true;
+            boolean dominates = false;
             for (int i = 0; i<actualSize ; i++){
                 dominates = true;
                 for (int j = 0; j< that.actualSize; j++){
@@ -174,7 +175,7 @@ public final class ParetoFront {
                 }
                 if (dominates) return true;
             }
-            return false;
+            return dominates;
         }
 
 
