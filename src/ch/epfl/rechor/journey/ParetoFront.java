@@ -252,24 +252,31 @@ public final class ParetoFront {
         forEach(value -> {
             sb.append("(");
             if (PackedCriteria.hasDepMins(value)) {
-                sb.append("Departure: ");
-                int depHour;
-                if (depMins(value) <0) depHour = Math.floorMod(depMins(value)/60 - 1, 24);
-                else depHour = Math.floorMod( depMins(value)/60, 24);
-                sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,depHour ,Math.floorMod(depMins(value), 60), 0 ))).append(", ");
+                if (depMins(value) <0) {
+                    sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,Math.floorMod(depMins(value)/60 - 1, 24) ,Math.floorMod(depMins(value), 60), 0 )))
+                            .append("[J-1] ");
+                }
+                else {
+                    sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,Math.floorMod( depMins(value)/60, 24) ,Math.floorMod(depMins(value), 60), 0 )));
+                    if (depMins(value)>=24 * 60) sb.append("[J+1] ");
+                }
+                sb.append(", ");
             }
-            sb.append("Arrival: ");
-            int arrHour;
-            if (arrMins(value) <0) arrHour = Math.floorMod(arrMins(value)/60 - 1, 24);
-            else arrHour = Math.floorMod( arrMins(value)/60, 24);
-            sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,arrHour ,Math.floorMod(arrMins(value), 60), 0 )))
-                    .append(", ")
-                    .append("Changes: ")
+
+            if (arrMins(value) <0) {
+                sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,Math.floorMod(arrMins(value)/60 - 1, 24) ,Math.floorMod(arrMins(value), 60), 0 )))
+                        .append("[J-1] ");
+            }
+            else {
+                sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 , Math.floorMod( arrMins(value)/60, 24) ,Math.floorMod(arrMins(value), 60), 0 )));
+                if (arrMins(value)>=24 * 60) sb.append("[J+1] ");
+            }
+            sb.append(", ")
                     .append(PackedCriteria.changes(value))
                     .append(")")
-                    .append(",");
+                    .append(", ");
         });
-        if (sb.length() > 15) sb.delete(sb.length()-1, sb.length());
+        if (sb.length() > 15) sb.delete(sb.length()-2, sb.length());
         sb.append("}");
         return sb.toString();
 

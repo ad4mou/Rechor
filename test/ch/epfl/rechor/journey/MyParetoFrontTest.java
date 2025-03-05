@@ -55,7 +55,7 @@ class MyParetoFrontTest {
     void testToStringOnNonEmpty() {
         ParetoFront.Builder front = new ParetoFront.Builder();
         front.add(100,1,0);
-        assertEquals("ParetoFront {(Arrival: 1h40, Changes: 1)}",front.build().toString());
+        assertEquals("ParetoFront {(1h40, 1)}",front.build().toString());
     }
 
     @Test
@@ -65,13 +65,8 @@ class MyParetoFrontTest {
         long b =0x0009_FFFE_FFFF_FFFFL;
         front.add(a);
         front.add(b);
-        System.out.println(PackedCriteria.depMins(a));
-        System.out.println(PackedCriteria.depMins(b));
-        System.out.println(PackedCriteria.arrMins(a));
-        System.out.println(PackedCriteria.arrMins(b));
 
-        String expected = "ParetoFront {(Departure: 16h14, Arrival: 4h31, Changes: 127)," +
-                "(Departure: 16h14, Arrival: 13h03, Changes: 126)}";
+        String expected = "ParetoFront {(16h14[J+1] , 4h31, 127), (16h14[J+1] , 13h03, 126)}";
         assertEquals(expected,front.build().toString());
     }
 
@@ -81,7 +76,7 @@ class MyParetoFrontTest {
         long a =0x0008_FFFF_FFFF_FFFFL;
         front.add(a);
         front.add(a);
-        String expected = "ParetoFront {(Departure: 16h14, Arrival: 4h31, Changes: 127)}";
+        String expected = "ParetoFront {(16h14[J+1] , 4h31, 127)}";
         assertEquals(expected,front.build().toString());
     }
 
