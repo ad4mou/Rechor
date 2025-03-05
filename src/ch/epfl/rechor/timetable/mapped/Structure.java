@@ -34,6 +34,6 @@ public class Structure {
         return size;
     }
     int offset(int fieldIndex, int elementIndex){
-
+        return 3;
     }
 }
