@@ -66,7 +66,7 @@ class MyParetoFrontTest {
         front.add(a);
         front.add(b);
 
-        String expected = "ParetoFront {(16h14[J+1] , 4h31, 127), (16h14[J+1] , 13h03, 126)}";
+        String expected = "ParetoFront {(16h14[J+1], 4h31, 127), (16h14[J+1], 13h03, 126)}";
         assertEquals(expected,front.build().toString());
     }
 
@@ -76,7 +76,7 @@ class MyParetoFrontTest {
         long a =0x0008_FFFF_FFFF_FFFFL;
         front.add(a);
         front.add(a);
-        String expected = "ParetoFront {(16h14[J+1] , 4h31, 127)}";
+        String expected = "ParetoFront {(16h14[J+1], 4h31, 127)}";
         assertEquals(expected,front.build().toString());
     }
 

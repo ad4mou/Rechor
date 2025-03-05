@@ -252,24 +252,26 @@ public final class ParetoFront {
         forEach(value -> {
             sb.append("(");
             if (PackedCriteria.hasDepMins(value)) {
-                if (depMins(value) <0) {
-                    sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,Math.floorMod(depMins(value)/60 - 1, 24) ,Math.floorMod(depMins(value), 60), 0 )))
-                            .append("[J-1] ");
+                if (depMins(value) <0){
+                    if (depMins(value)%60 != 0) sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,Math.floorMod(depMins(value)/60 - 1, 24) ,Math.floorMod(depMins(value), 60), 0 )));
+                    else sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,Math.floorMod(depMins(value)/60, 24) ,Math.floorMod(depMins(value), 60), 0 )));
+                    sb.append("[J-1]");
                 }
                 else {
                     sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,Math.floorMod( depMins(value)/60, 24) ,Math.floorMod(depMins(value), 60), 0 )));
-                    if (depMins(value)>=24 * 60) sb.append("[J+1] ");
+                    if (depMins(value)>=24 * 60) sb.append("[J+1]");
                 }
                 sb.append(", ");
             }
 
             if (arrMins(value) <0) {
-                sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,Math.floorMod(arrMins(value)/60 - 1, 24) ,Math.floorMod(arrMins(value), 60), 0 )))
-                        .append("[J-1] ");
+                if (arrMins(value)%60 != 0) sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,Math.floorMod(arrMins(value)/60 - 1, 24) ,Math.floorMod(arrMins(value), 60), 0 )));
+                else sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,Math.floorMod(arrMins(value)/60, 24) ,Math.floorMod(arrMins(value), 60), 0 )));
+                sb.append("[J-1]");
             }
             else {
                 sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 , Math.floorMod( arrMins(value)/60, 24) ,Math.floorMod(arrMins(value), 60), 0 )));
-                if (arrMins(value)>=24 * 60) sb.append("[J+1] ");
+                if (arrMins(value)>=24 * 60) sb.append("[J+1]");
             }
             sb.append(", ")
                     .append(PackedCriteria.changes(value))
