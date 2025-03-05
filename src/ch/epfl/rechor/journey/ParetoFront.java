@@ -253,10 +253,10 @@ public final class ParetoFront {
             sb.append("(");
             if (PackedCriteria.hasDepMins(value)) {
                 sb.append("Departure: ");
-                sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,(depMins(value)/60)%24 ,depMins(value)%60, 0 ))).append(", ");
+                sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,(((depMins(value)/60-1)%24)+24)%24 ,(((depMins(value)-1) %60) +60) %60, 0 ))).append(", ");
             }
             sb.append("Arrival: ");
-            sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,(arrMins(value)/60)%24 ,arrMins(value)%60, 0 )))
+            sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,(((arrMins(value)/60 - 1) %24 )+24)%24 ,((arrMins(value) %60) +60) %60, 0 )))
                     .append(", ")
                     .append("Changes: ")
                     .append(PackedCriteria.changes(value))

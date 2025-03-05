@@ -56,7 +56,12 @@ class AdParetoFrontTest {
     @Test
     void ParetoFrontWithNegativeTimes(){
         ParetoFront.Builder front = new ParetoFront.Builder();
-        front.add(-68, 3, 0xFFFF0000);
+        front.add(-68, 2, 0xFFFF0000);
+        front.add(-200, 3, 0xFFAC3201);
+        front.add(22*60+48, 1, 0xFFFF0000);
+
+        assertEquals("ParetoFront {(Arrival: 20h40, Changes: 3),(Arrival: 22h52, Changes: 3),(Arrival: 21h48, Changes: 1 )}", front.toString());
+
     }
 
 
