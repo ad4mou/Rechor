@@ -67,6 +67,9 @@ public final class ParetoFront {
             return actualSize == 0;
         }
 
+        public int effectiveCapacity(){ return actualSize;}
+
+        public long[] currentPareto(){ return builder;}
         /**
          * @return the front builder with all the criteria removed
          */
@@ -161,21 +164,19 @@ public final class ParetoFront {
          * @return True if at least one criteria dominates all the other Builder's criterias with the given departure minutes and False otherwise
          */
         public boolean fullyDominates(Builder that, int depMins){
-            if (that.actualSize == 0) return true;
-            boolean dominates = false;
-            for (int i = 0; i<actualSize ; i++){
-                dominates = true;
-                for (int j = 0; j< that.actualSize; j++){
-                    if (dominates) {
-                        if (!PackedCriteria.dominatesOrIsEqual(builder[i], withDepMins(that.builder[j], depMins))) {
-                            dominates = false;
-                        }
+            boolean atLeastOneDominates = true;
+            for (int i = 0; i< that.actualSize; i++){
+                atLeastOneDominates = false;
+                for (int j = 0; j<actualSize; j++){
+                    if (PackedCriteria.dominatesOrIsEqual(builder[j], withDepMins(that.builder[i], depMins))){
+                        atLeastOneDominates = true;
                     }
-
                 }
-                if (dominates) return true;
+                if (!atLeastOneDominates) return false;
             }
-            return dominates;
+            return atLeastOneDominates;
+
+
         }
 
 
@@ -284,4 +285,16 @@ public final class ParetoFront {
         return sb.toString();
 
     }
+    /* To String de Adam et Saad
+    @Override
+    public String toString() {
+        StringBuilder s = new StringBuilder();
+        forEach(value -> {
+            if (!hasDepMins(value)) {
+                s.append(arrMins(value)).append(" ").append(changes(value)).append(" ").append(payload(value)).append("\r\n");
+            } else {
+                s.append(depMins(value)).append(" ").append(arrMins(value)).append(" ").append(changes(value)).append(" ").append(payload(value)).append("\r\n");
+            } });
+        return s.toString();
+    } */
 }
