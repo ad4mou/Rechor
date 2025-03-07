@@ -10,7 +10,6 @@ import ch.epfl.rechor.timetable.StationAliases;
 
 import java.nio.ByteBuffer;
 import java.util.List;
-import ch.epfl.rechor.timetable.mapped.Structure.Field;
 
 import static ch.epfl.rechor.timetable.mapped.Structure.FieldType.U16;
 import static ch.epfl.rechor.timetable.mapped.Structure.field;
@@ -18,8 +17,8 @@ import static ch.epfl.rechor.timetable.mapped.Structure.field;
 public final class BufferedStationAliases implements StationAliases {
     private final List<String> stringTable;
     private final StructuredBuffer buffer;
-    private final int ALIAS_ID = 0;
-    private final int STATION_NAME_ID = 1;
+    public static final int ALIAS_ID = 0;
+    public static final int STATION_NAME_ID = 1;
 
     public BufferedStationAliases(List<String> stringTable, ByteBuffer buffer){
         this.stringTable = List.copyOf(stringTable);
@@ -36,10 +35,23 @@ public final class BufferedStationAliases implements StationAliases {
      */
     public String alias(int id){
         return stringTable.get(buffer.getU16(ALIAS_ID, id));
+    }
 
+    /**
+     * @param id the index of the alias.
+     * @return the station name corresponding to the alias.
+     * @throws IndexOutOfBoundsException if the index is invalid.
+     */
+    public String stationName(int id){
+        return stringTable.get(buffer.getU16(STATION_NAME_ID, id));
     }
 
 
-
+    /**
+     * @return the size of the indexed data.
+     */
+    public int size(){
+        return buffer.size();
+    }
 
 }

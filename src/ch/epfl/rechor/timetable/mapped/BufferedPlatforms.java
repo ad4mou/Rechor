@@ -1,0 +1,59 @@
+package ch.epfl.rechor.timetable.mapped;
+
+
+/*
+ *	@author:      Adam Damou (391907)
+ *  @author: Sacha Barnave-Gaffney (391280)
+ */
+
+import ch.epfl.rechor.timetable.Platforms;
+
+import java.nio.ByteBuffer;
+import java.util.List;
+
+import static ch.epfl.rechor.timetable.mapped.Structure.field;
+
+/**
+ *
+ */
+public final class BufferedPlatforms implements Platforms {
+    public static final int NAME_ID = 0;
+    public static final int STATION_ID = 1;
+    private List<String> stringTable;
+    private StructuredBuffer buffer;
+
+    public BufferedPlatforms(List<String> stringTable, ByteBuffer buffer){
+        this.stringTable= List.copyOf(stringTable);
+        this.buffer = new StructuredBuffer(new Structure(
+                field(NAME_ID, Structure.FieldType.U16),
+                field(STATION_ID, Structure.FieldType.U16)), buffer);
+    }
+
+    /**
+     * @param id the index of the platform.
+     * @return the name of the platform.
+     * @throws IndexOutOfBoundsException if the index is invalid.
+     */
+    @Override
+    public String name(int id) {
+        return stringTable.get(buffer.getU16(NAME_ID,id));
+    }
+
+    /**
+     * @param id the index of the platform.
+     * @return the index of the station to which the platform belongs
+     * @throws IndexOutOfBoundsException if the index is invalid.
+     */
+    @Override
+    public int stationId(int id) {
+        return buffer.getU16(STATION_ID,id);
+    }
+
+    /**
+     * @return the size of the indexed data.
+     */
+    @Override
+    public int size() {
+        return buffer.size();
+    }
+}

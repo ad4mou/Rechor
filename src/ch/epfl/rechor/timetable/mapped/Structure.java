@@ -55,11 +55,11 @@ public class Structure {
         return new Field(index, type);
     }
 
-    int totalSize(){
+    public int totalSize(){
         return sizeTot;
     }
 
-    int offset(int fieldIndex, int elementIndex){
+    public int offset(int fieldIndex, int elementIndex){
         return sizeTot * elementIndex + tabOffset[fieldIndex];
     }
 }

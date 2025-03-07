@@ -20,22 +20,22 @@ public class StructuredBuffer {
         this.structure = structure;
 
     }
-    int size(){
+    public int size(){
         return buffer.capacity()/structure.totalSize();
     }
 
 
 
-    int getU8(int fieldIndex, int elementIndex){
-        //Faut Check si les index sont valides ou pas ?
+    public int getU8(int fieldIndex, int elementIndex){
         return Byte.toUnsignedInt(buffer.get(structure.offset(fieldIndex, elementIndex)));
     }
 
-    int getU16(int fieldIndex, int elementIndex){
+
+    public int getU16(int fieldIndex, int elementIndex){
         return Short.toUnsignedInt(buffer.getShort(structure.offset(fieldIndex, elementIndex)));
     }
 
-    int getS32(int fieldIndex, int elementIndex){
+    public int getS32(int fieldIndex, int elementIndex){
         return buffer.getInt(structure.offset(fieldIndex, elementIndex));
     }
 
