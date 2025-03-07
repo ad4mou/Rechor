@@ -67,9 +67,6 @@ public final class ParetoFront {
             return actualSize == 0;
         }
 
-        public int effectiveCapacity(){ return actualSize;}
-
-        public long[] currentPareto(){ return builder;}
         /**
          * @return the front builder with all the criteria removed
          */
@@ -285,16 +282,5 @@ public final class ParetoFront {
         return sb.toString();
 
     }
-    /* To String de Adam et Saad
-    @Override
-    public String toString() {
-        StringBuilder s = new StringBuilder();
-        forEach(value -> {
-            if (!hasDepMins(value)) {
-                s.append(arrMins(value)).append(" ").append(changes(value)).append(" ").append(payload(value)).append("\r\n");
-            } else {
-                s.append(depMins(value)).append(" ").append(arrMins(value)).append(" ").append(changes(value)).append(" ").append(payload(value)).append("\r\n");
-            } });
-        return s.toString();
-    } */
+
 }

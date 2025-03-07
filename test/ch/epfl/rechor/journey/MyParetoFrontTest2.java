@@ -15,6 +15,18 @@ import java.util.NoSuchElementException;
 
 public class MyParetoFrontTest2 {
     /*
+    To String de Adam et Saad
+    @Override
+    public String toString() {
+        StringBuilder s = new StringBuilder();
+        forEach(value -> {
+            if (!hasDepMins(value)) {
+                s.append(arrMins(value)).append(" ").append(changes(value)).append(" ").append(payload(value)).append("\r\n");
+            } else {
+                s.append(depMins(value)).append(" ").append(arrMins(value)).append(" ").append(changes(value)).append(" ").append(payload(value)).append("\r\n");
+            } });
+        return s.toString();
+    }
      @Test
      public void ParetoFrontConstructorTest() {
          Builder builder = new Builder();
