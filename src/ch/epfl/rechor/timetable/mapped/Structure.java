@@ -37,9 +37,11 @@ public class Structure {
     }
 
     public Structure(Field... fields){
+        this.fields = new Field[fields.length];
         System.arraycopy(fields, 0, this.fields, 0, fields.length);
 
         this.tabOffset = new int[fields.length];
+
         for (int i = 0; i < fields.length; i++) {
             Preconditions.checkArgument(fields[i].index==i);
             tabOffset[i] = size;
@@ -58,6 +60,7 @@ public class Structure {
     }
 
     int offset(int fieldIndex, int elementIndex){
-        return tabOffset[fieldIndex]* elementIndex +elementIndex ;
+        //return tabOffset[fieldIndex]* elementIndex +elementIndex ;
+        return sizeTot * elementIndex + tabOffset[fieldIndex];
     }
 }

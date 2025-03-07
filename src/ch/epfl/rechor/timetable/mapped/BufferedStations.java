@@ -9,25 +9,25 @@ import java.util.List;
  *	@author:      Adam Damou (391907)
  *  @author: Sacha Barnave-Gaffney (391280)
  */
+
+
 public final class BufferedStations implements Stations {
-    static final int STATION_ID = 0;
-    static final int ALIAS_ID = 1;
-    static final int STATION_NAME_ID = 2;
-    static final int LATITUDE = 3;
-    static final int LONGITUDE = 4;
+    static final int NAME_ID = 0;
+    static final int LON = 1;
+    static final int LAT = 2;
     static final double SCALE = Math.scalb( 360,-32);
     private List<String> stringTable;
     private StructuredBuffer buffer;
 
-    BufferedStations(List<String> stringTable, ByteBuffer buffer) {
-        this.stringTable = stringTable;
-        Structure st = new Structure(
-                new Structure.Field(0, Structure.FieldType.U16),
-                new Structure.Field(1, Structure.FieldType.U16),
-                new Structure.Field(2, Structure.FieldType.U16),
-                new Structure.Field(3, Structure.FieldType.S32),
-                new Structure.Field(4, Structure.FieldType.S32));
-        this.buffer = new StructuredBuffer(st, buffer);
+    public BufferedStations(List<String> stringTable, ByteBuffer buffer) {
+        this.stringTable = List.copyOf(stringTable);
+
+
+        this.buffer = new StructuredBuffer(new Structure(
+                        new Structure.Field(NAME_ID, Structure.FieldType.U16),
+                        new Structure.Field(LON, Structure.FieldType.S32),
+                        new Structure.Field(LAT, Structure.FieldType.S32))
+                        , buffer);
     }
 
     /**
@@ -37,7 +37,7 @@ public final class BufferedStations implements Stations {
      */
     @Override
     public String name(int id) {
-        return stringTable.get(buffer.getU16(STATION_NAME_ID, id));
+        return stringTable.get(buffer.getU16(NAME_ID, id));
     }
 
     /**
@@ -49,7 +49,7 @@ public final class BufferedStations implements Stations {
      */
     @Override
     public double longitude(int id) {
-        return buffer.getS32(LONGITUDE, id) * SCALE;
+        return buffer.getS32(LON, id) * SCALE;
     }
 
     /**
@@ -59,7 +59,7 @@ public final class BufferedStations implements Stations {
      */
     @Override
     public double latitude(int id) {
-        return buffer.getS32(LATITUDE, id) * SCALE;    }
+        return buffer.getS32(LAT, id) * SCALE;    }
 
     /**
      * @return the size of the indexed data.

@@ -11,8 +11,8 @@ import ch.epfl.rechor.Preconditions;
 import java.nio.ByteBuffer;
 
 public class StructuredBuffer {
-    private ByteBuffer buffer;
-    private Structure structure;
+    private final ByteBuffer buffer;
+    private final Structure structure;
 
     public StructuredBuffer(Structure structure, ByteBuffer buffer){
         Preconditions.checkArgument(buffer.capacity() % structure.totalSize()  == 0);
@@ -23,18 +23,22 @@ public class StructuredBuffer {
     int size(){
         return buffer.capacity()/structure.totalSize();
     }
+
+
+
     int getU8(int fieldIndex, int elementIndex){
-        int offset = structure.offset(fieldIndex, elementIndex);
-        return Byte.toUnsignedInt(buffer.get(offset));
+        //Faut Check si les index sont valides ou pas ?
+        return Byte.toUnsignedInt(buffer.get(structure.offset(fieldIndex, elementIndex)));
     }
+
     int getU16(int fieldIndex, int elementIndex){
-        int offset = structure.offset(fieldIndex, elementIndex);
-        return Short.toUnsignedInt(buffer.getShort(offset));
+        return Short.toUnsignedInt(buffer.getShort(structure.offset(fieldIndex, elementIndex)));
     }
+
     int getS32(int fieldIndex, int elementIndex){
-        int offset = structure.offset(fieldIndex, elementIndex);
-        return buffer.getInt(offset);
+        return buffer.getInt(structure.offset(fieldIndex, elementIndex));
     }
+
 
 
 }
