@@ -60,7 +60,6 @@ public class Structure {
     }
 
     int offset(int fieldIndex, int elementIndex){
-        //return tabOffset[fieldIndex]* elementIndex +elementIndex ;
         return sizeTot * elementIndex + tabOffset[fieldIndex];
     }
 }

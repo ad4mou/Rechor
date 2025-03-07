@@ -1,0 +1,45 @@
+package ch.epfl.rechor.timetable.mapped;
+
+
+/*
+ *	@author:      Adam Damou (391907)
+ *  @author: Sacha Barnave-Gaffney (391280)
+ */
+
+import ch.epfl.rechor.timetable.StationAliases;
+
+import java.nio.ByteBuffer;
+import java.util.List;
+import ch.epfl.rechor.timetable.mapped.Structure.Field;
+
+import static ch.epfl.rechor.timetable.mapped.Structure.FieldType.U16;
+import static ch.epfl.rechor.timetable.mapped.Structure.field;
+
+public final class BufferedStationAliases implements StationAliases {
+    private final List<String> stringTable;
+    private final StructuredBuffer buffer;
+    private final int ALIAS_ID = 0;
+    private final int STATION_NAME_ID = 1;
+
+    public BufferedStationAliases(List<String> stringTable, ByteBuffer buffer){
+        this.stringTable = List.copyOf(stringTable);
+
+        this.buffer = new StructuredBuffer(new Structure(
+                field(ALIAS_ID, U16 ),
+                field(STATION_NAME_ID, U16)), buffer);
+    }
+
+    /**
+     * @param id the index of the alias.
+     * @return the alias corresponding to the given index.
+     * @throws IndexOutOfBoundsException if the index is invalid.
+     */
+    public String alias(int id){
+        return stringTable.get(buffer.getU16(ALIAS_ID, id));
+
+    }
+
+
+
+
+}

@@ -5,6 +5,8 @@ import ch.epfl.rechor.timetable.Stations;
 import java.nio.ByteBuffer;
 import java.util.List;
 
+import static ch.epfl.rechor.timetable.mapped.Structure.field;
+
 /*
  *	@author:      Adam Damou (391907)
  *  @author: Sacha Barnave-Gaffney (391280)
@@ -24,10 +26,9 @@ public final class BufferedStations implements Stations {
 
 
         this.buffer = new StructuredBuffer(new Structure(
-                        new Structure.Field(NAME_ID, Structure.FieldType.U16),
-                        new Structure.Field(LON, Structure.FieldType.S32),
-                        new Structure.Field(LAT, Structure.FieldType.S32))
-                        , buffer);
+                        field(NAME_ID, Structure.FieldType.U16),
+                        field(LON, Structure.FieldType.S32),
+                        field(LAT, Structure.FieldType.S32)), buffer);
     }
 
     /**
