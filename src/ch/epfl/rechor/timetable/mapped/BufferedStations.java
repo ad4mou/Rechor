@@ -3,6 +3,7 @@ package ch.epfl.rechor.timetable.mapped;
 import ch.epfl.rechor.timetable.Stations;
 
 import java.nio.ByteBuffer;
+import java.text.DecimalFormat;
 import java.util.List;
 
 import static ch.epfl.rechor.timetable.mapped.Structure.field;
@@ -50,7 +51,7 @@ public final class BufferedStations implements Stations {
      */
     @Override
     public double longitude(int id) {
-        return buffer.getS32(LON, id) * SCALE;
+        return (Math.round(buffer.getS32(LON, id) * SCALE*1000000)/1000000.0);
     }
 
     /**
@@ -60,7 +61,7 @@ public final class BufferedStations implements Stations {
      */
     @Override
     public double latitude(int id) {
-        return buffer.getS32(LAT, id) * SCALE;    }
+        return (Math.round(buffer.getS32(LAT, id) * SCALE*1000000)/1000000.0);    }
 
     /**
      * @return the size of the indexed data.
