@@ -19,13 +19,24 @@ public class AdBufferedStationAliasesTest {
 
     //Example 2.6.2
     @Test
-    void aliasWorksWithTrivialExample(){
+    void aliasAndStationNameWorksWithTrivialExample(){
+
         assertAll(
-                //() -> assertEquals()
+                () -> assertEquals("Losanna", a.alias(0)),
+                () -> assertEquals("Lausanne", a.stationName(0)),
+                () -> assertEquals("Anet", a.alias(1)),
+                () -> assertEquals("Ins", a.stationName(1)));
 
-
-        );
     }
+
+    @Test
+    void sizeWorksWithTrivialExample(){
+        assertEquals(2, a.size());
+    }
+
+
+
+
 
 
 
