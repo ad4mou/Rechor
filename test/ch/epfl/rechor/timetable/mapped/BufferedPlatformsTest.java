@@ -15,42 +15,88 @@ class BufferedPlatformsTest {
     byte[] bytes = hexFormat.parseHex("00 00 00 00 00 01 00 00 00 00 00 01");
     ByteBuffer b = ByteBuffer.wrap(bytes);
 
+    public List z = List.of("A","B","C","D","Paris","Marseille","Lille","Lyon","New York","Paname","NY","Parigi");
+    HexFormat hexFormat2 = HexFormat.ofDelimiter(" ");
+    byte[] bytes2 = hexFormat.parseHex("00 00 00 00 00 01 00 00 00 02 00 02");
+    ByteBuffer y = ByteBuffer.wrap(bytes2);
+
+
     @Test
-    void name() {
+    void V2name() {
         BufferedPlatforms c = new BufferedPlatforms(a,b);
         assertEquals("1",c.name(0));
     }
     @Test
-    void name2() {
+    void V2name2() {
         BufferedPlatforms c = new BufferedPlatforms(a,b);
         assertEquals("70",c.name(1));
     }
     @Test
-    void name3() {
+    void V2name3() {
         BufferedPlatforms c = new BufferedPlatforms(a,b);
         assertEquals("1",c.name(2));
     }
 
     @Test
-    void stationId() {
+    void V2stationId() {
         BufferedPlatforms c = new BufferedPlatforms(a,b);
         assertEquals(0,c.stationId(0));
     }
     @Test
-    void stationId2() {
+    void V2stationId2() {
         BufferedPlatforms c = new BufferedPlatforms(a,b);
         assertEquals(0,c.stationId(1));
     }
 
     @Test
-    void stationId3() {
+    void V2stationId3() {
         BufferedPlatforms c = new BufferedPlatforms(a,b);
         assertEquals(1,c.stationId(2));
     }
 
     @Test
-    void size() {
+    void V2size() {
         BufferedPlatforms c = new BufferedPlatforms(a,b);
+        assertEquals(3,c.size());
+    }
+
+
+    @Test
+    void name() {
+        BufferedPlatforms c = new BufferedPlatforms(z,y);
+        assertEquals("A",c.name(0));
+    }
+    @Test
+    void name2() {
+        BufferedPlatforms c = new BufferedPlatforms(z,y);
+        assertEquals("B",c.name(1));
+    }
+    @Test
+    void name3() {
+        BufferedPlatforms c = new BufferedPlatforms(z,y);
+        assertEquals("C",c.name(2));
+    }
+
+    @Test
+    void stationId() {
+        BufferedPlatforms c = new BufferedPlatforms(z,y);
+        assertEquals(0,c.stationId(0));
+    }
+    @Test
+    void stationId2() {
+        BufferedPlatforms c = new BufferedPlatforms(z,y);
+        assertEquals(0,c.stationId(1));
+    }
+
+    @Test
+    void stationId3() {
+        BufferedPlatforms c = new BufferedPlatforms(z,y);
+        assertEquals(2,c.stationId(2));
+    }
+
+    @Test
+    void size() {
+        BufferedPlatforms c = new BufferedPlatforms(z,y);
         assertEquals(3,c.size());
     }
 }
