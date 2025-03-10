@@ -14,14 +14,19 @@ import java.util.List;
 import static ch.epfl.rechor.timetable.mapped.Structure.field;
 
 /**
- *
+ * represents a flattened platforms table
  */
 public final class BufferedPlatforms implements Platforms {
     public static final int NAME_ID = 0;
     public static final int STATION_ID = 1;
-    private List<String> stringTable;
-    private StructuredBuffer buffer;
+    private final List<String> stringTable;
+    private final StructuredBuffer buffer;
 
+    /**
+     * creates a platforms table
+     * @param stringTable the List of Strings used to find the values referenced in the data2
+     * @param buffer the bytes table containing all the data
+     */
     public BufferedPlatforms(List<String> stringTable, ByteBuffer buffer){
         this.stringTable= List.copyOf(stringTable);
         this.buffer = new StructuredBuffer(new Structure(

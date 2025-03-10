@@ -14,14 +14,22 @@ import static ch.epfl.rechor.timetable.mapped.Structure.field;
  */
 
 
+/**
+ * represents a flattened stations table
+ */
 public final class BufferedStations implements Stations {
     static final int NAME_ID = 0;
     static final int LON = 1;
     static final int LAT = 2;
     static final double SCALE = Math.scalb( 360,-32);
-    private List<String> stringTable;
-    private StructuredBuffer buffer;
+    private final List<String> stringTable;
+    private final StructuredBuffer buffer;
 
+    /**
+     * creates a stations table
+     * @param stringTable the List of Strings used to find the values referenced in the data
+     * @param buffer the bytes table containing all the data
+     */
     public BufferedStations(List<String> stringTable, ByteBuffer buffer) {
         this.stringTable = List.copyOf(stringTable);
 

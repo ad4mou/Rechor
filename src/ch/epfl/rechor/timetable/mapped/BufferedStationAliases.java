@@ -14,12 +14,20 @@ import java.util.List;
 import static ch.epfl.rechor.timetable.mapped.Structure.FieldType.U16;
 import static ch.epfl.rechor.timetable.mapped.Structure.field;
 
+/**
+ * represents a flattened station aliases table
+ */
 public final class BufferedStationAliases implements StationAliases {
     private final List<String> stringTable;
     private final StructuredBuffer buffer;
     public static final int ALIAS_ID = 0;
     public static final int STATION_NAME_ID = 1;
 
+    /**
+     * creates a station aliases table
+     * @param stringTable the List of Strings used to find the values referenced in the data
+     * @param buffer the bytes table containing all the data
+     */
     public BufferedStationAliases(List<String> stringTable, ByteBuffer buffer){
         this.stringTable = List.copyOf(stringTable);
 
