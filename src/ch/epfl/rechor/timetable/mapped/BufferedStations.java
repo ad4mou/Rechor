@@ -21,7 +21,7 @@ public final class BufferedStations implements Stations {
     static final int NAME_ID = 0;
     static final int LON = 1;
     static final int LAT = 2;
-    static final double SCALE = Math.scalb( 360,-32);
+    public static final double SCALE = Math.scalb( 360,-32);
     private final List<String> stringTable;
     private final StructuredBuffer buffer;
 
@@ -59,7 +59,8 @@ public final class BufferedStations implements Stations {
      */
     @Override
     public double longitude(int id) {
-        return (Math.round(buffer.getS32(LON, id) * SCALE*1000000)/1000000.0);
+        //return (Math.round(buffer.getS32(LON, id) * SCALE*1000000)/1000000.0);
+        return buffer.getS32(LON, id) * SCALE;
     }
 
     /**
@@ -69,7 +70,9 @@ public final class BufferedStations implements Stations {
      */
     @Override
     public double latitude(int id) {
-        return (Math.round(buffer.getS32(LAT, id) * SCALE*1000000)/1000000.0);    }
+        //return (Math.round(buffer.getS32(LAT, id) * SCALE*1000000)/1000000.0);
+        return buffer.getS32(LAT, id) * SCALE;
+    }
 
     /**
      * @return the size of the indexed data.
