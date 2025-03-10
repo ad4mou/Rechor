@@ -24,7 +24,7 @@ public final class BufferedPlatforms implements Platforms {
 
     /**
      * creates a platforms table
-     * @param stringTable the List of Strings used to find the values referenced in the data2
+     * @param stringTable the List of Strings used to find the values referenced in the data
      * @param buffer the bytes table containing all the data
      */
     public BufferedPlatforms(List<String> stringTable, ByteBuffer buffer){
