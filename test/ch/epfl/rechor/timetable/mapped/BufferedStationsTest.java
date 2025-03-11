@@ -109,16 +109,108 @@ class BufferedStationsTest {
         12 | Washington | 38.895110, -77.036370 |
 
      */
+
+    // Comme les longitudes et latitudes ne sont meme pas arrondies, ca sert a rien de les tester
+    // Donc je mets la meme partout sauf les deux premiers
     ByteBuffer buffer = ByteBuffer.wrap(hexFormat.parseHex(
             "00 04 05 32 06 77 21 74 0c 1d" +
-                    " 00 05 04 dc cc 12 21 18 da 03"));
+                    " 00 05 05 04 5F C9 21 26 4E 24"+
+                    " 00 06 05 32 06 77 21 74 0c 1d" +
+                    " 00 07 05 32 06 77 21 74 0c 1d"  +
+                    " 00 08 05 32 06 77 21 74 0c 1d"+
+                    " 00 09 05 32 06 77 21 74 0c 1d" +
+                    " 00 0a 05 32 06 77 21 74 0c 1d" +
+                    " 00 0b 05 32 06 77 21 74 0c 1d" +
+                    " 00 0d 05 32 06 77 21 74 0c 1d" +
+                    " 00 0e 05 32 06 77 21 74 0c 1d" +
+                    " 00 0f 05 32 06 77 21 74 0c 1d" +
+                    " 00 10 05 32 06 77 21 74 0c 1d" +
+                    " 00 11 05 32 06 77 21 74 0c 1d" ));
+
     BufferedStations s = new BufferedStations(table,buffer);
 
 
     @Test
     void nameWorksWithBigBufferedStations(){
-        //assertEquals(47.043717, s.latitude(0));
-        //assertEquals(7.306047, s.longitude(0));
+        assertAll(
+                () -> assertEquals("Anet", s.name(0)),
+                () -> assertEquals("Bulle", s.name(1)),
+                () -> assertEquals("Chavannes", s.name(2)),
+                () -> assertEquals("EPFL", s.name(3)),
+                () -> assertEquals("Flon", s.name(4)),
+                () -> assertEquals("Ins", s.name(5)),
+                () -> assertEquals("Lausanne", s.name(6)),
+                () -> assertEquals("Lille", s.name(7)),
+                () -> assertEquals("Ouchy", s.name(8)),
+                () -> assertEquals("Palézieux", s.name(9)),
+                () -> assertEquals("Paris", s.name(10)),
+                () -> assertEquals("Renens", s.name(11)),
+                () -> assertEquals("Washington", s.name(12)));
     }
+
+    @Test
+    void longitudeAndLatitudeWorksWithBigBufferedStations(){
+        assertAll(
+                () -> assertEquals(0x05320677 * SCALE  , s.longitude(0)),
+                () -> assertEquals(0x21740c1d * SCALE, s.latitude(0) ),
+                () -> assertEquals(0x05045FC9 * SCALE, s.longitude(1)),
+                () -> assertEquals(0x21264E24 * SCALE, s.latitude(1)),
+                () -> assertEquals(0x05320677 * SCALE  , s.longitude(3)),
+                () -> assertEquals(0x21740c1d * SCALE, s.latitude(3) ),
+                () -> assertEquals(0x05320677 * SCALE  , s.longitude(5)),
+                () -> assertEquals(0x21740c1d * SCALE, s.latitude(5) ),
+                () -> assertEquals(0x05320677 * SCALE  , s.longitude(11)),
+                () -> assertEquals(0x21740c1d * SCALE, s.latitude(11) ),
+                () -> assertEquals(0x05320677 * SCALE  , s.longitude(7)),
+                () -> assertEquals(0x21740c1d * SCALE, s.latitude(7)));
+    }
+
+    @Test
+    void sizeWorksWithBigBufferedStations(){
+        assertEquals(13, s.size());
+    }
+
+
+    //Essayons de mélanger la stringtable pour compliquer les index
+    List otherTable = List.of("12","Palézieux" ,"Lille",  "70","Renens",  "Anet","Losanna",
+                            "Bulle","Washington",  "Chavannes", "EPFL","54",  "Flon",
+                            "Lausanne", "Ins", "12", "Ouchy" ,"43","4", "8", "10", "104", "58", "102",
+                                "Paris","1"  );
+
+    ByteBuffer otherBuffer = ByteBuffer.wrap(hexFormat.parseHex(
+            "00 05 05 32 06 77 21 74 0c 1d" +
+                    " 00 07 05 04 5F C9 21 26 4E 24"+
+                    " 00 09 05 32 06 77 21 74 0c 1d" +
+                    " 00 0a 05 32 06 77 21 74 0c 1d"  +
+                    " 00 0c 05 32 06 77 21 74 0c 1d"+
+                    " 00 0e 05 32 06 77 21 74 0c 1d" +
+                    " 00 0d 05 32 06 77 21 74 0c 1d" +
+                    " 00 02 05 32 06 77 21 74 0c 1d" +
+                    " 00 10 05 32 06 77 21 74 0c 1d" +
+                    " 00 01 05 32 06 77 21 74 0c 1d" +
+                    " 00 18 05 32 06 77 21 74 0c 1d" +
+                    " 00 04 05 32 06 77 21 74 0c 1d" +
+                    " 00 08 05 32 06 77 21 74 0c 1d"));
+
+    BufferedStations s2 = new BufferedStations(otherTable,otherBuffer);
+
+    @Test
+    void nameWorksWithShuffledStringTable(){
+        assertAll(
+                () -> assertEquals("Anet", s2.name(0)),
+                () -> assertEquals("Bulle", s2.name(1)),
+                () -> assertEquals("Chavannes", s2.name(2)),
+                () -> assertEquals("EPFL", s2.name(3)),
+                () -> assertEquals("Flon", s2.name(4)),
+                () -> assertEquals("Ins", s2.name(5)),
+                () -> assertEquals("Lausanne", s2.name(6)),
+                () -> assertEquals("Lille", s2.name(7)),
+                () -> assertEquals("Ouchy", s2.name(8)),
+                () -> assertEquals("Palézieux", s2.name(9)),
+                () -> assertEquals("Paris", s2.name(10)),
+                () -> assertEquals("Renens", s2.name(11)),
+                () -> assertEquals("Washington", s2.name(12)));
+    }
+
 
 }

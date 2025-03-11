@@ -59,7 +59,6 @@ public final class BufferedStations implements Stations {
      */
     @Override
     public double longitude(int id) {
-        //return (Math.round(buffer.getS32(LON, id) * SCALE*1000000)/1000000.0);
         return buffer.getS32(LON, id) * SCALE;
     }
 
@@ -70,7 +69,6 @@ public final class BufferedStations implements Stations {
      */
     @Override
     public double latitude(int id) {
-        //return (Math.round(buffer.getS32(LAT, id) * SCALE*1000000)/1000000.0);
         return buffer.getS32(LAT, id) * SCALE;
     }
 
