@@ -16,11 +16,6 @@ public class AdBufferedStationAliasesTest {
     byte[] bytes = hexFormat.parseHex("00 05 00 04 00 02 00 03");
     BufferedStationAliases a = new BufferedStationAliases(stringTable, ByteBuffer.wrap(bytes));
 
-    public List z = List.of("A","B","C","D","Paris","Marseille","Lille","Lyon","New York","Paname","NY","Parigi");
-    HexFormat hexFormats = HexFormat.ofDelimiter(" ");
-    byte[] bytes2 = hexFormat.parseHex("00 09 00 04 00 0A 00 08 00 0B 00 04");
-    BufferedStationAliases y = new BufferedStationAliases(z, ByteBuffer.wrap(bytes2));
-
 
     //Example 2.6.2
     @Test
@@ -34,6 +29,9 @@ public class AdBufferedStationAliasesTest {
 
     }
 
+    public List<String> z = List.of("A","B","C","D","Paris","Marseille","Lille","Lyon","New York","Paname","NY","Parigi");
+    byte[] bytes2 = hexFormat.parseHex("00 09 00 04 00 0A 00 08 00 0B 00 04");
+    BufferedStationAliases y = new BufferedStationAliases(z, ByteBuffer.wrap(bytes2));
     @Test
     void aliasAndStationNameWorksWithTrivialExample2(){
 
@@ -51,10 +49,53 @@ public class AdBufferedStationAliasesTest {
     }
 
 
+    //With a Bigger example :
+
+    List<String> Table = List.of("1","70", "Anet", "Ins", "Lausanne", "Losanna", "Palézieux" +
+            "A","B","C","D","Paris","Marseille","Lille","Lyon","New York","Paname","Parigi", "Genève", "Geneva" +
+            "londres", "London", "Nueva York", "Venise", "Venezia", "Bruxelles", "Brussel", "Rome", "Roma");
+
+
+    BufferedStationAliases sa = new BufferedStationAliases(Table, ByteBuffer.wrap(hexFormat.parseHex(
+            "03 02 05 04 10 0b 13 12 15 14 16 0f 18 17 1a 19 1c 1b")
+    ));
+
+
+    @Test
+    void aliasWorksWithBigExample() {
+
+        assertAll(
+                () -> assertEquals("Ins", sa.alias(0))),
+                () -> assertEquals("Losanna", sa.alias(1)),
+                () -> assertEquals("Paname", sa.alias(2)),
+                () -> assertEquals("Geneva", sa.alias(3)),
+                () -> assertEquals("London", sa.alias(4)),
+                () -> assertEquals("Nueva York", sa.alias(5)),
+                () -> assertEquals("Venezia", sa.alias(6)),
+                () -> assertEquals("Brussel", sa.alias(7)),
+                () -> assertEquals("Roma", sa.alias(8)));
+    }
+
+    @Test
+    void stationNameWorksWithBigExample(){
+        assertAll(
+                () -> assertEquals("Anet", sa.stationName(0)),
+                () -> assertEquals(),
+                () -> assertEquals(),
+                () -> assertEquals(),
+                () -> assertEquals(),
+                () -> assertEquals(),
+                () -> assertEquals(),
 
 
 
 
+
+        );
+
+
+
+    }
 
 
 
