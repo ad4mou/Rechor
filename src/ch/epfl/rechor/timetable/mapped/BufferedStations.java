@@ -18,10 +18,10 @@ import static ch.epfl.rechor.timetable.mapped.Structure.field;
  * represents a flattened stations table
  */
 public final class BufferedStations implements Stations {
-    static final int NAME_ID = 0;
-    static final int LON = 1;
-    static final int LAT = 2;
-    public static final double SCALE = Math.scalb( 360,-32);
+    private static final int NAME_ID = 0;
+    private static final int LON = 1;
+    private static final int LAT = 2;
+    private static final double SCALE = Math.scalb( 360,-32);
     private final List<String> stringTable;
     private final StructuredBuffer buffer;
 

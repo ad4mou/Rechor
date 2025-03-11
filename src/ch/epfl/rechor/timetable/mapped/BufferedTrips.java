@@ -18,8 +18,8 @@ import static ch.epfl.rechor.timetable.mapped.Structure.field;
  */
 public final class BufferedTrips implements Trips {
 
-    public static final int ROUTE_ID = 0;
-    public static final int DESTINATION_ID = 1;
+    private static final int ROUTE_ID = 0;
+    private static final int DESTINATION_ID = 1;
     private final List<String> stringTable;
     private final StructuredBuffer buffer;
 

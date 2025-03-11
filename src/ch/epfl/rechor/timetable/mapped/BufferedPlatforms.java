@@ -17,8 +17,8 @@ import static ch.epfl.rechor.timetable.mapped.Structure.field;
  * represents a flattened platforms table
  */
 public final class BufferedPlatforms implements Platforms {
-    public static final int NAME_ID = 0;
-    public static final int STATION_ID = 1;
+    private static final int NAME_ID = 0;
+    private static final int STATION_ID = 1;
     private final List<String> stringTable;
     private final StructuredBuffer buffer;
 

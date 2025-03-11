@@ -2,16 +2,19 @@ package ch.epfl.rechor.timetable.mapped;
 
 import org.junit.jupiter.api.Test;
 
-import static ch.epfl.rechor.timetable.mapped.BufferedPlatforms.STATION_ID;
-import static ch.epfl.rechor.timetable.mapped.BufferedStationAliases.ALIAS_ID;
-import static ch.epfl.rechor.timetable.mapped.BufferedStationAliases.STATION_NAME_ID;
+
 import static ch.epfl.rechor.timetable.mapped.BufferedStations.*;
 import static ch.epfl.rechor.timetable.mapped.Structure.FieldType.U16;
 import static ch.epfl.rechor.timetable.mapped.Structure.field;
 import static org.junit.jupiter.api.Assertions.*;
 
 class AdStructureTest {
-
+    private static final int NAME_ID = 0;
+    private static final int STATION_ID = 1;
+    private static final int LON = 1;
+    private static final int LAT = 2;
+    private static final int ALIAS_ID = 0;
+    private static final int STATION_NAME_ID = 1;
 
     @Test
     void constructorWorksWithTrivialExample() {
@@ -58,7 +61,7 @@ class AdStructureTest {
     @Test
     void structureOfPlatformsWorks() {
         Structure structure = new Structure(
-                field(BufferedPlatforms.NAME_ID, U16),
+                field(NAME_ID, U16),
                 field(STATION_ID, U16));
 
         assertAll(

@@ -20,8 +20,8 @@ import static ch.epfl.rechor.timetable.mapped.Structure.field;
 public final class BufferedStationAliases implements StationAliases {
     private final List<String> stringTable;
     private final StructuredBuffer buffer;
-    public static final int ALIAS_ID = 0;
-    public static final int STATION_NAME_ID = 1;
+    private static final int ALIAS_ID = 0;
+    private static final int STATION_NAME_ID = 1;
 
     /**
      * creates a station aliases table

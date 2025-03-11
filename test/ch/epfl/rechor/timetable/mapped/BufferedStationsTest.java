@@ -7,9 +7,9 @@ import java.util.ArrayList;
 import java.util.HexFormat;
 import java.util.List;
 
-import static ch.epfl.rechor.timetable.mapped.BufferedStations.SCALE;
 import static org.junit.jupiter.api.Assertions.*;
 class BufferedStationsTest {
+    private static final double SCALE = Math.scalb( 360,-32);
     //2.6.1 exemple
     public List a = List.of("1","70", "Anet", "Ins", "Lausanne", "Losanna", "Palézieux");
     HexFormat hexFormat = HexFormat.ofDelimiter(" ");
