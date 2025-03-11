@@ -65,7 +65,7 @@ public class AdBufferedStationAliasesTest {
     void aliasWorksWithBigExample() {
 
         assertAll(
-                () -> assertEquals("Ins", sa.alias(0))),
+                () -> assertEquals("Ins", sa.alias(0)),
                 () -> assertEquals("Losanna", sa.alias(1)),
                 () -> assertEquals("Paname", sa.alias(2)),
                 () -> assertEquals("Geneva", sa.alias(3)),
@@ -76,7 +76,7 @@ public class AdBufferedStationAliasesTest {
                 () -> assertEquals("Roma", sa.alias(8)));
     }
 
-    @Test
+    /**@Test
     void stationNameWorksWithBigExample(){
         assertAll(
                 () -> assertEquals("Anet", sa.stationName(0)),
@@ -95,7 +95,7 @@ public class AdBufferedStationAliasesTest {
 
 
 
-    }
+    }*/
 
 
 

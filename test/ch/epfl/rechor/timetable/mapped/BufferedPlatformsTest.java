@@ -99,4 +99,15 @@ class BufferedPlatformsTest {
         BufferedPlatforms c = new BufferedPlatforms(z,y);
         assertEquals(3,c.size());
     }
+
+    @Test
+    void size2() {
+        List u = List.of("A","B","C","D","Paris","Marseille","Lille","Lyon","New York","Paname","NY","Parigi");
+        HexFormat hexFormat2 = HexFormat.ofDelimiter(" ");
+        byte[] bytes2 = hexFormat.parseHex("00 00 00 00 00 01 00 00 00 02 00 02 00 01 00 01 00 02 00 01");
+        ByteBuffer y = ByteBuffer.wrap(bytes2);
+        BufferedPlatforms c = new BufferedPlatforms(u,y);
+        assertEquals(5,c.size());
+    }
+
 }
