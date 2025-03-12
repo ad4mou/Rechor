@@ -62,4 +62,6 @@ public final class BufferedTrips implements Trips {
     public int size() {
         return buffer.size();
     }
+
+
 }
