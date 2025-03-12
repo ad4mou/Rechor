@@ -51,14 +51,15 @@ public class AdBufferedStationAliasesTest {
 
     //With a Bigger example :
 
-    List<String> Table = List.of("1","70", "Anet", "Ins", "Lausanne", "Losanna", "Palézieux" +
-            "A","B","C","D","Paris","Marseille","Lille","Lyon","New York","Paname","Parigi", "Genève", "Geneva" +
-            "londres", "London", "Nueva York", "Venise", "Venezia", "Bruxelles", "Brussel", "Rome", "Roma");
+    List<String> Table = List.of("1","70", "Anet", "Ins", "Lausanne", "Losanna", "Palézieux",
+            "A","B","C","D","Paris","Marseille","Lille","Lyon","New York","Paname","Parigi", "Genève", "Geneva",
+            "Londres", "London", "Nueva York", "Venise", "Venezia", "Bruxelles", "Brussel", "Rome", "Roma");
 
 
-    BufferedStationAliases sa = new BufferedStationAliases(Table, ByteBuffer.wrap(hexFormat.parseHex(
-            "03 02 05 04 10 0b 13 12 15 14 16 0f 18 17 1a 19 1c 1b")
-    ));
+    BufferedStationAliases sa = new BufferedStationAliases(Table,
+                            ByteBuffer.wrap(hexFormat.parseHex(
+                                    "00 03 00 02 00 05 00 04 00 10 00 0b 00 13 00 12 00 15 00 14 00 16 00 0f " +
+                                            "00 18 00 17 00 1a 00 19 00 1c 00 1b")));
 
 
     @Test
@@ -76,26 +77,61 @@ public class AdBufferedStationAliasesTest {
                 () -> assertEquals("Roma", sa.alias(8)));
     }
 
-    /**@Test
+    @Test
     void stationNameWorksWithBigExample(){
         assertAll(
                 () -> assertEquals("Anet", sa.stationName(0)),
-                () -> assertEquals(),
-                () -> assertEquals(),
-                () -> assertEquals(),
-                () -> assertEquals(),
-                () -> assertEquals(),
-                () -> assertEquals(),
-
-
-
-
-
+                () -> assertEquals("Lausanne", sa.stationName(1)),
+                () -> assertEquals("Paris", sa.stationName(2)),
+                () -> assertEquals("Genève", sa.stationName(3)),
+                () -> assertEquals("Londres", sa.stationName(4)),
+                () -> assertEquals("New York", sa.stationName(5)),
+                () -> assertEquals("Venise", sa.stationName(6)),
+                () -> assertEquals("Bruxelles", sa.stationName(7)),
+                () -> assertEquals("Rome", sa.stationName(8))
         );
+    }
 
+    @Test
+    void sizeWorksWithBigExample(){
+        assertEquals(9, sa.size());
+    }
 
-
-    }*/
+    @Test
+    void throwsWithBigExample() {
+        assertAll(
+                () -> assertThrows(IndexOutOfBoundsException.class, () -> {
+                    sa.alias(-1);
+                }),
+                () -> assertThrows(IndexOutOfBoundsException.class, () -> {
+                    sa.alias(1500);
+                }),
+                () -> assertThrows(IndexOutOfBoundsException.class, () -> {
+                    sa.alias(9);
+                }),
+                () -> assertThrows(IndexOutOfBoundsException.class, () -> {
+                    sa.alias(10);
+                }),
+                () -> assertThrows(IndexOutOfBoundsException.class, () -> {
+                    sa.alias(100);
+                }),
+                () -> assertThrows(IndexOutOfBoundsException.class, () -> {
+                    sa.stationName(-12);
+                }),
+                () -> assertThrows(IndexOutOfBoundsException.class, () -> {
+                    sa.stationName(504);
+                }),
+                () -> assertThrows(IndexOutOfBoundsException.class, () -> {
+                    sa.stationName(11);
+                }),
+                () -> assertThrows(IndexOutOfBoundsException.class, () -> {
+                    sa.stationName(108);
+                }),
+                () -> assertThrows(IndexOutOfBoundsException.class, () -> {
+                    sa.stationName(100);
+                })
+        );
+    }
 
 
 

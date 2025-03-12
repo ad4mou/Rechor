@@ -110,4 +110,86 @@ class BufferedPlatformsTest {
         assertEquals(5,c.size());
     }
 
+    //Big Example
+
+    List<String> Table = List.of("1","70", "Anet", "Ins", "Lausanne", "Losanna", "Palézieux",
+            "A","B","C","D","Paris","Marseille","Lille","Lyon","New York","Paname","15", "Parigi", "Genève", "Geneva",
+            "Londres", "London", "Nueva York", "Venise", "38", "Venezia", "Bruxelles", "47", "Brussel", "Rome", "Roma");
+
+
+    BufferedPlatforms sa = new BufferedPlatforms(Table,
+            ByteBuffer.wrap(hexFormat.parseHex(
+                    "00 00 00 00 00 01 00 00 00 07 00 01 00 08 00 01 00 09 00 01 00 0a 00 01 " +
+                            "00 11 00 02 00 19 00 03 00 1c 00 04")));
+
+    @Test
+    void nameWorksWithBigExample(){
+        assertAll(
+                () -> assertEquals("1", sa.name(0)),
+                () -> assertEquals("70", sa.name(1)),
+                () -> assertEquals("A", sa.name(2)),
+                () -> assertEquals("B", sa.name(3)),
+                () -> assertEquals("C", sa.name(4)),
+                () -> assertEquals("D", sa.name(5)),
+                () -> assertEquals("15", sa.name(6)),
+                () -> assertEquals("38", sa.name(7)),
+                () -> assertEquals("47", sa.name(8)));
+    }
+
+
+    @Test
+    void stationIdWorksWithBigExample(){
+        assertAll(
+                () -> assertEquals(0 , sa.stationId(0)),
+                () -> assertEquals(0 , sa.stationId(1)),
+                () -> assertEquals(1 , sa.stationId(2)),
+                () -> assertEquals(1 , sa.stationId(3)),
+                () -> assertEquals(1 , sa.stationId(4)),
+                () -> assertEquals(1 , sa.stationId(5)),
+                () -> assertEquals(2 , sa.stationId(6)),
+                () -> assertEquals(3 , sa.stationId(7)),
+                () -> assertEquals(4 , sa.stationId(8))
+        );
+
+    }
+    @Test
+    void sizeWorksWithBigExample(){
+        assertEquals(9, sa.size());
+    }
+
+    @Test
+    void throwsWithBigExample() {
+        assertAll(
+                () -> assertThrows(IndexOutOfBoundsException.class, () -> {
+                    sa.name(-1);
+                }),
+                () -> assertThrows(IndexOutOfBoundsException.class, () -> {
+                    sa.name(1500);
+                }),
+                () -> assertThrows(IndexOutOfBoundsException.class, () -> {
+                    sa.name(9);
+                }),
+                () -> assertThrows(IndexOutOfBoundsException.class, () -> {
+                    sa.name(10);
+                }),
+                () -> assertThrows(IndexOutOfBoundsException.class, () -> {
+                    sa.name(100);
+                }),
+                () -> assertThrows(IndexOutOfBoundsException.class, () -> {
+                    sa.stationId(-12);
+                }),
+                () -> assertThrows(IndexOutOfBoundsException.class, () -> {
+                    sa.stationId(504);
+                }),
+                () -> assertThrows(IndexOutOfBoundsException.class, () -> {
+                    sa.stationId(11);
+                }),
+                () -> assertThrows(IndexOutOfBoundsException.class, () -> {
+                    sa.stationId(108);
+                }),
+                () -> assertThrows(IndexOutOfBoundsException.class, () -> {
+                    sa.stationId(100);
+                })
+        );
+    }
 }

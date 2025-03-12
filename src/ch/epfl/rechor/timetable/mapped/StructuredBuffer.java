@@ -26,7 +26,7 @@ public class StructuredBuffer {
      */
     public StructuredBuffer(Structure structure, ByteBuffer buffer){
         Preconditions.checkArgument(buffer.capacity() % structure.totalSize()  == 0);
-        this.buffer = buffer.duplicate();
+        this.buffer = buffer;
         this.structure = structure;
     }
 
