@@ -12,9 +12,9 @@ import ch.epfl.rechor.Preconditions;
  */
 public class Structure {
     private int size;
-    private int sizeTot;
-    private  Field[] fields;
-    private int[] tabOffset;
+    private final int sizeTot;
+    private final Field[] fields;
+    private final int[] tabOffset;
 
     /**
      * Represents the different types of fields : 8, 16 or 32 bits
