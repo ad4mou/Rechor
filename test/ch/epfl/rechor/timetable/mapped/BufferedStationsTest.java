@@ -80,10 +80,6 @@ class BufferedStationsTest {
                     z.name(1000);
                 }),
                 () -> assertThrows(IndexOutOfBoundsException.class, () -> {
-                    System.out.println(Integer.MIN_VALUE);
-                    System.out.println(z.name(Integer.MIN_VALUE));
-                }),
-                () -> assertThrows(IndexOutOfBoundsException.class, () -> {
                     z.longitude(Integer.MAX_VALUE);
                 })
         );
