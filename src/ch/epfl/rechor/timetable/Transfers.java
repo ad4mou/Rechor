@@ -26,7 +26,7 @@ public interface Transfers extends Indexed {
     int minutes(int id);
 
     /**
-     * @param stationId the index of the departure station.
+     * @param stationId the index of the arrival station.
      * @return the packed interval of all changes indexes of which the given station is the destination
      * @throws IndexOutOfBoundsException if stationId is invalid.
      */
