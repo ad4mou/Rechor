@@ -37,7 +37,6 @@ public final class BufferedTransfers implements Transfers {
         this.buffer = new StructuredBuffer(new Structure(field(DEP_STATION_ID, U16),
                             field(ARR_STATION_ID, U16), field(TRANSFER_MINUTES, U8)), buffer);
 
-        int stations = 1;
         int max = 0;
         for( int i =1; i<this.buffer.size(); i++){
             max = Math.max(max, this.buffer.getU16(ARR_STATION_ID, i));

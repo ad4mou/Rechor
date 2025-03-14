@@ -1,6 +1,5 @@
 package ch.epfl.rechor.timetable.mapped;
 
-import ch.epfl.rechor.journey.Vehicle;
 import org.junit.jupiter.api.Test;
 
 import java.nio.ByteBuffer;
@@ -9,72 +8,69 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class BufferedRoutesTest {
+class MyBufferedTripsTest {
     public List a = List.of("L1","L70", "Anet", "Ins", "Lausanne", "Losanna", "Palézieux","RE33","IR9","TGV 5","M1");
     HexFormat hexFormat = HexFormat.ofDelimiter(" ");
-    byte[] bytes = hexFormat.parseHex("00 00 03 00 01 03 00 07 02 00 08 02 00 09 02 00 0A 01");
+    byte[] bytes = hexFormat.parseHex("00 00 00 03 00 01 00 03 00 02 00 04 00 03 00 04 00 04 00 06");
     ByteBuffer b = ByteBuffer.wrap(bytes);
-    BufferedRoutes z = new BufferedRoutes(a,b);
-
+    BufferedTrips z = new BufferedTrips(a,b);
     @Test
-    void vehicle() {
+    void routeId() {
         assertAll(
-                () -> assertEquals(Vehicle.BUS, z.vehicle(0)),
-                () -> assertEquals(Vehicle.BUS, z.vehicle(1)),
-                () -> assertEquals(Vehicle.TRAIN, z.vehicle(2)),
-                () -> assertEquals(Vehicle.TRAIN, z.vehicle(3)),
-                () -> assertEquals(Vehicle.TRAIN, z.vehicle(4)),
-                () -> assertEquals(Vehicle.METRO, z.vehicle(5)));
+                () -> assertEquals(0, z.routeId(0)),
+                () -> assertEquals(1, z.routeId(1)),
+                () -> assertEquals(2, z.routeId(2)),
+                () -> assertEquals(3, z.routeId(3)),
+                () -> assertEquals(4, z.routeId(4)));
     }
 
     @Test
-    void name() {
+    void destination() {
         assertAll(
-                () -> assertEquals("L1", z.name(0)),
-                () -> assertEquals("L70", z.name(1)),
-                () -> assertEquals("RE33", z.name(2)),
-                () -> assertEquals("IR9", z.name(3)),
-                () -> assertEquals("TGV 5", z.name(4)),
-                () -> assertEquals("M1", z.name(5)));
+                () -> assertEquals("Ins", z.destination(0)),
+                () -> assertEquals("Ins", z.destination(1)),
+                () -> assertEquals("Lausanne", z.destination(2)),
+                () -> assertEquals("Lausanne", z.destination(3)),
+                () -> assertEquals("Palézieux", z.destination(4)));
     }
 
     @Test
     void size() {
-        assertEquals(6, z.size());
+        assertEquals(5, z.size());
     }
 
     @Test
     void throwsWithExample() {
         assertAll(
                 () -> assertThrows(IndexOutOfBoundsException.class, () -> {
-                    z.name(-1);
+                    z.destination(-1);
                 }),
                 () -> assertThrows(IndexOutOfBoundsException.class, () -> {
-                    z.name(-10);
+                    z.destination(-10);
                 }),
                 () -> assertThrows(IndexOutOfBoundsException.class, () -> {
-                    z.name(10000);
+                    z.destination(10000);
                 }),
                 () -> assertThrows(IndexOutOfBoundsException.class, () -> {
-                    z.name(10);
+                    z.destination(10);
                 }),
                 () -> assertThrows(IndexOutOfBoundsException.class, () -> {
-                    z.name(-7);
+                    z.destination(-7);
                 }),
                 () -> assertThrows(IndexOutOfBoundsException.class, () -> {
-                    z.vehicle(8);
+                    z.routeId(8);
                 }),
                 () -> assertThrows(IndexOutOfBoundsException.class, () -> {
-                    z.vehicle(-1);
+                    z.routeId(-1);
                 }),
                 () -> assertThrows(IndexOutOfBoundsException.class, () -> {
-                    z.vehicle(100);
+                    z.routeId(100);
                 }),
                 () -> assertThrows(IndexOutOfBoundsException.class, () -> {
-                    z.vehicle(-10000);
+                    z.routeId(-10000);
                 }),
                 () -> assertThrows(IndexOutOfBoundsException.class, () -> {
-                    z.vehicle(-2);
+                    z.routeId(-2);
                 })
         );
     }

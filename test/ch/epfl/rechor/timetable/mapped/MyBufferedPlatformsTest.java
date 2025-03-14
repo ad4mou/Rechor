@@ -8,7 +8,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class BufferedPlatformsTest {
+class MyBufferedPlatformsTest {
     // 2.6.2 orgin test
     public List a = List.of("1","70", "Anet", "Ins", "Lausanne", "Losanna", "Palézieux");
     HexFormat hexFormat = HexFormat.ofDelimiter(" ");

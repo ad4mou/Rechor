@@ -28,8 +28,8 @@ public final class BufferedConnections implements Connections {
     private static final int ARR_MINUTES = 3;
     private static final int TRIP_POS_ID = 4;
 
-    private StructuredBuffer connections;
-    private IntBuffer nextConnections;
+    private final StructuredBuffer connections;
+    private final IntBuffer nextConnections;
 
     /**
      * creates a connections table
