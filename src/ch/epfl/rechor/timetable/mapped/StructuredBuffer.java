@@ -45,6 +45,8 @@ public class StructuredBuffer {
      * @throws IndexOutOfBoundsException if one of the indexes is invalid
      */
     public int getU8(int fieldIndex, int elementIndex){
+        int a = structure.offset(fieldIndex, elementIndex);
+        int b = buffer.get(a);
         return Byte.toUnsignedInt(buffer.get(structure.offset(fieldIndex, elementIndex)));
     }
 

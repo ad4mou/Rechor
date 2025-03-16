@@ -42,7 +42,7 @@ public final class BufferedTrips implements Trips {
      */
     @Override
     public int routeId(int id) {
-        return buffer.getU16(ROUTE_ID,id); // A VERIF MAIS VU QUE C EST UN INT JE CROIS C'EST ÇA.
+        return buffer.getU16(ROUTE_ID,id);
     }
 
     /**

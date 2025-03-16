@@ -26,7 +26,7 @@ public final class BufferedTransfers implements Transfers {
     private static final int ARR_STATION_ID = 1;
     private static final int TRANSFER_MINUTES = 2;
 
-    private StructuredBuffer buffer;
+    private final StructuredBuffer buffer;
     private final int[] arrivingAt;
 
     /**
@@ -44,21 +44,16 @@ public final class BufferedTransfers implements Transfers {
         }
 
         arrivingAt = new int[max + 1];
-        int currentStationId = 0;
-        boolean otherStation = true;
+        int currentStationId = this.buffer.getU16(ARR_STATION_ID, 0);
         int first = 0;
-        for (int j = 0; j<this.buffer.size(); j++){
-            if (otherStation){
-                currentStationId = this.buffer.getU16(ARR_STATION_ID, j);
-                first = j;
-                otherStation = false;
-            }
+
+        for (int j = 1; j< this.buffer.size(); j++){
 
             if (currentStationId != this.buffer.getU16(ARR_STATION_ID, j)){
-                otherStation = true;
                 arrivingAt[currentStationId] = PackedRange.pack(first, j);
+                currentStationId = this.buffer.getU16(ARR_STATION_ID, j);
+                first = j;
             }
-
         }
 
 
