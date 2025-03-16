@@ -55,6 +55,8 @@ public final class BufferedTransfers implements Transfers {
                 first = j;
             }
         }
+        //add the last interval
+        arrivingAt[currentStationId] = PackedRange.pack(first, this.buffer.size());
 
 
 
@@ -101,11 +103,10 @@ public final class BufferedTransfers implements Transfers {
      */
     @Override
     public int minutesBetween(int depStationId, int arrStationId) {
-        for (int i =0; i<buffer.size();i++){
-            if ((depStationId(i) == depStationId) && ( buffer.getU16(ARR_STATION_ID, i) == arrStationId)){
+        for (int i = PackedRange.startInclusive(arrivingAt(arrStationId)); i< PackedRange.endExclusive(arrivingAt(arrStationId));i++){
+            if (depStationId(i) == depStationId) {
                 return minutes(i);
             }
-
         }
         throw new NoSuchElementException();
     }

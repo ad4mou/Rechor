@@ -160,7 +160,7 @@ class MyBufferedTripsTest {
                     trips.destination(10000);
                 }),
                 () -> assertThrows(IndexOutOfBoundsException.class, () -> {
-                    trips.destination(13);
+                    trips.destination(14);
                 }),
                 () -> assertThrows(IndexOutOfBoundsException.class, () -> {
                     trips.destination(-7);
