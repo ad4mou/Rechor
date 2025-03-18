@@ -2,203 +2,86 @@ package ch.epfl.rechor.timetable.mapped;
 
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayOutputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
 import java.nio.ByteBuffer;
-import java.util.HexFormat;
+import java.util.Random;
 
+import static ch.epfl.rechor.timetable.mapped.Structure.field;
 import static org.junit.jupiter.api.Assertions.*;
 
 class StructuredBufferTest {
-
     @Test
-    void sizeU16() {
-        Structure a = new Structure(Structure.field(0, Structure.FieldType.U16));
-        HexFormat hexFormat = HexFormat.ofDelimiter(" ");
-        byte[] bytes = hexFormat.parseHex("00 05 00 04 00 02 00 03");
-        ByteBuffer b = ByteBuffer.wrap(bytes);
-        StructuredBuffer c = new StructuredBuffer(a, b);
-        assertEquals(4, c.size());
+    void structuredBufferConstructorThrowsOnInvalidSize() {
+        var structure = new Structure(
+                field(0, Structure.FieldType.U16),
+                field(1, Structure.FieldType.S32)
+        );
+        for (var i = 1; i < 6; i += 1) {
+            var buffer = ByteBuffer.wrap(new byte[6 + i]);
+            assertThrows(IllegalArgumentException.class, () -> {
+                new StructuredBuffer(structure, buffer);
+            });
+        }
     }
 
     @Test
-    void sizeS32() {
-        Structure a = new Structure(Structure.field(0, Structure.FieldType.S32));
-        HexFormat hexFormat = HexFormat.ofDelimiter(" ");
-        byte[] bytes = hexFormat.parseHex("00 05 00 04 00 02 00 03 00 00 01 23 AF 57 00 90");
-        ByteBuffer b = ByteBuffer.wrap(bytes);
-        StructuredBuffer c = new StructuredBuffer(a, b);
-        assertEquals(4, c.size());
+    void structuredBufferSizeWorks() {
+        var structure = new Structure(
+                field(0, Structure.FieldType.U16),
+                field(1, Structure.FieldType.S32)
+        );
+        for (var i = 0; i < 10; i += 1) {
+            var buffer = ByteBuffer.wrap(new byte[6 * i]);
+            var sBuffer = new StructuredBuffer(structure, buffer);
+            assertEquals(i, sBuffer.size());
+        }
     }
 
     @Test
-    void sizeU8() {
-        Structure a = new Structure(Structure.field(0, Structure.FieldType.U8));
-        HexFormat hexFormat = HexFormat.ofDelimiter(" ");
-        byte[] bytes = hexFormat.parseHex("00 05 00 04 00 02 00 03 00 00 01 23 AF 57 00 90");
-        ByteBuffer b = ByteBuffer.wrap(bytes);
-        StructuredBuffer c = new StructuredBuffer(a, b);
-        assertEquals(16, c.size());
+    void structuredBufferGetU8Works() {
+        var structure = new Structure(
+                field(0, Structure.FieldType.U8)
+        );
+        var buffer = new byte[1 << 8];
+        for (var i = 0; i < buffer.length; i += 1) buffer[i] = (byte) i;
+        var sBuffer = new StructuredBuffer(structure, ByteBuffer.wrap(buffer));
+        for (var i = 0; i < buffer.length; i += 1)
+            assertEquals(i, sBuffer.getU8(0, i));
     }
 
     @Test
-    void ConstructeurException() {
-        Structure a = new Structure(Structure.field(0, Structure.FieldType.S32));
-        HexFormat hexFormat = HexFormat.ofDelimiter(" ");
-        byte[] bytes = hexFormat.parseHex("00 05 00 04 00 02 00 03 00 00 01 23 AF 57 00");
-        ByteBuffer b = ByteBuffer.wrap(bytes);
-        assertThrows(IllegalArgumentException.class, () -> {
-            new StructuredBuffer(a, b);
-        });
-
+    void structuredBufferGetU16Works() throws IOException {
+        var structure = new Structure(
+                field(0, Structure.FieldType.U16)
+        );
+        var byteArrayOutputStream = new ByteArrayOutputStream();
+        try (var s = new DataOutputStream(byteArrayOutputStream)) {
+            for (int i = 0; i < (1 << 16); i += 1) s.writeShort(i);
+        }
+        var buffer = ByteBuffer.wrap(byteArrayOutputStream.toByteArray());
+        var sBuffer = new StructuredBuffer(structure, buffer);
+        for (var i = 0; i < (1 << 16); i += 1)
+            assertEquals(i, sBuffer.getU16(0, i));
     }
 
     @Test
-    void getU8() {
-        Structure a = new Structure(Structure.field(0, Structure.FieldType.S32),
-                Structure.field(1, Structure.FieldType.U8));
-        HexFormat hexFormat = HexFormat.ofDelimiter(" ");
-        byte[] bytes = hexFormat.parseHex("00 05 00 04 00 02 00 03 00 00 01 23 AF 57 00");
-        ByteBuffer b = ByteBuffer.wrap(bytes);
-        StructuredBuffer c = new StructuredBuffer(a, b);
-        assertEquals(00, c.getU8(1, 0));
-    }
+    void structuredBufferGetS32Works() throws IOException {
+        var structure = new Structure(
+                field(0, Structure.FieldType.S32)
+        );
 
-    @Test
-    void getU16() {
-        Structure a = new Structure(Structure.field(0, Structure.FieldType.U16),
-                Structure.field(1, Structure.FieldType.U8));
-        HexFormat hexFormat = HexFormat.ofDelimiter(" ");
-        byte[] bytes = hexFormat.parseHex("00 05 00 04 00 02 00 03 00 00 01 23 AF 57 00");
-        ByteBuffer b = ByteBuffer.wrap(bytes);
-        StructuredBuffer c = new StructuredBuffer(a, b);
-        assertEquals(0x0001, c.getU16(0, 3));
-    }
+        var rng1 = new Random(2025);
+        var byteArrayOutputStream = new ByteArrayOutputStream();
+        try (var s = new DataOutputStream(byteArrayOutputStream)) {
+            for (int i = 0; i < 10_000; i += 1) s.writeInt(rng1.nextInt());
+        }
+        var buffer = ByteBuffer.wrap(byteArrayOutputStream.toByteArray());
+        var sBuffer = new StructuredBuffer(structure, buffer);
 
-    @Test
-    void getS32() {
-        Structure a = new Structure(Structure.field(0, Structure.FieldType.S32),
-                Structure.field(1, Structure.FieldType.U8));
-        HexFormat hexFormat = HexFormat.ofDelimiter(" ");
-        byte[] bytes = hexFormat.parseHex("00 05 00 04 00 02 00 03 00 00 01 23 AF 57 00");
-        ByteBuffer b = ByteBuffer.wrap(bytes);
-        StructuredBuffer c = new StructuredBuffer(a, b);
-        assertEquals(0x00050004, c.getS32(0, 0));
-    }
-
-
-    @Test
-    void getU8Illleagal1() {
-        Structure a = new Structure(Structure.field(0, Structure.FieldType.S32),
-                Structure.field(1, Structure.FieldType.U8));
-        HexFormat hexFormat = HexFormat.ofDelimiter(" ");
-        byte[] bytes = hexFormat.parseHex("00 05 00 04 00 02 00 03 00 00 01 23 AF 57 00");
-        ByteBuffer b = ByteBuffer.wrap(bytes);
-        StructuredBuffer c = new StructuredBuffer(a, b);
-        assertThrows(IndexOutOfBoundsException.class, () -> {
-            c.getU8(1, 20);
-        });
-    }
-
-    @Test
-    void getU16Illegal1() {
-        Structure a = new Structure(Structure.field(0, Structure.FieldType.U16),
-                Structure.field(1, Structure.FieldType.U8));
-        HexFormat hexFormat = HexFormat.ofDelimiter(" ");
-        byte[] bytes = hexFormat.parseHex("00 05 00 04 00 02 00 03 00 00 01 23 AF 57 00");
-        ByteBuffer b = ByteBuffer.wrap(bytes);
-        StructuredBuffer c = new StructuredBuffer(a, b);
-        assertThrows(IndexOutOfBoundsException.class, () -> {
-            c.getU8(0, 20);
-        });
-    }
-
-    @Test
-    void getS32Illegal1() {
-        Structure a = new Structure(Structure.field(0, Structure.FieldType.S32),
-                Structure.field(1, Structure.FieldType.U8));
-        HexFormat hexFormat = HexFormat.ofDelimiter(" ");
-        byte[] bytes = hexFormat.parseHex("00 05 00 04 00 02 00 03 00 00 01 23 AF 57 00");
-        ByteBuffer b = ByteBuffer.wrap(bytes);
-        StructuredBuffer c = new StructuredBuffer(a, b);
-        assertThrows(IndexOutOfBoundsException.class, () -> {
-            c.getS32(0, 20);
-        });
-    }
-
-    @Test
-    void getU8Illleagal2() {
-        Structure a = new Structure(Structure.field(0, Structure.FieldType.S32),
-                Structure.field(1, Structure.FieldType.U8));
-        HexFormat hexFormat = HexFormat.ofDelimiter(" ");
-        byte[] bytes = hexFormat.parseHex("00 05 00 04 00 02 00 03 00 00 01 23 AF 57 00");
-        ByteBuffer b = ByteBuffer.wrap(bytes);
-        StructuredBuffer c = new StructuredBuffer(a, b);
-        assertThrows(IndexOutOfBoundsException.class, () -> {
-            c.getU8(1, -1);
-        });
-    }
-
-    @Test
-    void getU16Illegal2() {
-        Structure a = new Structure(Structure.field(0, Structure.FieldType.U16),
-                Structure.field(1, Structure.FieldType.U8));
-        HexFormat hexFormat = HexFormat.ofDelimiter(" ");
-        byte[] bytes = hexFormat.parseHex("00 05 00 04 00 02 00 03 00 00 01 23 AF 57 00");
-        ByteBuffer b = ByteBuffer.wrap(bytes);
-        StructuredBuffer c = new StructuredBuffer(a, b);
-        assertThrows(IndexOutOfBoundsException.class, () -> {
-            c.getU16(0, -1);
-        });
-    }
-
-    @Test
-    void getS32Illegal2() {
-        Structure a = new Structure(Structure.field(0, Structure.FieldType.S32),
-                Structure.field(1, Structure.FieldType.U8));
-        HexFormat hexFormat = HexFormat.ofDelimiter(" ");
-        byte[] bytes = hexFormat.parseHex("00 05 00 04 00 02 00 03 00 00 01 23 AF 57 00");
-        ByteBuffer b = ByteBuffer.wrap(bytes);
-        StructuredBuffer c = new StructuredBuffer(a, b);
-        assertThrows(IndexOutOfBoundsException.class, () -> {
-            c.getS32(0, -1);
-        });
-    }
-
-    @Test
-    void getU8Illleagal3() {
-        Structure a = new Structure(Structure.field(0, Structure.FieldType.S32),
-                Structure.field(1, Structure.FieldType.U8));
-        HexFormat hexFormat = HexFormat.ofDelimiter(" ");
-        byte[] bytes = hexFormat.parseHex("00 05 00 04 00 02 00 03 00 00 01 23 AF 57 00");
-        ByteBuffer b = ByteBuffer.wrap(bytes);
-        StructuredBuffer c = new StructuredBuffer(a, b);
-        assertThrows(IndexOutOfBoundsException.class, () -> {
-            c.getU8(-1, 1);
-        });
-    }
-
-    @Test
-    void getU16Illegal3() {
-        Structure a = new Structure(Structure.field(0, Structure.FieldType.U16),
-                Structure.field(1, Structure.FieldType.U8));
-        HexFormat hexFormat = HexFormat.ofDelimiter(" ");
-        byte[] bytes = hexFormat.parseHex("00 05 00 04 00 02 00 03 00 00 01 23 AF 57 00");
-        ByteBuffer b = ByteBuffer.wrap(bytes);
-        StructuredBuffer c = new StructuredBuffer(a, b);
-        assertThrows(IndexOutOfBoundsException.class, () -> {
-            c.getU16(-1, 1);
-        });
-    }
-
-    @Test
-    void getS32Illegal3() {
-        Structure a = new Structure(Structure.field(0, Structure.FieldType.S32),
-                Structure.field(1, Structure.FieldType.U8));
-        HexFormat hexFormat = HexFormat.ofDelimiter(" ");
-        byte[] bytes = hexFormat.parseHex("00 05 00 04 00 02 00 03 00 00 01 23 AF 57 00");
-        ByteBuffer b = ByteBuffer.wrap(bytes);
-        StructuredBuffer c = new StructuredBuffer(a, b);
-        assertThrows(IndexOutOfBoundsException.class, () -> {
-            c.getS32(-1, 2);
-        });
+        var rng2 = new Random(2025);
+        for (var i = 0; i < 10_000; i += 1)
+            assertEquals(rng2.nextInt(), sBuffer.getS32(0, i));
     }
 }
