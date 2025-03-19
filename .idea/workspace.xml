@@ -1,0 +1,541 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="f955a5f9-0e22-4315-8921-b09b5dcb0490" name="Changes" comment=".git ignore" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+        <option value="JUnit5 Test Class" />
+        <option value="Record" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="PUSH_AUTO_UPDATE" value="true" />
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="UPDATE_TYPE" value="REBASE" />
+  </component>
+  <component name="GitLabMergeRequestFiltersHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPENED&quot;,
+    &quot;assignee&quot;: {
+      &quot;type&quot;: &quot;org.jetbrains.plugins.gitlab.mergerequest.ui.filters.GitLabMergeRequestsFiltersValue.MergeRequestsMemberFilterValue.MergeRequestsAssigneeFilterValue&quot;,
+      &quot;username&quot;: &quot;project_32889_bot_7761b5834c83f270704f988467d26076&quot;,
+      &quot;fullname&quot;: &quot;Adam&quot;
+    }
+  }
+}</component>
+  <component name="GitLabMergeRequestsSettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;first&quot;: &quot;https://gitlab.epfl.ch/barnave/ba2&quot;,
+    &quot;second&quot;: &quot;07ec83cc-b684-4658-a926-8b79d0d7470a&quot;
+  }
+}</component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5
+}</component>
+  <component name="ProjectId" id="2tGOEOVCVoPHDdPIpwdu3iTHfLk" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="1" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Submit.executor": "Run",
+    "Downloaded.Files.Path.Enabled": "false",
+    "JUnit.AdBufferedConnectionsTest.arrMinsWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.arrStopIdWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.arrStopIdWorksWithTrivialExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.depMinsWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.depMinsWorksWithTrivialExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.depStopIdWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.depStopIdWorksWithTrivialExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.nextConnectionIdWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.nextConnectionIdWorksWithTrivialExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.size.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.sizeWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.throwsWithBigExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.tripIdWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.tripIdWorksWithTrivialExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.tripPosWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedStationAliasesTest.aliasWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedStationAliasesTest.aliasWorksWithTrivialExample.executor": "Run",
+    "JUnit.AdBufferedStationAliasesTest.executor": "Run",
+    "JUnit.AdBufferedStationAliasesTest.sizeWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedStationAliasesTest.sizeWorksWithTrivialExample.executor": "Run",
+    "JUnit.AdBufferedStationAliasesTest.stationNameWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedStationAliasesTest.throwsWithBigExample.executor": "Run",
+    "JUnit.AdBufferedTransfersTest.arrivingAtThrowsWithBigExample.executor": "Run",
+    "JUnit.AdBufferedTransfersTest.arrivingAtWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedTransfersTest.arrivingAtWorksWithTrivialExample.executor": "Debug",
+    "JUnit.AdBufferedTransfersTest.depStationIdWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedTransfersTest.executor": "Run",
+    "JUnit.AdBufferedTransfersTest.minWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedTransfersTest.minutesBetweenThrows.executor": "Run",
+    "JUnit.AdBufferedTransfersTest.minutesBetweenThrowsWithBigExample.executor": "Run",
+    "JUnit.AdBufferedTransfersTest.minutesBetweenWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedTransfersTest.sizeWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedTransfersTest.throwsWithBigExample.executor": "Run",
+    "JUnit.AdParetoFrontTest.FrontThrowsException.executor": "Run",
+    "JUnit.AdParetoFrontTest.ParetoFrontWithNegativeTimes.executor": "Run",
+    "JUnit.AdParetoFrontTest.ParetoFrontWorksManyCriteria.executor": "Run",
+    "JUnit.AdParetoFrontTest.ParetoFrontWorksWithoutDepMins.executor": "Run",
+    "JUnit.AdParetoFrontTest.addHasCorrectLexicographicOrder.executor": "Run",
+    "JUnit.AdParetoFrontTest.addHasCorrectLexicographicOrderForArrMins.executor": "Run",
+    "JUnit.AdParetoFrontTest.addHasCorrectLexicographicOrderForChanges.executor": "Run",
+    "JUnit.AdParetoFrontTest.addHasCorrectLexicographicOrderForDepMins.executor": "Run",
+    "JUnit.AdParetoFrontTest.addWorksWithNextDayHours.executor": "Run",
+    "JUnit.AdParetoFrontTest.executor": "Run",
+    "JUnit.AdParetoFrontTest.fullyDominatesWithEmptyBuilders.executor": "Run",
+    "JUnit.AdParetoFrontTest.getWorksWithNonTrivialFront.executor": "Run",
+    "JUnit.AdStructureTest.FieldThrows.executor": "Run",
+    "JUnit.AdStructureTest.executor": "Run",
+    "JUnit.AdStructureTest.offsetWorksWithNontrivialExample.executor": "Run",
+    "JUnit.AdStructuredBufferTest.executor": "Run",
+    "JUnit.AdStructuredBufferTest.getWorksForBigBuffer.executor": "Run",
+    "JUnit.AdStructuredBufferTest.sizeWorksWithBigBuffer.executor": "Run",
+    "JUnit.AdStructuredBufferTest.testS32Field1Index0.executor": "Run",
+    "JUnit.AdStructuredBufferTest.testS32Field1Index4.executor": "Run",
+    "JUnit.AdStructuredBufferTest.testU16Field0Index0.executor": "Run",
+    "JUnit.AdStructuredBufferTest.testU16Field3Index1.executor": "Run",
+    "JUnit.AdStructuredBufferTest.testU16Field3Index2.executor": "Run",
+    "JUnit.AdStructuredBufferTest.testU8Field2Index1.executor": "Run",
+    "JUnit.AdStructuredBufferTest.testU8Field2Index4.executor": "Run",
+    "JUnit.All in ReCHor.executor": "Run",
+    "JUnit.Bits32_24_8Test and 2 more.executor": "Run",
+    "JUnit.BufferedPlatformsTest.executor": "Run",
+    "JUnit.BufferedPlatformsTest.nameWorksWithBigExample.executor": "Run",
+    "JUnit.BufferedPlatformsTest.sizeWorksWithBigExample.executor": "Run",
+    "JUnit.BufferedPlatformsTest.stationIdWorksWithBigExample.executor": "Run",
+    "JUnit.BufferedPlatformsTest.throwsWithBigExample.executor": "Run",
+    "JUnit.BufferedStationsTest.executor": "Run",
+    "JUnit.BufferedStationsTest.latitude.executor": "Run",
+    "JUnit.BufferedStationsTest.latitude2.executor": "Run",
+    "JUnit.BufferedStationsTest.longitude.executor": "Run",
+    "JUnit.BufferedStationsTest.longitude2.executor": "Run",
+    "JUnit.BufferedStationsTest.longitudeAndLatitudeWorksWithBigBufferedStations.executor": "Run",
+    "JUnit.BufferedStationsTest.name.executor": "Run",
+    "JUnit.BufferedStationsTest.name2.executor": "Run",
+    "JUnit.BufferedStationsTest.nameWorksWithBigBufferedStations.executor": "Run",
+    "JUnit.BufferedStationsTest.nameWorksWithShuffledStringTable.executor": "Run",
+    "JUnit.BufferedStationsTest.sizeWorksWithBigBufferedStations.executor": "Run",
+    "JUnit.BufferedStationsTest.throwsOutOfBounds.executor": "Run",
+    "JUnit.JereMyBufferedPlatform.executor": "Run",
+    "JUnit.JourneyIcalConverterTest.executor": "Debug",
+    "JUnit.MyBits32_24_8Test.executor": "Run",
+    "JUnit.MyBits32_24_8Test.packWithBits24TooShort.executor": "Run",
+    "JUnit.MyBits32_24_8Test.testPackValidValues.executor": "Run",
+    "JUnit.MyBufferedRoutesTest.executor": "Run",
+    "JUnit.MyBufferedRoutesTest.name.executor": "Run",
+    "JUnit.MyBufferedRoutesTest.nameWorksWithBigExample.executor": "Run",
+    "JUnit.MyBufferedRoutesTest.sizeWorksWithBigExample.executor": "Run",
+    "JUnit.MyBufferedRoutesTest.throwsWithBigExample.executor": "Run",
+    "JUnit.MyBufferedRoutesTest.throwsWithExample.executor": "Run",
+    "JUnit.MyBufferedRoutesTest.vehicle.executor": "Run",
+    "JUnit.MyBufferedRoutesTest.vehicleWorksWithBigExample.executor": "Run",
+    "JUnit.MyBufferedTripsTest.destinationWorksWithBigExample.executor": "Run",
+    "JUnit.MyBufferedTripsTest.routeIdWorksWithBigExample.executor": "Run",
+    "JUnit.MyBufferedTripsTest.sizeWorksWithBigExample.executor": "Run",
+    "JUnit.MyBufferedTripsTest.throwsWithExampleWorksWithBigExample.executor": "Run",
+    "JUnit.MyIcalBuilderTest.addStringWorksWithVeryLongDescription.executor": "Run",
+    "JUnit.MyIcalBuilderTest.executor": "Run",
+    "JUnit.MyJourneyIcalConverterTest.executor": "Run",
+    "JUnit.MyPackedCriteriaTest.PackedCriteriaTestWithPayloadOnTrivialInputs2.executor": "Run",
+    "JUnit.MyPackedCriteriaTest.executor": "Run",
+    "JUnit.MyPackedCriteriaTest.testWithAdditionalChange.executor": "Run",
+    "JUnit.MyPackedCriteriaTest1.hasDepMinsTest1.executor": "Run",
+    "JUnit.MyPackedCriteriaTest2.depMinsWorks.executor": "Run",
+    "JUnit.MyPackedCriteriaTest2.dominatesWorksWithTrivialValues.executor": "Run",
+    "JUnit.MyPackedRangeTest.executor": "Run",
+    "JUnit.MyPackedRangeTest.testPackInvalidStart.executor": "Run",
+    "JUnit.MyPackedRangeTest.testPackValidValues.executor": "Run",
+    "JUnit.MyParetoFrontTest.executor": "Run",
+    "JUnit.MyParetoFrontTest.testFullyDominate2.executor": "Run",
+    "JUnit.MyParetoFrontTest.testFullyDominate3.executor": "Run",
+    "JUnit.MyParetoFrontTest.testFullyDominate4.executor": "Run",
+    "JUnit.MyParetoFrontTest.testFullyDominateWithOnlyOneNotDominated.executor": "Run",
+    "JUnit.MyParetoFrontTest.testToStringOnNonEmpty.executor": "Run",
+    "JUnit.MyParetoFrontTest.testToStringOnNonEmpty2.executor": "Run",
+    "JUnit.MyParetoFrontTest.testToStringOnNonEmpty3.executor": "Run",
+    "JUnit.MyParetoFrontTest2.executor": "Run",
+    "JUnit.MyTimetableTest.executor": "Run",
+    "JUnit.OtherTests in ReCHor.executor": "Run",
+    "JUnit.OtherTests.ch.epfl.rechor in ReCHor.executor": "Run",
+    "JUnit.PackedRangeTest.executor": "Run",
+    "JUnit.PackedRangeTest.packedRangeTestOnNonTrivialInput.executor": "Run",
+    "JUnit.ParetoFrontTest.executor": "Run",
+    "JUnit.ParetoFrontTest.size.executor": "Run",
+    "JUnit.ParetoFrontTest.sizeOnEmpty.executor": "Run",
+    "JUnit.ParetoFrontTest.testParetoClear.executor": "Run",
+    "JUnit.ParetoFrontTest.testParetoWithBuilderNotEmpty.executor": "Run",
+    "JUnit.ParetoFrontTest.testParetoWithBuilderNotEmpty3.executor": "Run",
+    "JUnit.ParetoFrontTest.testParetoWithBuilderNotEmpty4.executor": "Run",
+    "JUnit.ParetoFrontTest.testParetoWithBuilderNotEmptyWithCopy.executor": "Run",
+    "JUnit.ParetoFrontTest.testParetoWithBuilderNotEmptyWithCopy2.executor": "Run",
+    "JUnit.PogPackedCriteriaTest.PackedCriteriaDominatesStrictlyDominatingInputs.executor": "Run",
+    "JUnit.PogPackedCriteriaTest.executor": "Run",
+    "JUnit.PogParetoFrontTest.executor": "Run",
+    "JUnit.PogTimeTableTest.executor": "Run",
+    "JUnit.StructureTest.constructorWorks.executor": "Run",
+    "JUnit.StructureTest.executor": "Run",
+    "JUnit.StructureTest.offsetThrows.executor": "Run",
+    "JUnit.StructureTest.structureConstructorThrows.executor": "Run",
+    "JUnit.StructureTest.structureOfPlatformsWorks.executor": "Run",
+    "JUnit.StructureTest.structureOfStationAliasesWorks.executor": "Run",
+    "JUnit.StructureTest.structureOfStationsWorks.executor": "Run",
+    "JUnit.StructureTest.structureWorksWithManyFields.executor": "Run",
+    "JUnit.StructuredBufferTest.ConstructeurException.executor": "Run",
+    "JUnit.StructuredBufferTest.executor": "Run",
+    "JUnit.StructuredBufferTest.getU8.executor": "Run",
+    "JUnit.StructuredBufferTest.getU8Illleagal4.executor": "Run",
+    "JUnit.StructuredBufferTest.size.executor": "Run",
+    "JUnit.StructuredBufferTest.size2.executor": "Run",
+    "JUnit.ch.epfl.ReCHorProf.test.ch.epfl.rechor in ReCHor.executor": "Run",
+    "JUnit.ch.epfl.rechor.timetable.mapped in ReCHor.executor": "Run",
+    "JUnit.ch.epfl.rechor.timetable.mapped.* and 5 more.executor": "Run",
+    "Repository.Attach.Annotations": "false",
+    "Repository.Attach.JavaDocs": "false",
+    "Repository.Attach.Sources": "false",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/Users/adam/Documents/IntelliJ/ba2",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Facets",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/test/OtherTests" />
+      <recent name="$PROJECT_DIR$/test/ch/epfl/rechor" />
+    </key>
+    <key name="CreateTestDialog.Recents.Supers">
+      <recent name="" />
+    </key>
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="ch.epfl.rechor.journey" />
+      <recent name="ch.epfl.rechor" />
+    </key>
+    <key name="CreateTestDialog.RecentsKey">
+      <recent name="ch.epfl.rechor.timetable.mapped" />
+      <recent name="ch.epfl.rechor.journey" />
+    </key>
+  </component>
+  <component name="RunManager" selected="JUnit.All in ReCHor">
+    <configuration name="AdBufferedTransfersTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="ReCHor" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="ch.epfl.rechor.timetable.mapped.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="ch.epfl.rechor.timetable.mapped" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.rechor.timetable.mapped.AdBufferedTransfersTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="AdBufferedTransfersTest.arrivingAtWorksWithBigExample" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="ReCHor" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="ch.epfl.rechor.timetable.mapped.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="ch.epfl.rechor.timetable.mapped" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.rechor.timetable.mapped.AdBufferedTransfersTest" />
+      <option name="METHOD_NAME" value="arrivingAtWorksWithBigExample" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="AdBufferedTransfersTest.minutesBetweenThrowsWithBigExample" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="ReCHor" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="ch.epfl.rechor.timetable.mapped.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="ch.epfl.rechor.timetable.mapped" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.rechor.timetable.mapped.AdBufferedTransfersTest" />
+      <option name="METHOD_NAME" value="minutesBetweenThrowsWithBigExample" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="AdBufferedTransfersTest.minutesBetweenWorksWithBigExample" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="ReCHor" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="ch.epfl.rechor.timetable.mapped.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="ch.epfl.rechor.timetable.mapped" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.rechor.timetable.mapped.AdBufferedTransfersTest" />
+      <option name="METHOD_NAME" value="minutesBetweenWorksWithBigExample" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="All in ReCHor" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="ReCHor" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="TEST_OBJECT" value="package" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.All in ReCHor" />
+        <item itemvalue="JUnit.AdBufferedTransfersTest" />
+        <item itemvalue="JUnit.AdBufferedTransfersTest.minutesBetweenThrowsWithBigExample" />
+        <item itemvalue="JUnit.AdBufferedTransfersTest.minutesBetweenWorksWithBigExample" />
+        <item itemvalue="JUnit.AdBufferedTransfersTest.arrivingAtWorksWithBigExample" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-a94e463ab2e7-intellij.indexing.shared.core-IU-243.26053.27" />
+        <option value="bundled-js-predefined-d6986cc7102b-1632447f56bf-JavaScript-IU-243.26053.27" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="f955a5f9-0e22-4315-8921-b09b5dcb0490" name="Changes" comment="" />
+      <created>1739974831993</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1739974831993</updated>
+      <workItem from="1740029479542" duration="59000" />
+      <workItem from="1740029618296" duration="474000" />
+      <workItem from="1740030113974" duration="7316000" />
+      <workItem from="1740053537856" duration="4052000" />
+      <workItem from="1740060565569" duration="71000" />
+      <workItem from="1740062951975" duration="804000" />
+      <workItem from="1740065968204" duration="242000" />
+      <workItem from="1740117473790" duration="537000" />
+      <workItem from="1740118338728" duration="11000" />
+      <workItem from="1740128363115" duration="1767000" />
+      <workItem from="1740140496433" duration="646000" />
+      <workItem from="1740150826727" duration="386000" />
+      <workItem from="1740209368677" duration="463000" />
+      <workItem from="1740210206415" duration="21000" />
+      <workItem from="1740210291430" duration="3214000" />
+      <workItem from="1740213599779" duration="242000" />
+      <workItem from="1740238563255" duration="903000" />
+      <workItem from="1740297930777" duration="7106000" />
+      <workItem from="1740307332858" duration="4103000" />
+      <workItem from="1740322902466" duration="737000" />
+      <workItem from="1740397374768" duration="474000" />
+      <workItem from="1740397858742" duration="985000" />
+      <workItem from="1740463784613" duration="1685000" />
+      <workItem from="1740477356310" duration="8660000" />
+      <workItem from="1740490364646" duration="2272000" />
+      <workItem from="1740500927801" duration="2524000" />
+      <workItem from="1740552054688" duration="789000" />
+      <workItem from="1740552866091" duration="12000" />
+      <workItem from="1740553066517" duration="10000" />
+      <workItem from="1740553145751" duration="20000" />
+      <workItem from="1740553208530" duration="2287000" />
+      <workItem from="1740555557488" duration="1485000" />
+      <workItem from="1740561046766" duration="379000" />
+      <workItem from="1740641732119" duration="4252000" />
+      <workItem from="1740646033545" duration="5816000" />
+      <workItem from="1740652323490" duration="680000" />
+      <workItem from="1740726493772" duration="4038000" />
+      <workItem from="1740736909299" duration="3456000" />
+      <workItem from="1740740411314" duration="41000" />
+      <workItem from="1740745213647" duration="1092000" />
+      <workItem from="1740746317225" duration="587000" />
+      <workItem from="1740749142653" duration="258000" />
+      <workItem from="1740749409213" duration="393000" />
+      <workItem from="1740749807717" duration="8109000" />
+      <workItem from="1740845434786" duration="257000" />
+      <workItem from="1740845737726" duration="27000" />
+      <workItem from="1740924677669" duration="1789000" />
+      <workItem from="1740934238113" duration="646000" />
+      <workItem from="1740982024084" duration="3867000" />
+      <workItem from="1740987122095" duration="1472000" />
+      <workItem from="1740996220337" duration="3536000" />
+      <workItem from="1741024569822" duration="601000" />
+      <workItem from="1741069269517" duration="819000" />
+      <workItem from="1741070219529" duration="4460000" />
+      <workItem from="1741078818552" duration="1669000" />
+      <workItem from="1741154594811" duration="1664000" />
+      <workItem from="1741183441772" duration="4000" />
+      <workItem from="1741183482368" duration="7548000" />
+      <workItem from="1741191535482" duration="963000" />
+      <workItem from="1741192687040" duration="14000" />
+      <workItem from="1741192858094" duration="1332000" />
+      <workItem from="1741255563995" duration="4168000" />
+      <workItem from="1741263076338" duration="3534000" />
+      <workItem from="1741327756605" duration="1496000" />
+      <workItem from="1741338942578" duration="2046000" />
+      <workItem from="1741342684599" duration="15508000" />
+      <workItem from="1741419284306" duration="88000" />
+      <workItem from="1741507713129" duration="1534000" />
+      <workItem from="1741509330427" duration="67000" />
+      <workItem from="1741509405108" duration="6725000" />
+      <workItem from="1741605619083" duration="3703000" />
+      <workItem from="1741676204270" duration="3216000" />
+      <workItem from="1741679662811" duration="571000" />
+      <workItem from="1741686367216" duration="415000" />
+      <workItem from="1741711060065" duration="1104000" />
+      <workItem from="1741712179308" duration="300000" />
+      <workItem from="1741760790873" duration="3994000" />
+      <workItem from="1741764930451" duration="1250000" />
+      <workItem from="1741770779274" duration="156000" />
+      <workItem from="1741797796287" duration="771000" />
+      <workItem from="1741864601187" duration="149000" />
+      <workItem from="1741942698072" duration="2727000" />
+      <workItem from="1741955446036" duration="5487000" />
+      <workItem from="1741961446014" duration="4466000" />
+      <workItem from="1742054619852" duration="14000" />
+      <workItem from="1742108589184" duration="260000" />
+      <workItem from="1742108854325" duration="724000" />
+      <workItem from="1742109586105" duration="5844000" />
+      <workItem from="1742115454652" duration="9905000" />
+      <workItem from="1742125767520" duration="3000" />
+      <workItem from="1742295289756" duration="7448000" />
+      <workItem from="1742306232405" duration="158000" />
+      <workItem from="1742364520820" duration="1394000" />
+    </task>
+    <task id="LOCAL-00001" summary="a">
+      <option name="closed" value="true" />
+      <created>1740561345308</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1740561345308</updated>
+    </task>
+    <task id="LOCAL-00002" summary="a">
+      <option name="closed" value="true" />
+      <created>1740652394937</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1740652394937</updated>
+    </task>
+    <task id="LOCAL-00003" summary="a">
+      <option name="closed" value="true" />
+      <created>1741070251740</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1741070251740</updated>
+    </task>
+    <task id="LOCAL-00004" summary="gitignore">
+      <option name="closed" value="true" />
+      <created>1742306141173</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1742306141173</updated>
+    </task>
+    <task id="LOCAL-00005" summary="gitignore2">
+      <option name="closed" value="true" />
+      <created>1742306318685</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1742306318685</updated>
+    </task>
+    <task id="LOCAL-00006" summary="3.1">
+      <option name="closed" value="true" />
+      <created>1742306381546</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1742306381546</updated>
+    </task>
+    <task id="LOCAL-00007" summary="3.1">
+      <option name="closed" value="true" />
+      <created>1742365257617</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1742365257617</updated>
+    </task>
+    <task id="LOCAL-00008" summary=".git ignore">
+      <option name="closed" value="true" />
+      <created>1742365913682</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1742365913682</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="a" />
+    <MESSAGE value="gitignore" />
+    <MESSAGE value="gitignore2" />
+    <MESSAGE value="3.1" />
+    <MESSAGE value=".git ignore" />
+    <option name="LAST_COMMIT_MESSAGE" value=".git ignore" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <breakpoint enabled="true" type="java-exception">
+          <properties class="java.lang.IndexOutOfBoundsException" package="java.lang" />
+          <option name="timeStamp" value="3" />
+        </breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+    <watches-manager>
+      <configuration name="JUnit">
+        <watch expression="criteria2" />
+        <watch expression="fieldIndex" />
+      </configuration>
+    </watches-manager>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+</project>
