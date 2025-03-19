@@ -4,7 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f955a5f9-0e22-4315-8921-b09b5dcb0490" name="Changes" comment=".git ignore" />
+    <list default="true" id="f955a5f9-0e22-4315-8921-b09b5dcb0490" name="Changes" comment=".git ignore">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/rechor/journey/Profile.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/rechor/journey/Profile.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -233,6 +236,7 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$" />
       <recent name="$PROJECT_DIR$/test/OtherTests" />
       <recent name="$PROJECT_DIR$/test/ch/epfl/rechor" />
     </key>
@@ -438,7 +442,7 @@
       <workItem from="1742125767520" duration="3000" />
       <workItem from="1742295289756" duration="7448000" />
       <workItem from="1742306232405" duration="158000" />
-      <workItem from="1742364520820" duration="1394000" />
+      <workItem from="1742364520820" duration="3449000" />
     </task>
     <task id="LOCAL-00001" summary="a">
       <option name="closed" value="true" />
@@ -504,7 +508,23 @@
       <option name="project" value="LOCAL" />
       <updated>1742365913682</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary=".git ignore">
+      <option name="closed" value="true" />
+      <created>1742366057854</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1742366057854</updated>
+    </task>
+    <task id="LOCAL-00010" summary=".git ignore">
+      <option name="closed" value="true" />
+      <created>1742366067852</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1742366067852</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
