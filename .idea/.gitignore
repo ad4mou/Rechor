@@ -1,6 +1,6 @@
 # Default ignored files
 /shelf/
-/../timetable/
+/timetable/
 /workspace.xml
 # Editor-based HTTP Client requests
 /httpRequests/
