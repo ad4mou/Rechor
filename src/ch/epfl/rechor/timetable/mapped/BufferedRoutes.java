@@ -41,7 +41,6 @@ public final class BufferedRoutes implements Routes {
      */
     @Override
     public Vehicle vehicle(int id) {
-        int a = buffer.getU8(KIND, id);
         return Vehicle.ALL.get(buffer.getU8(KIND,id));
     }
 
