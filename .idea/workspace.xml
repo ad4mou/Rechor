@@ -453,7 +453,8 @@
       <workItem from="1742540805218" duration="2479000" />
       <workItem from="1742543485335" duration="5563000" />
       <workItem from="1742560687610" duration="369000" />
-      <workItem from="1742561063259" duration="551000" />
+      <workItem from="1742561063259" duration="1052000" />
+      <workItem from="1742563067472" duration="355000" />
     </task>
     <task id="LOCAL-00001" summary="a">
       <option name="closed" value="true" />
@@ -551,7 +552,15 @@
       <option name="project" value="LOCAL" />
       <updated>1742560882989</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="git ignore">
+      <option name="closed" value="true" />
+      <created>1742561960362</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1742561960362</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
