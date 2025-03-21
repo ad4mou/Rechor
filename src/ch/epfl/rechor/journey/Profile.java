@@ -30,7 +30,7 @@ public final record Profile (TimeTable timeTable, LocalDate date,int arrStationI
         return stationFront.get(stationId);
     }
 
-    public final class Builder{
+    public final static class Builder{
         private TimeTable timeTable;
         private LocalDate date;
         private int arrStationId;
