@@ -38,17 +38,17 @@ public final class BufferedTransfers implements Transfers {
                             field(ARR_STATION_ID, U16), field(TRANSFER_MINUTES, U8)), buffer);
 
         int max = 0;
-        for( int i =1; i<this.buffer.size(); i++){
+        for( int i =0; i<this.buffer.size(); i++){
             max = Math.max(max, this.buffer.getU16(ARR_STATION_ID, i));
-
         }
 
         arrivingAt = new int[max + 1];
-        int currentStationId = this.buffer.getU16(ARR_STATION_ID, 0);
+        //temporary, not sure about this
+        int currentStationId = 0;
+        if (this.buffer.size() !=0)  currentStationId = this.buffer.getU16(ARR_STATION_ID, 0);
         int first = 0;
 
-        for (int j = 1; j< this.buffer.size(); j++){
-
+        for (int j = 1; j < this.buffer.size(); j++){
             if (currentStationId != this.buffer.getU16(ARR_STATION_ID, j)){
                 arrivingAt[currentStationId] = PackedRange.pack(first, j);
                 currentStationId = this.buffer.getU16(ARR_STATION_ID, j);
@@ -110,6 +110,8 @@ public final class BufferedTransfers implements Transfers {
         }
         throw new NoSuchElementException();
     }
+    public int arrStationId(int id){ return buffer.getU16(ARR_STATION_ID, id);}
+    public int[] getIntervalles() { return arrivingAt;}
 
     /**
      * @return the size of the indexed data.
