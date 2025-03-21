@@ -8,6 +8,8 @@ import ch.epfl.rechor.timetable.Trips;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
 
 /*
@@ -22,26 +24,28 @@ public final record Profile (TimeTable timeTable, LocalDate date,int arrStationI
     public Connections connections(){
         return timeTable.connectionsFor(date);
     }
+
     public Trips trips(){
         return timeTable.tripsFor(date);
     }
+
     public ParetoFront forStation(int stationId){
         Preconditions.checkArgument(stationId >= 0 && stationId < stationFront.size());
         return stationFront.get(stationId);
     }
 
     public final static class Builder{
-        private TimeTable timeTable;
-        private LocalDate date;
-        private int arrStationId;
-        private ParetoFront.Builder[] stationBuilder, tripBuilder;
+        private final TimeTable timeTable;
+        private final LocalDate date;
+        private final int arrStationId;
+        private final ParetoFront.Builder[] stationBuilder, tripBuilder;
 
         public Builder(TimeTable timeTable, LocalDate date, int arrStationId){
             this.timeTable = timeTable;
             this.date = date;
             this.arrStationId = arrStationId;
-            stationBuilder = new ParetoFront.Builder[10]; // Quelle taille ? stationFront.size ?
-            tripBuilder = new ParetoFront.Builder[10];
+            stationBuilder = new ParetoFront.Builder[timeTable.stations().size()];
+            tripBuilder = new ParetoFront.Builder[timeTable.tripsFor(date).size()];
         }
 
         public ParetoFront.Builder forStation(int stationId){
@@ -61,12 +65,12 @@ public final record Profile (TimeTable timeTable, LocalDate date,int arrStationI
         }
 
         public Profile build(){
-            List<ParetoFront> stationFront = new ArrayList<>(); // ArrayList ou pas ?
-            for(ParetoFront.Builder builder : stationBuilder){
-                if (builder == null) stationFront.add(ParetoFront.EMPTY);
-                else stationFront.add(builder.build());
+            ParetoFront[] stationFront = new ParetoFront[timeTable.stations().size()]; // ArrayList ou pas ?
+            for(int i =0; i< stationFront.length; i++){
+                if (stationBuilder[i] == null) stationFront[i] = ParetoFront.EMPTY ;
+                else stationFront[i] = stationBuilder[i].build();
             }
-            return new Profile(timeTable, date, arrStationId, stationFront);
+            return new Profile(timeTable, date, arrStationId, Arrays.asList(stationFront) );
         }
 
     }
