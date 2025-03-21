@@ -5,9 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f955a5f9-0e22-4315-8921-b09b5dcb0490" name="Changes" comment="git ignore">
-      <change beforePath="$PROJECT_DIR$/out/production/ReCHor/ch/epfl/rechor/journey/Profile$Builder.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/ReCHor/ch/epfl/rechor/journey/Profile$Builder.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/ReCHor/ch/epfl/rechor/journey/Profile.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/ReCHor/ch/epfl/rechor/journey/Profile.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/rechor/journey/Profile.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/rechor/journey/Profile.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -344,8 +342,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-9823dce3aa75-a94e463ab2e7-intellij.indexing.shared.core-IU-243.26053.27" />
-        <option value="bundled-js-predefined-d6986cc7102b-1632447f56bf-JavaScript-IU-243.26053.27" />
+        <option value="bundled-jdk-9823dce3aa75-b114ca120d71-intellij.indexing.shared.core-IU-242.21829.142" />
+        <option value="bundled-js-predefined-d6986cc7102b-7c0b70fcd90d-JavaScript-IU-242.21829.142" />
       </set>
     </attachedChunks>
   </component>
