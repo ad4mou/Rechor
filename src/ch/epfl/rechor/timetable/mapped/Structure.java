@@ -13,7 +13,7 @@ import ch.epfl.rechor.Preconditions;
 public class Structure {
     private int size;
     private final int sizeTot;
-    private final Field[] fields;
+    private final Field[] fields; //potentially useless
     private final int[] tabOffset;
 
     /**

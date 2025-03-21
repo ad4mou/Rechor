@@ -266,7 +266,8 @@ public class SaBufferedTransfersTest {
 
     }
 
-
+    /*
+    uses a getter arrstationid
     @Test
     public void arrStationIdTest1(){
         HexFormat hexFormat = HexFormat.ofDelimiter(" ");
@@ -335,7 +336,7 @@ public class SaBufferedTransfersTest {
         assertEquals(8, b.arrStationId(5));
         assertEquals(16*16*16*11+16*16*10+8, b.arrStationId(7));
 
-    }
+    }*/
 
 
     @Test
@@ -486,7 +487,8 @@ public class SaBufferedTransfersTest {
 
     }
 
-
+    /*
+    uses a getter getIntervalles
     @Test
     public void getIntervallesTest2(){
         HexFormat hexFormat = HexFormat.ofDelimiter(" ");
@@ -574,7 +576,7 @@ public class SaBufferedTransfersTest {
         assertEquals(b4.arrivingAt(1*16*16*16+10), b4.getIntervalles()[1*16*16*16+10]);
 
 
-    }
+    }*/
 
 
 

@@ -28,7 +28,7 @@ public final class BufferedPlatforms implements Platforms {
      * @param buffer the bytes table containing all the data
      */
     public BufferedPlatforms(List<String> stringTable, ByteBuffer buffer){
-        this.stringTable= List.copyOf(stringTable);
+        this.stringTable= stringTable;
         this.buffer = new StructuredBuffer(new Structure(
                 field(NAME_ID, Structure.FieldType.U16),
                 field(STATION_ID, Structure.FieldType.U16)), buffer);

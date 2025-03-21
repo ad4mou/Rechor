@@ -29,7 +29,7 @@ public final class BufferedTrips implements Trips {
      * @param buffer the bytes table containing all the data
      */
     public BufferedTrips(List<String> stringTable, ByteBuffer buffer){
-        this.stringTable= List.copyOf(stringTable);
+        this.stringTable= stringTable;
         this.buffer = new StructuredBuffer(new Structure(
                 field(ROUTE_ID, Structure.FieldType.U16),
                 field(DESTINATION_ID, Structure.FieldType.U16)), buffer);

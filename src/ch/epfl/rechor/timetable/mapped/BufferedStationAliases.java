@@ -29,7 +29,7 @@ public final class BufferedStationAliases implements StationAliases {
      * @param buffer the bytes table containing all the data
      */
     public BufferedStationAliases(List<String> stringTable, ByteBuffer buffer){
-        this.stringTable = List.copyOf(stringTable);
+        this.stringTable = stringTable;
 
         this.buffer = new StructuredBuffer(new Structure(
                 field(ALIAS_ID, U16 ),

@@ -31,7 +31,7 @@ public final class BufferedStations implements Stations {
      * @param buffer the bytes table containing all the data
      */
     public BufferedStations(List<String> stringTable, ByteBuffer buffer) {
-        this.stringTable = List.copyOf(stringTable);
+        this.stringTable = stringTable;
 
 
         this.buffer = new StructuredBuffer(new Structure(

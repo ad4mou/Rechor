@@ -5,7 +5,23 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f955a5f9-0e22-4315-8921-b09b5dcb0490" name="Changes" comment=".git ignore">
-      <change beforePath="$PROJECT_DIR$/src/ch/epfl/cs108/Submit.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/cs108/Submit.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/ReCHor/ch/epfl/cs108/Submit.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/ReCHor/ch/epfl/cs108/Submit.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/ReCHor/ch/epfl/rechor/timetable/mapped/BufferedPlatforms.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/ReCHor/ch/epfl/rechor/timetable/mapped/BufferedPlatforms.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/ReCHor/ch/epfl/rechor/timetable/mapped/BufferedRoutes.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/ReCHor/ch/epfl/rechor/timetable/mapped/BufferedRoutes.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/ReCHor/ch/epfl/rechor/timetable/mapped/BufferedStationAliases.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/ReCHor/ch/epfl/rechor/timetable/mapped/BufferedStationAliases.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/ReCHor/ch/epfl/rechor/timetable/mapped/BufferedStations.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/ReCHor/ch/epfl/rechor/timetable/mapped/BufferedStations.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/ReCHor/ch/epfl/rechor/timetable/mapped/BufferedTransfers.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/ReCHor/ch/epfl/rechor/timetable/mapped/BufferedTransfers.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/ReCHor/ch/epfl/rechor/timetable/mapped/BufferedTrips.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/ReCHor/ch/epfl/rechor/timetable/mapped/BufferedTrips.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/rechor/timetable/mapped/BufferedPlatforms.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/rechor/timetable/mapped/BufferedPlatforms.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/rechor/timetable/mapped/BufferedRoutes.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/rechor/timetable/mapped/BufferedRoutes.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/rechor/timetable/mapped/BufferedStationAliases.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/rechor/timetable/mapped/BufferedStationAliases.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/rechor/timetable/mapped/BufferedStations.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/rechor/timetable/mapped/BufferedStations.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/rechor/timetable/mapped/BufferedTransfers.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/rechor/timetable/mapped/BufferedTransfers.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/rechor/timetable/mapped/BufferedTrips.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/rechor/timetable/mapped/BufferedTrips.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/rechor/timetable/mapped/Structure.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/rechor/timetable/mapped/Structure.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/ch/epfl/rechor/MyPackedRangeTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/rechor/MyPackedRangeTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/ch/epfl/rechor/timetable/mapped/SaBufferedTransfersTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/ch/epfl/rechor/timetable/mapped/SaBufferedTransfersTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,187 +72,188 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.Submit.executor&quot;: &quot;Run&quot;,
-    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;false&quot;,
-    &quot;JUnit.AdBufferedConnectionsTest.arrMinsWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedConnectionsTest.arrStopIdWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedConnectionsTest.arrStopIdWorksWithTrivialExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedConnectionsTest.depMinsWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedConnectionsTest.depMinsWorksWithTrivialExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedConnectionsTest.depStopIdWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedConnectionsTest.depStopIdWorksWithTrivialExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedConnectionsTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedConnectionsTest.nextConnectionIdWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedConnectionsTest.nextConnectionIdWorksWithTrivialExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedConnectionsTest.size.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedConnectionsTest.sizeWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedConnectionsTest.throwsWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedConnectionsTest.tripIdWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedConnectionsTest.tripIdWorksWithTrivialExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedConnectionsTest.tripPosWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedStationAliasesTest.aliasWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedStationAliasesTest.aliasWorksWithTrivialExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedStationAliasesTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedStationAliasesTest.sizeWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedStationAliasesTest.sizeWorksWithTrivialExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedStationAliasesTest.stationNameWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedStationAliasesTest.throwsWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedTransfersTest.arrivingAtThrowsWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedTransfersTest.arrivingAtWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedTransfersTest.arrivingAtWorksWithTrivialExample.executor&quot;: &quot;Debug&quot;,
-    &quot;JUnit.AdBufferedTransfersTest.depStationIdWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedTransfersTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedTransfersTest.minWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedTransfersTest.minutesBetweenThrows.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedTransfersTest.minutesBetweenThrowsWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedTransfersTest.minutesBetweenWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedTransfersTest.sizeWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdBufferedTransfersTest.throwsWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdParetoFrontTest.FrontThrowsException.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdParetoFrontTest.ParetoFrontWithNegativeTimes.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdParetoFrontTest.ParetoFrontWorksManyCriteria.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdParetoFrontTest.ParetoFrontWorksWithoutDepMins.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdParetoFrontTest.addHasCorrectLexicographicOrder.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdParetoFrontTest.addHasCorrectLexicographicOrderForArrMins.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdParetoFrontTest.addHasCorrectLexicographicOrderForChanges.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdParetoFrontTest.addHasCorrectLexicographicOrderForDepMins.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdParetoFrontTest.addWorksWithNextDayHours.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdParetoFrontTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdParetoFrontTest.fullyDominatesWithEmptyBuilders.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdParetoFrontTest.getWorksWithNonTrivialFront.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdStructureTest.FieldThrows.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdStructureTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdStructureTest.offsetWorksWithNontrivialExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdStructuredBufferTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdStructuredBufferTest.getWorksForBigBuffer.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdStructuredBufferTest.sizeWorksWithBigBuffer.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdStructuredBufferTest.testS32Field1Index0.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdStructuredBufferTest.testS32Field1Index4.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdStructuredBufferTest.testU16Field0Index0.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdStructuredBufferTest.testU16Field3Index1.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdStructuredBufferTest.testU16Field3Index2.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdStructuredBufferTest.testU8Field2Index1.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdStructuredBufferTest.testU8Field2Index4.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.All in ReCHor.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.Bits32_24_8Test and 2 more.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.BufferedPlatformsTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.BufferedPlatformsTest.nameWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.BufferedPlatformsTest.sizeWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.BufferedPlatformsTest.stationIdWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.BufferedPlatformsTest.throwsWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.BufferedStationsTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.BufferedStationsTest.latitude.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.BufferedStationsTest.latitude2.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.BufferedStationsTest.longitude.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.BufferedStationsTest.longitude2.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.BufferedStationsTest.longitudeAndLatitudeWorksWithBigBufferedStations.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.BufferedStationsTest.name.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.BufferedStationsTest.name2.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.BufferedStationsTest.nameWorksWithBigBufferedStations.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.BufferedStationsTest.nameWorksWithShuffledStringTable.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.BufferedStationsTest.sizeWorksWithBigBufferedStations.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.BufferedStationsTest.throwsOutOfBounds.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.IcalBuilderTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.JereMyBufferedPlatform.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.JourneyIcalConverterTest.executor&quot;: &quot;Debug&quot;,
-    &quot;JUnit.MyBits32_24_8Test.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyBits32_24_8Test.packWithBits24TooShort.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyBits32_24_8Test.testPackValidValues.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyBufferedRoutesTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyBufferedRoutesTest.name.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyBufferedRoutesTest.nameWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyBufferedRoutesTest.sizeWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyBufferedRoutesTest.throwsWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyBufferedRoutesTest.throwsWithExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyBufferedRoutesTest.vehicle.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyBufferedRoutesTest.vehicleWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyBufferedTripsTest.destinationWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyBufferedTripsTest.routeIdWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyBufferedTripsTest.sizeWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyBufferedTripsTest.throwsWithExampleWorksWithBigExample.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyIcalBuilderTest.addStringWorksWithVeryLongDescription.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyIcalBuilderTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyJourneyIcalConverterTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyPackedCriteriaTest.PackedCriteriaTestWithPayloadOnTrivialInputs2.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyPackedCriteriaTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyPackedCriteriaTest.testWithAdditionalChange.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyPackedCriteriaTest1.hasDepMinsTest1.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyPackedCriteriaTest2.depMinsWorks.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyPackedCriteriaTest2.dominatesWorksWithTrivialValues.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyPackedRangeTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyPackedRangeTest.testPackInvalidStart.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyPackedRangeTest.testPackValidValues.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyParetoFrontTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyParetoFrontTest.testFullyDominate2.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyParetoFrontTest.testFullyDominate3.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyParetoFrontTest.testFullyDominate4.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyParetoFrontTest.testFullyDominateWithOnlyOneNotDominated.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyParetoFrontTest.testToStringOnNonEmpty.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyParetoFrontTest.testToStringOnNonEmpty2.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyParetoFrontTest.testToStringOnNonEmpty3.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyParetoFrontTest2.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MyTimetableTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.OtherTests in ReCHor.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.OtherTests.ch.epfl.rechor in ReCHor.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PackedRangeTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PackedRangeTest.packedRangeTestOnNonTrivialInput.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ParetoFrontTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ParetoFrontTest.size.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ParetoFrontTest.sizeOnEmpty.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ParetoFrontTest.testParetoClear.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ParetoFrontTest.testParetoWithBuilderNotEmpty.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ParetoFrontTest.testParetoWithBuilderNotEmpty3.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ParetoFrontTest.testParetoWithBuilderNotEmpty4.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ParetoFrontTest.testParetoWithBuilderNotEmptyWithCopy.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ParetoFrontTest.testParetoWithBuilderNotEmptyWithCopy2.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PogBufferedRoutesTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PogBufferedTransfersTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PogPackedCriteriaTest.PackedCriteriaDominatesStrictlyDominatingInputs.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PogPackedCriteriaTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PogParetoFrontTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.PogTimeTableTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.SaBufferedTransfersTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.StructureTest.constructorWorks.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.StructureTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.StructureTest.offsetThrows.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.StructureTest.structureConstructorThrows.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.StructureTest.structureOfPlatformsWorks.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.StructureTest.structureOfStationAliasesWorks.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.StructureTest.structureOfStationsWorks.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.StructureTest.structureWorksWithManyFields.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.StructuredBufferTest.ConstructeurException.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.StructuredBufferTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.StructuredBufferTest.getU8.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.StructuredBufferTest.getU8Illleagal4.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.StructuredBufferTest.size.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.StructuredBufferTest.size2.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ch.epfl.ReCHorProf.test.ch.epfl.rechor in ReCHor.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ch.epfl.rechor.timetable.mapped in ReCHor.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ch.epfl.rechor.timetable.mapped.* and 5 more.executor&quot;: &quot;Run&quot;,
-    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,
-    &quot;Repository.Attach.JavaDocs&quot;: &quot;false&quot;,
-    &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit5&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5&quot;: &quot;&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/Users/adam/Documents/IntelliJ/ba2&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Global Libraries&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Submit.executor": "Run",
+    "Downloaded.Files.Path.Enabled": "false",
+    "JUnit.AdBufferedConnectionsTest.arrMinsWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.arrStopIdWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.arrStopIdWorksWithTrivialExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.depMinsWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.depMinsWorksWithTrivialExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.depStopIdWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.depStopIdWorksWithTrivialExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.nextConnectionIdWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.nextConnectionIdWorksWithTrivialExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.size.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.sizeWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.throwsWithBigExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.tripIdWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.tripIdWorksWithTrivialExample.executor": "Run",
+    "JUnit.AdBufferedConnectionsTest.tripPosWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedStationAliasesTest.aliasWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedStationAliasesTest.aliasWorksWithTrivialExample.executor": "Run",
+    "JUnit.AdBufferedStationAliasesTest.executor": "Run",
+    "JUnit.AdBufferedStationAliasesTest.sizeWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedStationAliasesTest.sizeWorksWithTrivialExample.executor": "Run",
+    "JUnit.AdBufferedStationAliasesTest.stationNameWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedStationAliasesTest.throwsWithBigExample.executor": "Run",
+    "JUnit.AdBufferedTransfersTest.arrivingAtThrowsWithBigExample.executor": "Run",
+    "JUnit.AdBufferedTransfersTest.arrivingAtWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedTransfersTest.arrivingAtWorksWithTrivialExample.executor": "Debug",
+    "JUnit.AdBufferedTransfersTest.depStationIdWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedTransfersTest.executor": "Run",
+    "JUnit.AdBufferedTransfersTest.minWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedTransfersTest.minutesBetweenThrows.executor": "Run",
+    "JUnit.AdBufferedTransfersTest.minutesBetweenThrowsWithBigExample.executor": "Run",
+    "JUnit.AdBufferedTransfersTest.minutesBetweenWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedTransfersTest.sizeWorksWithBigExample.executor": "Run",
+    "JUnit.AdBufferedTransfersTest.throwsWithBigExample.executor": "Run",
+    "JUnit.AdParetoFrontTest.FrontThrowsException.executor": "Run",
+    "JUnit.AdParetoFrontTest.ParetoFrontWithNegativeTimes.executor": "Run",
+    "JUnit.AdParetoFrontTest.ParetoFrontWorksManyCriteria.executor": "Run",
+    "JUnit.AdParetoFrontTest.ParetoFrontWorksWithoutDepMins.executor": "Run",
+    "JUnit.AdParetoFrontTest.addHasCorrectLexicographicOrder.executor": "Run",
+    "JUnit.AdParetoFrontTest.addHasCorrectLexicographicOrderForArrMins.executor": "Run",
+    "JUnit.AdParetoFrontTest.addHasCorrectLexicographicOrderForChanges.executor": "Run",
+    "JUnit.AdParetoFrontTest.addHasCorrectLexicographicOrderForDepMins.executor": "Run",
+    "JUnit.AdParetoFrontTest.addWorksWithNextDayHours.executor": "Run",
+    "JUnit.AdParetoFrontTest.executor": "Run",
+    "JUnit.AdParetoFrontTest.fullyDominatesWithEmptyBuilders.executor": "Run",
+    "JUnit.AdParetoFrontTest.getWorksWithNonTrivialFront.executor": "Run",
+    "JUnit.AdStructureTest.FieldThrows.executor": "Run",
+    "JUnit.AdStructureTest.executor": "Run",
+    "JUnit.AdStructureTest.offsetWorksWithNontrivialExample.executor": "Run",
+    "JUnit.AdStructuredBufferTest.executor": "Run",
+    "JUnit.AdStructuredBufferTest.getWorksForBigBuffer.executor": "Run",
+    "JUnit.AdStructuredBufferTest.sizeWorksWithBigBuffer.executor": "Run",
+    "JUnit.AdStructuredBufferTest.testS32Field1Index0.executor": "Run",
+    "JUnit.AdStructuredBufferTest.testS32Field1Index4.executor": "Run",
+    "JUnit.AdStructuredBufferTest.testU16Field0Index0.executor": "Run",
+    "JUnit.AdStructuredBufferTest.testU16Field3Index1.executor": "Run",
+    "JUnit.AdStructuredBufferTest.testU16Field3Index2.executor": "Run",
+    "JUnit.AdStructuredBufferTest.testU8Field2Index1.executor": "Run",
+    "JUnit.AdStructuredBufferTest.testU8Field2Index4.executor": "Run",
+    "JUnit.All in ReCHor.executor": "Run",
+    "JUnit.Bits32_24_8Test and 2 more.executor": "Run",
+    "JUnit.BufferedPlatformsTest.executor": "Run",
+    "JUnit.BufferedPlatformsTest.nameWorksWithBigExample.executor": "Run",
+    "JUnit.BufferedPlatformsTest.sizeWorksWithBigExample.executor": "Run",
+    "JUnit.BufferedPlatformsTest.stationIdWorksWithBigExample.executor": "Run",
+    "JUnit.BufferedPlatformsTest.throwsWithBigExample.executor": "Run",
+    "JUnit.BufferedStationsTest.executor": "Run",
+    "JUnit.BufferedStationsTest.latitude.executor": "Run",
+    "JUnit.BufferedStationsTest.latitude2.executor": "Run",
+    "JUnit.BufferedStationsTest.longitude.executor": "Run",
+    "JUnit.BufferedStationsTest.longitude2.executor": "Run",
+    "JUnit.BufferedStationsTest.longitudeAndLatitudeWorksWithBigBufferedStations.executor": "Run",
+    "JUnit.BufferedStationsTest.name.executor": "Run",
+    "JUnit.BufferedStationsTest.name2.executor": "Run",
+    "JUnit.BufferedStationsTest.nameWorksWithBigBufferedStations.executor": "Run",
+    "JUnit.BufferedStationsTest.nameWorksWithShuffledStringTable.executor": "Run",
+    "JUnit.BufferedStationsTest.sizeWorksWithBigBufferedStations.executor": "Run",
+    "JUnit.BufferedStationsTest.throwsOutOfBounds.executor": "Run",
+    "JUnit.IcalBuilderTest.executor": "Run",
+    "JUnit.JereMyBufferedPlatform.executor": "Run",
+    "JUnit.JourneyIcalConverterTest.executor": "Debug",
+    "JUnit.MyBits32_24_8Test.executor": "Run",
+    "JUnit.MyBits32_24_8Test.packWithBits24TooShort.executor": "Run",
+    "JUnit.MyBits32_24_8Test.testPackValidValues.executor": "Run",
+    "JUnit.MyBufferedRoutesTest.executor": "Run",
+    "JUnit.MyBufferedRoutesTest.name.executor": "Run",
+    "JUnit.MyBufferedRoutesTest.nameWorksWithBigExample.executor": "Run",
+    "JUnit.MyBufferedRoutesTest.sizeWorksWithBigExample.executor": "Run",
+    "JUnit.MyBufferedRoutesTest.throwsWithBigExample.executor": "Run",
+    "JUnit.MyBufferedRoutesTest.throwsWithExample.executor": "Run",
+    "JUnit.MyBufferedRoutesTest.vehicle.executor": "Run",
+    "JUnit.MyBufferedRoutesTest.vehicleWorksWithBigExample.executor": "Run",
+    "JUnit.MyBufferedTripsTest.destinationWorksWithBigExample.executor": "Run",
+    "JUnit.MyBufferedTripsTest.routeIdWorksWithBigExample.executor": "Run",
+    "JUnit.MyBufferedTripsTest.sizeWorksWithBigExample.executor": "Run",
+    "JUnit.MyBufferedTripsTest.throwsWithExampleWorksWithBigExample.executor": "Run",
+    "JUnit.MyIcalBuilderTest.addStringWorksWithVeryLongDescription.executor": "Run",
+    "JUnit.MyIcalBuilderTest.executor": "Run",
+    "JUnit.MyJourneyIcalConverterTest.executor": "Run",
+    "JUnit.MyPackedCriteriaTest.PackedCriteriaTestWithPayloadOnTrivialInputs2.executor": "Run",
+    "JUnit.MyPackedCriteriaTest.executor": "Run",
+    "JUnit.MyPackedCriteriaTest.testWithAdditionalChange.executor": "Run",
+    "JUnit.MyPackedCriteriaTest1.hasDepMinsTest1.executor": "Run",
+    "JUnit.MyPackedCriteriaTest2.depMinsWorks.executor": "Run",
+    "JUnit.MyPackedCriteriaTest2.dominatesWorksWithTrivialValues.executor": "Run",
+    "JUnit.MyPackedRangeTest.executor": "Run",
+    "JUnit.MyPackedRangeTest.testPackInvalidStart.executor": "Run",
+    "JUnit.MyPackedRangeTest.testPackValidValues.executor": "Run",
+    "JUnit.MyPackedRangeTest.withAll0s.executor": "Run",
+    "JUnit.MyParetoFrontTest.executor": "Run",
+    "JUnit.MyParetoFrontTest.testFullyDominate2.executor": "Run",
+    "JUnit.MyParetoFrontTest.testFullyDominate3.executor": "Run",
+    "JUnit.MyParetoFrontTest.testFullyDominate4.executor": "Run",
+    "JUnit.MyParetoFrontTest.testFullyDominateWithOnlyOneNotDominated.executor": "Run",
+    "JUnit.MyParetoFrontTest.testToStringOnNonEmpty.executor": "Run",
+    "JUnit.MyParetoFrontTest.testToStringOnNonEmpty2.executor": "Run",
+    "JUnit.MyParetoFrontTest.testToStringOnNonEmpty3.executor": "Run",
+    "JUnit.MyParetoFrontTest2.executor": "Run",
+    "JUnit.MyTimetableTest.executor": "Run",
+    "JUnit.OtherTests in ReCHor.executor": "Run",
+    "JUnit.OtherTests.ch.epfl.rechor in ReCHor.executor": "Run",
+    "JUnit.PackedRangeTest.executor": "Run",
+    "JUnit.PackedRangeTest.packedRangeTestOnNonTrivialInput.executor": "Run",
+    "JUnit.ParetoFrontTest.executor": "Run",
+    "JUnit.ParetoFrontTest.size.executor": "Run",
+    "JUnit.ParetoFrontTest.sizeOnEmpty.executor": "Run",
+    "JUnit.ParetoFrontTest.testParetoClear.executor": "Run",
+    "JUnit.ParetoFrontTest.testParetoWithBuilderNotEmpty.executor": "Run",
+    "JUnit.ParetoFrontTest.testParetoWithBuilderNotEmpty3.executor": "Run",
+    "JUnit.ParetoFrontTest.testParetoWithBuilderNotEmpty4.executor": "Run",
+    "JUnit.ParetoFrontTest.testParetoWithBuilderNotEmptyWithCopy.executor": "Run",
+    "JUnit.ParetoFrontTest.testParetoWithBuilderNotEmptyWithCopy2.executor": "Run",
+    "JUnit.PogBufferedRoutesTest.executor": "Run",
+    "JUnit.PogBufferedTransfersTest.executor": "Run",
+    "JUnit.PogPackedCriteriaTest.PackedCriteriaDominatesStrictlyDominatingInputs.executor": "Run",
+    "JUnit.PogPackedCriteriaTest.executor": "Run",
+    "JUnit.PogParetoFrontTest.executor": "Run",
+    "JUnit.PogTimeTableTest.executor": "Run",
+    "JUnit.SaBufferedTransfersTest.executor": "Run",
+    "JUnit.StructureTest.constructorWorks.executor": "Run",
+    "JUnit.StructureTest.executor": "Run",
+    "JUnit.StructureTest.offsetThrows.executor": "Run",
+    "JUnit.StructureTest.structureConstructorThrows.executor": "Run",
+    "JUnit.StructureTest.structureOfPlatformsWorks.executor": "Run",
+    "JUnit.StructureTest.structureOfStationAliasesWorks.executor": "Run",
+    "JUnit.StructureTest.structureOfStationsWorks.executor": "Run",
+    "JUnit.StructureTest.structureWorksWithManyFields.executor": "Run",
+    "JUnit.StructuredBufferTest.ConstructeurException.executor": "Run",
+    "JUnit.StructuredBufferTest.executor": "Run",
+    "JUnit.StructuredBufferTest.getU8.executor": "Run",
+    "JUnit.StructuredBufferTest.getU8Illleagal4.executor": "Run",
+    "JUnit.StructuredBufferTest.size.executor": "Run",
+    "JUnit.StructuredBufferTest.size2.executor": "Run",
+    "JUnit.ch.epfl.ReCHorProf.test.ch.epfl.rechor in ReCHor.executor": "Run",
+    "JUnit.ch.epfl.rechor.timetable.mapped in ReCHor.executor": "Run",
+    "JUnit.ch.epfl.rechor.timetable.mapped.* and 5 more.executor": "Run",
+    "Repository.Attach.Annotations": "false",
+    "Repository.Attach.JavaDocs": "false",
+    "Repository.Attach.Sources": "false",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/Users/adam/Documents/IntelliJ/ba2",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Global Libraries",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$" />
@@ -255,24 +272,27 @@
       <recent name="ch.epfl.rechor.journey" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.Submit">
-    <configuration name="Submit" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="ch.epfl.cs108.Submit" />
-      <module name="ReCHor" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="ch.epfl.cs108.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
+  <component name="RunManager" selected="JUnit.All in ReCHor">
     <configuration name="All in ReCHor" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="ReCHor" />
       <option name="PACKAGE_NAME" value="" />
       <option name="TEST_OBJECT" value="package" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MyPackedRangeTest.withAll0s" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="ReCHor" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="ch.epfl.rechor.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="ch.epfl.rechor" />
+      <option name="MAIN_CLASS_NAME" value="ch.epfl.rechor.MyPackedRangeTest" />
+      <option name="METHOD_NAME" value="withAll0s" />
+      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -323,8 +343,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.Submit" />
         <item itemvalue="JUnit.All in ReCHor" />
+        <item itemvalue="JUnit.MyPackedRangeTest.withAll0s" />
         <item itemvalue="JUnit.ch.epfl.rechor.timetable.mapped in ReCHor" />
         <item itemvalue="JUnit.SaBufferedTransfersTest" />
         <item itemvalue="JUnit.PogBufferedRoutesTest" />
@@ -443,6 +463,7 @@
       <workItem from="1742495544710" duration="387000" />
       <workItem from="1742540125072" duration="674000" />
       <workItem from="1742540805218" duration="2479000" />
+      <workItem from="1742543485335" duration="5137000" />
     </task>
     <task id="LOCAL-00001" summary="a">
       <option name="closed" value="true" />
