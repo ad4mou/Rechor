@@ -6,6 +6,11 @@
   <component name="ChangeListManager">
     <list default="true" id="f955a5f9-0e22-4315-8921-b09b5dcb0490" name="Changes" comment="git ignore">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/rechor/journey/JourneyExtractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/rechor/journey/JourneyExtractor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/rechor/journey/Profile.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/rechor/journey/Profile.java" afterDir="false" />
+    </list>
+    <list id="dfbfa5b5-1f00-4c8d-95ce-3c3bac93e7a4" name="Changes by sacha" comment="">
+      <change beforePath="$PROJECT_DIR$/src/ch/epfl/rechor/journey/JourneyExtractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/epfl/rechor/journey/JourneyExtractor.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -42,6 +47,24 @@
     &quot;second&quot;: &quot;730de144-9ca1-428d-94fc-b0476aac53b7&quot;
   }
 }</component>
+  <component name="LineStatusTrackerManager">
+    <file path="$PROJECT_DIR$/src/ch/epfl/rechor/journey/JourneyExtractor.java">
+      <ranges>
+        <range start1="4" end1="4" start2="4" end2="7" changelist="f955a5f9-0e22-4315-8921-b09b5dcb0490" />
+        <range start1="6" end1="6" start2="9" end2="12" changelist="f955a5f9-0e22-4315-8921-b09b5dcb0490" />
+        <range start1="13" end1="14" start2="19" end2="38" changelist="f955a5f9-0e22-4315-8921-b09b5dcb0490" />
+        <range start1="15" end1="16" start2="39" end2="41" changelist="f955a5f9-0e22-4315-8921-b09b5dcb0490" />
+        <range start1="17" end1="17" start2="42" end2="45" changelist="f955a5f9-0e22-4315-8921-b09b5dcb0490" />
+        <range start1="18" end1="20" start2="46" end2="48" changelist="f955a5f9-0e22-4315-8921-b09b5dcb0490" />
+        <range start1="21" end1="23" start2="49" end2="135" changelist="f955a5f9-0e22-4315-8921-b09b5dcb0490" />
+        <range start1="24" end1="24" start2="136" end2="137" changelist="f955a5f9-0e22-4315-8921-b09b5dcb0490" />
+        <range start1="25" end1="25" start2="138" end2="158" changelist="f955a5f9-0e22-4315-8921-b09b5dcb0490" />
+        <range start1="26" end1="26" start2="159" end2="162" changelist="dfbfa5b5-1f00-4c8d-95ce-3c3bac93e7a4" />
+        <range start1="27" end1="28" start2="163" end2="164" changelist="dfbfa5b5-1f00-4c8d-95ce-3c3bac93e7a4" />
+        <range start1="31" end1="33" start2="167" end2="168" changelist="dfbfa5b5-1f00-4c8d-95ce-3c3bac93e7a4" />
+      </ranges>
+    </file>
+  </component>
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
   </component>
@@ -455,6 +478,7 @@
       <workItem from="1742560687610" duration="369000" />
       <workItem from="1742561063259" duration="1052000" />
       <workItem from="1742563067472" duration="355000" />
+      <workItem from="1742563431680" duration="9445000" />
     </task>
     <task id="LOCAL-00001" summary="a">
       <option name="closed" value="true" />
@@ -560,15 +584,33 @@
       <option name="project" value="LOCAL" />
       <updated>1742561960362</updated>
     </task>
-    <option name="localTasksCounter" value="14" />
+    <task id="LOCAL-00014" summary="git ignore">
+      <option name="closed" value="true" />
+      <created>1742563466112</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1742563466112</updated>
+    </task>
+    <option name="localTasksCounter" value="15" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
+    <option name="OPEN_GENERIC_TABS">
+      <map>
+        <entry key="59663f9c-545d-49d9-856b-c5777414c714" value="TOOL_WINDOW" />
+      </map>
+    </option>
     <option name="TAB_STATES">
       <map>
+        <entry key="59663f9c-545d-49d9-856b-c5777414c714">
+          <value>
+            <State />
+          </value>
+        </entry>
         <entry key="MAIN">
           <value>
             <State>

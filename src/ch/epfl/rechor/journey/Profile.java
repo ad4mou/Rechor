@@ -65,12 +65,12 @@ public final record Profile (TimeTable timeTable, LocalDate date,int arrStationI
         }
 
         public Profile build(){
-            ParetoFront[] stationFront = new ParetoFront[timeTable.stations().size()]; // ArrayList ou pas ?
-            for(int i =0; i< stationFront.length; i++){
-                if (stationBuilder[i] == null) stationFront[i] = ParetoFront.EMPTY ;
-                else stationFront[i] = stationBuilder[i].build();
+            ArrayList<ParetoFront> stationFront = new ArrayList<>();
+            for(int i =0; i< timeTable.stations().size(); i++){
+                if (stationBuilder[i] == null) stationFront.add(ParetoFront.EMPTY) ;
+                else stationFront.add(stationBuilder[i].build());
             }
-            return new Profile(timeTable, date, arrStationId, Arrays.asList(stationFront) );
+            return new Profile(timeTable, date, arrStationId, stationFront);
         }
 
     }
