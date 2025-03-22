@@ -47,7 +47,7 @@ public record FileTimeTable(Path directory, List<String> stringTable, Stations s
 
 
         BufferedStations stations = new BufferedStations(stringTable, getBuffer(directory, "stations.bin"));
-        BufferedStationAliases stationsAliases = new BufferedStationAliases(stringTable, getBuffer(directory, "stations-aliases.bin"));
+        BufferedStationAliases stationsAliases = new BufferedStationAliases(stringTable, getBuffer(directory, "station-aliases.bin"));
         BufferedPlatforms platforms = new BufferedPlatforms(stringTable, getBuffer(directory, "platforms.bin"));
         BufferedRoutes routes = new BufferedRoutes(stringTable, getBuffer(directory, "routes.bin"));
         BufferedTransfers transfers = new BufferedTransfers(getBuffer(directory, "transfers.bin"));
@@ -77,7 +77,7 @@ public record FileTimeTable(Path directory, List<String> stringTable, Stations s
      */
     @Override
     public Trips tripsFor(LocalDate date) {
-        Path directoryOfTheDate = Path.of(date.toString());
+        Path directoryOfTheDate = Path.of(directory+"/"+date.toString());
         BufferedTrips trips;
         try{
             trips = new BufferedTrips(stringTable, getBuffer(directoryOfTheDate, "trips.bin"));
@@ -94,7 +94,7 @@ public record FileTimeTable(Path directory, List<String> stringTable, Stations s
      */
     @Override
     public Connections connectionsFor(LocalDate date) {
-        Path directoryOfTheDate = Path.of(date.toString());
+        Path directoryOfTheDate = Path.of(directory+"/"+date.toString());
         BufferedConnections connections;
         try{
             connections = new BufferedConnections(

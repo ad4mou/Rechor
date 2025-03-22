@@ -1,6 +1,8 @@
 package ch.epfl.rechor.timetable.mapped;
 
+import ch.epfl.rechor.timetable.Connections;
 import ch.epfl.rechor.timetable.TimeTable;
+import ch.epfl.rechor.timetable.Trips;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -14,13 +16,13 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class FileTimeTableTest {
 
-    private TimeTable t;
+    private FileTimeTable t;
 
     @BeforeEach
     void setUp() throws IOException {
-        Path timetable = Paths.get("/Users/sacha/Documents/Intellij/ba2/timetable");
-        System.out.println("Chemin absolu utilisé : " + timetable.toAbsolutePath());
-        t = FileTimeTable.in(Path.of(timetable.toAbsolutePath().toString()));
+        t = (FileTimeTable) FileTimeTable.in(Path.of("timetable"));
+        System.out.println("FileTimeTable chargé avec succès !");
+
     }
 
 
@@ -55,6 +57,19 @@ class FileTimeTableTest {
         List<String> stringTable = ((FileTimeTable) t).stringTable();
         assertNotNull(stringTable, "La table de chaînes ne devrait pas être nulle");
         assertFalse(stringTable.isEmpty(), "La table de chaînes ne devrait pas être vide");
+    }
+
+    @Test
+    void testTripsForValidDate() {
+        Trips trips = t.tripsFor(java.time.LocalDate.of(2025, 3, 18));
+        assertNotNull(trips);
+    }
+
+    @Test
+    void testConnectionsForValidDate() {
+        Connections connections = t.connectionsFor(java.time.LocalDate.of(2025, 3, 17));
+        assertNotNull(connections, "Les connexions pour cette date ne devraient pas être nulles");
+        assertTrue(connections.size() > 0, "Il devrait y avoir au moins une connexion active");
     }
 
 }
