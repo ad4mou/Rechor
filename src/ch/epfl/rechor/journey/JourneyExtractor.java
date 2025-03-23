@@ -40,7 +40,7 @@ public class JourneyExtractor {
             Trips trips = TT.tripsFor(profile.date());
             Transfers transfers = TT.transfers();
 
-            List<Leg> legs = new ArrayList<>(PackedCriteria.changes(criteria)*2 - 1 ); // the number of legs without initial and final foot legs
+            List<Leg> legs = new ArrayList<>(PackedCriteria.changes(criteria)*2 -1); // the number of legs without initial and final foot legs
 
 
             int intstop = Bits32_24_8.unpack8(payload);
@@ -98,7 +98,7 @@ public class JourneyExtractor {
 
                     //Add the Foot Leg
                     legs.add(new Leg.Foot(arrStop, midnight.plusMinutes(connection.arrMins(nextc[intstop - 1])), depStop,
-                            midnight.plusMinutes(transfers.minutesBetween(arrId, depId))));
+                            midnight.plusMinutes(transfers.minutesBetween(depId, arrId))));
 
 
                 }
@@ -148,7 +148,7 @@ public class JourneyExtractor {
                         stop(station.name(finalArrStationId), TT.platformName(finalArrStationId),
                                 station.longitude(finalArrStationId), station.latitude(connection.depStopId(finalArrStationId))),
 
-                        midnight.plusMinutes(transfers.minutesBetween(TT.stationId(connection.arrStopId(nextc[intstop - 1])), finalArrStationId))));
+                        midnight.plusMinutes(transfers.minutesBetween(finalArrStationId, TT.stationId(connection.arrStopId(nextc[intstop - 1]))))));
             }
             journeys.add(new Journey(legs));
         });
