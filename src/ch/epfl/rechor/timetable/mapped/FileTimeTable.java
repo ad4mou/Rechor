@@ -32,7 +32,7 @@ import static java.nio.channels.FileChannel.MapMode.READ_ONLY;
  * @param stations the stations
  * @param stationAliases the aliases of the station
  * @param platforms the platforms
- * @param routes the diffrerent routes
+ * @param routes the different routes
  * @param transfers all the transfers
  */
 public record FileTimeTable(Path directory, List<String> stringTable, Stations stations,

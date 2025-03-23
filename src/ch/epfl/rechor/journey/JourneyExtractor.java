@@ -16,39 +16,36 @@ import ch.epfl.rechor.timetable.*;
 public class JourneyExtractor {
     private JourneyExtractor(){}
 
-
-
-
     public static List<Journey> journeys(Profile profile, int depStationId) {
-        List<Journey> journeys = new ArrayList<>();
 
-        Profile pf = profile;
-        int arrStationId = pf.arrStationId();
-        ParetoFront paretof = pf.forStation(depStationId);
+
+        int finalArrStationId = profile.arrStationId(); // the destination
+        ParetoFront paretof = profile.forStation(depStationId);
+
+        List<Journey> journeys = new ArrayList<>(paretof.size());
 
 
         paretof.forEach((long criteria) -> {
 
             //getting criteria's connection id
             int payload = PackedCriteria.payload(criteria);
-            int cid = Bits32_24_8.unpack24(payload);
+            int connectionId = Bits32_24_8.unpack24(payload);
 
             // getting all the useful indexed data from the profile's timetable
-            List<Leg> legs = new ArrayList<>();
-            TimeTable TT = pf.timeTable();
+            TimeTable TT = profile.timeTable();
             Stations station = TT.stations();
-            Platforms platform = TT.platforms();
-            Connections connection = TT.connectionsFor(pf.date());
-            LocalDateTime midnight = pf.date().atTime(0, 0);
+            Connections connection = TT.connectionsFor(profile.date());
+            LocalDateTime midnight = profile.date().atTime(0, 0);
             Routes routes = TT.routes();
-            Trips trips = TT.tripsFor(pf.date());
+            Trips trips = TT.tripsFor(profile.date());
             Transfers transfers = TT.transfers();
 
+            List<Leg> legs = new ArrayList<>(PackedCriteria.changes(criteria)*2 - 1 ); // the number of legs without initial and final foot legs
 
 
             int intstop = Bits32_24_8.unpack8(payload);
 
-            int cindex = cid;
+            int cindex = connectionId;
             //nextc represents all the connection id from the departure one to the last one of the current leg
             int[] nextc = new int[intstop];
             for (int k = 0; k < intstop; k++) {
@@ -79,15 +76,15 @@ public class JourneyExtractor {
                 if (i > 0) {
 
                     //getting the pareto front of the next station to stop to
-                    ParetoFront next = pf.forStation(TT.stationId(connection.arrStopId(nextc[intstop - 1])));
+                    ParetoFront next = profile.forStation(TT.stationId(connection.arrStopId(nextc[intstop - 1])));
                     criteria = next.get(PackedCriteria.arrMins(criteria), PackedCriteria.changes(criteria) - i);
                     intstop = Bits32_24_8.unpack8(PackedCriteria.payload(criteria));
 
-                    cid = Bits32_24_8.unpack24(PackedCriteria.payload(criteria));
+                    connectionId = Bits32_24_8.unpack24(PackedCriteria.payload(criteria));
 
                     //nextc represents all the connection id from the departure one to the last one of the current leg
                     nextc = new int[intstop];
-                    cindex = cid;
+                    cindex = connectionId;
                     for (int k = 0; k < intstop; k++) {
                         nextc[k] = connection.nextConnectionId(cindex);
                         cindex = nextc[k];
@@ -132,26 +129,26 @@ public class JourneyExtractor {
                                 station.longitude(depId),
                                 station.latitude(depId)),
 
-                        midnight.withMinute(connection.depMins(cid)),
+                        midnight.withMinute(connection.depMins(connectionId)),
 
                         arrStop,
 
                         midnight.withMinute(connection.arrMins(nextc[intstop - 1])),
 
                         intStops,
-                        routes.vehicle(trips.routeId(connection.tripId(cid))),
-                        routes.name(trips.routeId(connection.tripId(cid))),
-                        trips.destination(connection.tripId(cid))));
+                        routes.vehicle(trips.routeId(connection.tripId(connectionId))),
+                        routes.name(trips.routeId(connection.tripId(connectionId))),
+                        trips.destination(connection.tripId(connectionId))));
             }
-            if (arrStationId != arrId) {
+            if (finalArrStationId != arrId) {
 
                 legs.add(foot(stop(station.name(arrId), TT.platformName(connection.arrStopId(nextc[intstop - 1])),
                                 station.longitude(arrId), station.latitude(arrId)),
                         midnight.plusMinutes(PackedCriteria.depMins(criteria)),
-                        stop(station.name(arrStationId), TT.platformName(arrStationId),
-                                station.longitude(arrStationId), station.latitude(connection.depStopId(arrStationId))),
+                        stop(station.name(finalArrStationId), TT.platformName(finalArrStationId),
+                                station.longitude(finalArrStationId), station.latitude(connection.depStopId(finalArrStationId))),
 
-                        midnight.plusMinutes(transfers.minutesBetween(TT.stationId(connection.arrStopId(nextc[intstop - 1])), arrStationId))));
+                        midnight.plusMinutes(transfers.minutesBetween(TT.stationId(connection.arrStopId(nextc[intstop - 1])), finalArrStationId))));
             }
             journeys.add(new Journey(legs));
         });
@@ -162,6 +159,8 @@ public class JourneyExtractor {
 
         return journeys;
     }
+
+
 
     //Méthodes pour rendre le code plus lisible
     private static Stop stop(String name, String platformName, double longitude, double latitude){

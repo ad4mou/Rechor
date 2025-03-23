@@ -16,47 +16,46 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class FileTimeTableTest {
 
-    private FileTimeTable t;
+    private TimeTable t;
 
     @BeforeEach
     void setUp() throws IOException {
-        t = (FileTimeTable) FileTimeTable.in(Path.of("timetable"));
-        System.out.println("FileTimeTable chargé avec succès !");
-
+        assertDoesNotThrow(() -> {
+            TimeTable t = FileTimeTable.in(Path.of("timetable"));
+        });
     }
-
 
     @Test
     void testInValidDirectory() throws IOException {
-        assertNotNull(t, "L'instance de FileTimeTable ne devrait pas être nulle");
+        assertNotNull(t);
     }
 
     @Test
     void testInInvalidDirectory() {
-        assertThrows(IOException.class, () -> FileTimeTable.in(Path.of("tfydh")),
-                "Devrait lever IOException si le répertoire est invalide");
+        assertThrows(IOException.class, () -> FileTimeTable.in(Path.of("tfydh")));
     }
 
     @Test
     void testGetStations() {
-        assertNotNull(t.stations(), "Les stations ne devraient pas être nulles");
+        assertNotNull(t.stations());
     }
 
     @Test
     void testGetRoutes() {
-        assertNotNull(t.routes(), "Les routes ne devraient pas être nulles");
+        assertNotNull(t.routes());
     }
 
     @Test
     void testGetTransfers() {
-        assertNotNull(t.transfers(), "Les transferts ne devraient pas être nuls");
+        assertNotNull(t.transfers());
     }
 
     @Test
-    void testStringTableNotEmpty() {
-        List<String> stringTable = ((FileTimeTable) t).stringTable();
-        assertNotNull(stringTable, "La table de chaînes ne devrait pas être nulle");
-        assertFalse(stringTable.isEmpty(), "La table de chaînes ne devrait pas être vide");
+    void testStringTableNotEmpty() throws IOException {
+        FileTimeTable ft = (FileTimeTable) FileTimeTable.in(Path.of("timetable"));
+        List<String> stringTable = ft.stringTable();
+        assertNotNull(stringTable);
+        assertFalse(stringTable.isEmpty());
     }
 
     @Test
@@ -68,8 +67,21 @@ class FileTimeTableTest {
     @Test
     void testConnectionsForValidDate() {
         Connections connections = t.connectionsFor(java.time.LocalDate.of(2025, 3, 17));
-        assertNotNull(connections, "Les connexions pour cette date ne devraient pas être nulles");
-        assertTrue(connections.size() > 0, "Il devrait y avoir au moins une connexion active");
+        assertNotNull(connections);
+        assertTrue(connections.size() > 0);
+    }
+
+
+    @Test
+    void inWorksProperly() throws IOException {
+        t = FileTimeTable.in(Path.of("timetable"));
+        assertAll(
+                () -> assertEquals("Ecublens VD, EPFL",t.stations().name(7872)),
+                () -> assertEquals("Gruyères", t.stations().name(11486))
+        );
+
+
+
     }
 
 }
