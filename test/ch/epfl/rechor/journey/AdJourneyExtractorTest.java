@@ -16,6 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class AdJourneyExtractorTest {
 
+
     @Test
     void journeysWorksWithRealExample() throws IOException {
         TimeTable t = FileTimeTable.in(Path.of("timetable"));

@@ -19,7 +19,7 @@ public class JourneyExtractor {
     public static List<Journey> journeys(Profile profile, int depStationId) {
 
 
-        int finalArrStationId = profile.arrStationId(); // the destination
+        final int finalArrStationId = profile.arrStationId(); // the destination
         ParetoFront paretof = profile.forStation(depStationId);
 
         List<Journey> journeys = new ArrayList<>(paretof.size());
@@ -43,114 +43,115 @@ public class JourneyExtractor {
             List<Leg> legs = new ArrayList<>(PackedCriteria.changes(criteria)*2 -1); // the number of legs without initial and final foot legs
 
 
-            int intstop = Bits32_24_8.unpack8(payload);
+            int intstopNumber = Bits32_24_8.unpack8(payload);
 
-            int cindex = connectionId;
             //nextc represents all the connection id from the departure one to the last one of the current leg
-            int[] nextc = new int[intstop];
-            for (int k = 0; k < intstop; k++) {
-                nextc[k] = connection.nextConnectionId(cindex);
-                cindex = nextc[k];
+            int[] nextc = new int[intstopNumber + 1];
+            nextc[0] = connectionId;
+            for (int k = 1; k <= intstopNumber ; k++) {
+                nextc[k] = connection.nextConnectionId(nextc[k-1]);
             }
 
 
 
             Stop arrStop = null;
-            Stop depStop = null;
             int arrId = 0;
-            int depId = TT.stationId(connection.depStopId(nextc[0]));
+            int arrConnectionId = 0; // to store this connection Id to create the Foot Leg
+            int depId = TT.stationId(connection.depStopId(connectionId));
+            Stop depStop = stop(station.name(depId),
+                    TT.platformName(connectionId),
+                    station.longitude(depId),
+                    station.latitude(depId));
 
             // if necessary, add a Foot leg to the journey before the first Transport leg
-            if (depStationId != depId) {
+            /*if (depStationId != depId) {
                 legs.add(foot(stop(station.name(TT.stationId(depStationId)), TT.platformName(depStationId),
                                 station.longitude(depStationId), station.latitude(depStationId)),
                         midnight.plusMinutes(PackedCriteria.depMins(criteria)),
-                        stop(station.name(depId), TT.platformName(connection.depStopId(nextc[0])),
+                        stop(station.name(depId), TT.platformName(connection.depStopId(connectionId)),
                                 station.longitude(depId), station.latitude(depId)),
+                        midnight.plusMinutes(PackedCriteria.depMins(criteria) + transfers.minutesBetween(depStationId, depId))));
+            }*/
 
-                        midnight.plusMinutes(transfers.minutesBetween(depStationId, connection.depStopId(nextc[0])))));
-            }
+
 
             // loop to create the Journey
             for (int i = 0; i < PackedCriteria.changes(criteria); i++) {
                 if (i > 0) {
 
                     //getting the pareto front of the next station to stop to
-                    ParetoFront next = profile.forStation(TT.stationId(connection.arrStopId(nextc[intstop - 1])));
+                    ParetoFront next = profile.forStation(TT.stationId(connection.arrStopId(nextc[intstopNumber])));
                     criteria = next.get(PackedCriteria.arrMins(criteria), PackedCriteria.changes(criteria) - i);
-                    intstop = Bits32_24_8.unpack8(PackedCriteria.payload(criteria));
 
+                    intstopNumber = Bits32_24_8.unpack8(PackedCriteria.payload(criteria));
                     connectionId = Bits32_24_8.unpack24(PackedCriteria.payload(criteria));
 
                     //nextc represents all the connection id from the departure one to the last one of the current leg
-                    nextc = new int[intstop];
-                    cindex = connectionId;
-                    for (int k = 0; k < intstop; k++) {
-                        nextc[k] = connection.nextConnectionId(cindex);
-                        cindex = nextc[k];
+                    nextc = new int[intstopNumber + 1];
+                    nextc[0] = connectionId;
+                    for (int k = 1; k <= intstopNumber; k++) {
+                        nextc[k] = connection.nextConnectionId(nextc[k - 1]);
                     }
 
-                    depId =  TT.stationId(connection.depStopId(nextc[0]));
+                    depId =  TT.stationId(connection.depStopId(connectionId));
                     depStop = stop(station.name(depId),
-                            TT.platformName(connection.depStopId(nextc[0])),
+                            TT.platformName(connectionId),
                             station.longitude(depId),
                             station.latitude(depId));
-
-                    //Add the Foot Leg
-                    legs.add(new Leg.Foot(arrStop, midnight.plusMinutes(connection.arrMins(nextc[intstop - 1])), depStop,
-                            midnight.plusMinutes(transfers.minutesBetween(depId, arrId))));
+                    //Add the Foot Leg(arrId is the arrival station of the previous leg whereas depId is the departure of the next leg(so it is after)
+                    legs.add(foot(arrStop, midnight.plusMinutes(connection.arrMins(arrConnectionId)), depStop,
+                            midnight.plusMinutes(connection.arrMins(arrConnectionId) + transfers.minutesBetween(arrId, depId))));
 
 
                 }
 
-                arrId = TT.stationId(connection.arrStopId(nextc[intstop - 1]));
+
+                arrId = TT.stationId(connection.arrStopId(nextc[intstopNumber]));
                 arrStop = stop(station.name(arrId),
-                        TT.platformName(connection.arrStopId(nextc[intstop-1])),
+                        TT.platformName(connection.arrStopId(nextc[intstopNumber])),
                         station.longitude(arrId),
                         station.latitude(arrId));
+                arrConnectionId = nextc[intstopNumber];
 
                 List<Leg.IntermediateStop> intStops = new ArrayList<>();
-                int j = 0;
-                while (j < intstop) {
+                int j = 1;
+                while (j <= intstopNumber) {
+                    int intStationID = TT.stationId(connection.depStopId(nextc[j]));
                     intStops.add(
                             intStop(
-                                    stop(station.name(TT.stationId(connection.depStopId(nextc[j]))),
+                                    stop(station.name(intStationID),
                                             TT.platformName(connection.depStopId(nextc[j])),
-                                            station.longitude(TT.stationId(connection.depStopId(nextc[j]))),
-                                            station.latitude(TT.stationId(connection.depStopId(nextc[j])))),
-                                    midnight.plusMinutes(connection.arrMins(nextc[j])), midnight.plusMinutes(connection.depMins(nextc[j]))));
+                                            station.longitude(intStationID),
+                                            station.latitude(intStationID)),
+
+                                    midnight.plusMinutes(connection.arrMins(nextc[j] - 1)), midnight.plusMinutes(connection.depMins(nextc[j]))));
                     j++;
                 }
 
-
                 legs.add(transport(
-                        stop(station.name(depId),
-                                TT.platformName(connection.depStopId(nextc[0])),
-                                station.longitude(depId),
-                                station.latitude(depId)),
-
-                        midnight.withMinute(connection.depMins(connectionId)),
-
+                        depStop,
+                        midnight.plusMinutes(connection.depMins(connectionId)),
                         arrStop,
-
-                        midnight.withMinute(connection.arrMins(nextc[intstop - 1])),
-
+                        midnight.plusMinutes(connection.arrMins(arrConnectionId)),
                         intStops,
                         routes.vehicle(trips.routeId(connection.tripId(connectionId))),
                         routes.name(trips.routeId(connection.tripId(connectionId))),
                         trips.destination(connection.tripId(connectionId))));
             }
-            if (finalArrStationId != arrId) {
 
-                legs.add(foot(stop(station.name(arrId), TT.platformName(connection.arrStopId(nextc[intstop - 1])),
+            /*if (finalArrStationId != arrId) {
+
+                legs.add(foot(stop(station.name(arrId), TT.platformName(connection.arrStopId(arrConnectionId)),
                                 station.longitude(arrId), station.latitude(arrId)),
-                        midnight.plusMinutes(PackedCriteria.depMins(criteria)),
+                        midnight.plusMinutes(connection.arrMins(arrConnectionId)),
                         stop(station.name(finalArrStationId), TT.platformName(finalArrStationId),
-                                station.longitude(finalArrStationId), station.latitude(connection.depStopId(finalArrStationId))),
+                                station.longitude(finalArrStationId), station.latitude(finalArrStationId)),
 
-                        midnight.plusMinutes(transfers.minutesBetween(finalArrStationId, TT.stationId(connection.arrStopId(nextc[intstop - 1]))))));
-            }
+                        midnight.plusMinutes(connection.arrMins(arrConnectionId)+ transfers.minutesBetween(arrId, finalArrStationId) )));
+            }*/
+
             journeys.add(new Journey(legs));
+            System.out.println(new Journey(legs).depTime());
         });
 
         journeys.sort(Comparator

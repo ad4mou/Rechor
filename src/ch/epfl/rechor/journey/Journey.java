@@ -75,7 +75,7 @@ public record Journey(List<Leg> legs) {
              */
             public IntermediateStop {
                 Objects.requireNonNull(stop);
-                Preconditions.checkArgument(!depTime.isBefore(arrTime));
+                Preconditions.checkArgument(depTime.isBefore(arrTime));
 
             }
 
