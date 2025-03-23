@@ -282,5 +282,38 @@ public final class ParetoFront {
         return sb.toString();
 
     }
+    public String printCriteria(long value){
+        StringBuilder sb = new StringBuilder();
+        sb.append("(");
+        if (PackedCriteria.hasDepMins(value)) {
+            if (depMins(value) <0){
+                if (depMins(value)%60 != 0) sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,Math.floorMod(depMins(value)/60 - 1, 24) ,Math.floorMod(depMins(value), 60), 0 )));
+                else sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,Math.floorMod(depMins(value)/60, 24) ,Math.floorMod(depMins(value), 60), 0 )));
+                sb.append("[J-1]");
+            }
+            else {
+                sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,Math.floorMod( depMins(value)/60, 24) ,Math.floorMod(depMins(value), 60), 0 )));
+                if (depMins(value)>=24 * 60) sb.append("[J+1]");
+            }
+            sb.append(", ");
+        }
+
+        if (arrMins(value) <0) {
+            if (arrMins(value)%60 != 0) sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,Math.floorMod(arrMins(value)/60 - 1, 24) ,Math.floorMod(arrMins(value), 60), 0 )));
+            else sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 ,Math.floorMod(arrMins(value)/60, 24) ,Math.floorMod(arrMins(value), 60), 0 )));
+            sb.append("[J-1]");
+        }
+        else {
+            sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 03, 03 , Math.floorMod( arrMins(value)/60, 24) ,Math.floorMod(arrMins(value), 60), 0 )));
+            if (arrMins(value)>=24 * 60) sb.append("[J+1]");
+        }
+        sb.append(", ")
+                .append(PackedCriteria.changes(value))
+                .append(")")
+                .append(", ");
+        if (sb.length() > 15) sb.delete(sb.length()-2, sb.length());
+        sb.append("}");
+        return sb.toString();
+    }
 
 }
