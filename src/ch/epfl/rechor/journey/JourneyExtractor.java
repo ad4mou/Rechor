@@ -128,6 +128,8 @@ public class JourneyExtractor {
                     j++;
                 }
 
+                System.out.println(midnight.plusMinutes(connection.depMins(connectionId)));
+                System.out.println(midnight.plusMinutes(connection.arrMins(arrConnectionId)));
                 legs.add(transport(
                         depStop,
                         midnight.plusMinutes(connection.depMins(connectionId)),
