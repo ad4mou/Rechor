@@ -40,6 +40,13 @@ public record FileTimeTable(Path directory, List<String> stringTable, Stations s
                             Transfers transfers ) implements TimeTable {
 
 
+    /**
+     * Loads a TimeTable from the specified directory.
+     *
+     * @param directory The path to the directory containing timetable data files.
+     * @return A { TimeTable instance loaded with data from the specified directory.
+     * @throws IOException If an I/O error occurs while reading the files.
+     */
     public static TimeTable in(Path directory) throws IOException{
         Path strings = directory.resolve("strings.txt");
 

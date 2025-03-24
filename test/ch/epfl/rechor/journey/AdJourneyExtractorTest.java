@@ -27,6 +27,35 @@ class AdJourneyExtractorTest {
         System.out.println(j);
     }
 
+    @Test
+    void journeysWorksWithRealExampleBis() throws IOException {
+        TimeTable t = FileTimeTable.in(Path.of("timetable"));
+        LocalDate date = LocalDate.of(2025, Month.MARCH, 18);
+        Profile p = readProfile(t, date, 11486);
+        List<Journey> js = JourneyExtractor.journeys(p, 7872);
+        String j = JourneyIcalConverter.toIcalendar(js.get(0));
+        System.out.println(j);
+    }
+
+    @Test
+    void journeysWorksWithRealExample2() throws IOException {
+        TimeTable t = FileTimeTable.in(Path.of("timetable"));
+        LocalDate date = LocalDate.of(2025, Month.MARCH, 18);
+        Profile p = readProfile(t, date, 11486);
+        List<Journey> js = JourneyExtractor.journeys(p, 78);
+        String j = JourneyIcalConverter.toIcalendar(js.get(32));
+        System.out.println(j);
+    }
+    @Test
+    void journeysWorksWithRealExample3() throws IOException {
+        TimeTable t = FileTimeTable.in(Path.of("timetable"));
+        LocalDate date = LocalDate.of(2025, Month.MARCH, 18);
+        Profile p = readProfile(t, date, 11486);
+        List<Journey> js = JourneyExtractor.journeys(p, 0);
+        String j = JourneyIcalConverter.toIcalendar(js.get(0));
+        System.out.println(j);
+    }
+
 
 
 

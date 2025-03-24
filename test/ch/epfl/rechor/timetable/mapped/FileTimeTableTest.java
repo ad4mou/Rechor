@@ -21,7 +21,7 @@ class FileTimeTableTest {
     @BeforeEach
     void setUp() throws IOException {
         assertDoesNotThrow(() -> {
-            TimeTable t = FileTimeTable.in(Path.of("timetable"));
+            t = FileTimeTable.in(Path.of("timetable"));
         });
     }
 

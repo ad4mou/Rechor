@@ -18,6 +18,13 @@ import ch.epfl.rechor.timetable.*;
 public class JourneyExtractor {
     private JourneyExtractor(){}
 
+    /**
+     * Extracts a list of journeys from the given profile starting at the specified departure station.
+     *
+     * @param profile       The profile containing the timetable and pareto fronts.
+     * @param depStationId  The ID of the departure station.
+     * @return A sorted list of journeys starting from the given station.
+     */
     public static List<Journey> journeys(Profile profile, int depStationId) {
 
 

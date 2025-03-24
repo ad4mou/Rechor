@@ -41,7 +41,7 @@ class AdProfileTest {
 
     @BeforeEach
     void setUp() throws IOException {
-        TimeTable t = FileTimeTable.in(Path.of("timetable"));
+        t = FileTimeTable.in(Path.of("timetable"));
         testProf = readProfile(t, LocalDate.of(2025, 3, 18), 11486);
     }
 
@@ -76,25 +76,27 @@ class AdProfileTest {
     }
 
     @Test
-    void timeTable() {
-    }
-
-    @Test
-    void date() {
-    }
-
-    @Test
-    void arrStationId() {
-    }
-
-    @Test
     void stationFront() {
-        //System.out.println(testProf.stationFront()); ca imprime bien mais ca prend 30s
+        //System.out.println(testProf.stationFront());
     }
 
     @Test
     void stationFront2() {
         ParetoFront profile = testProf.forStation(1);
         System.out.println(profile.toString());
+    }
+
+    @Test
+    void forStationThrowsExceptionForInvalidIndex() {
+        assertThrows(IllegalArgumentException.class, () -> testProf.forStation(-1));
+        assertThrows(IllegalArgumentException.class, () -> testProf.forStation(100000000));
+    }
+
+    @Test
+    void builderForStationThrowsExceptionForInvalidIndex() {
+        LocalDate date = LocalDate.of(2025, 3, 18);
+        Profile.Builder builder = new Profile.Builder(t, date, 11486);
+        assertThrows(IndexOutOfBoundsException.class, () -> builder.forStation(-1));
+        assertThrows(IndexOutOfBoundsException.class, () -> builder.forStation(1000000000));
     }
 }
