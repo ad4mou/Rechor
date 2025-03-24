@@ -6,6 +6,8 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+
+import ch.epfl.rechor.PackedRange;
 import ch.epfl.rechor.journey.Journey.Leg;
 import ch.epfl.rechor.timetable.*;
 
@@ -24,15 +26,13 @@ public class JourneyExtractor {
 
         List<Journey> journeys = new ArrayList<>(paretof.size());
 
-        System.out.println("first front");
-        System.out.println(paretof.toString());
 
         paretof.forEach((long criteria) -> {
-            System.out.println(" the criteria is "+ paretof.printCriteria(criteria));
 
             //getting criteria's connection id
             int payload = PackedCriteria.payload(criteria);
             int connectionId = Bits32_24_8.unpack24(payload);
+            final int changes = PackedCriteria.changes(criteria);
 
             // getting all the useful indexed data from the profile's timetable
             TimeTable TT = profile.timeTable();
@@ -67,27 +67,22 @@ public class JourneyExtractor {
                     station.latitude(depId));
 
             // if necessary, add a Foot leg to the journey before the first Transport leg
-            /*if (depStationId != depId) {
+            if (depStationId != depId) {
                 legs.add(foot(stop(station.name(TT.stationId(depStationId)), TT.platformName(depStationId),
                                 station.longitude(depStationId), station.latitude(depStationId)),
                         midnight.plusMinutes(PackedCriteria.depMins(criteria)),
                         stop(station.name(depId), TT.platformName(connection.depStopId(connectionId)),
                                 station.longitude(depId), station.latitude(depId)),
                         midnight.plusMinutes(PackedCriteria.depMins(criteria) + transfers.minutesBetween(depStationId, depId))));
-            }*/
-
+            }
 
 
             // loop to create the Journey
-            for (int i = 0; i < PackedCriteria.changes(criteria); i++) {
+            for (int i = 0; i <= changes; i++) {
                 if (i > 0) {
-
                     //getting the pareto front of the next station to stop to
-                    System.out.println(station.name(arrId));
                     ParetoFront next = profile.forStation(arrId);
-                    System.out.println(next.toString());
-                    criteria = next.get(PackedCriteria.arrMins(criteria), PackedCriteria.changes(criteria) - i);
-
+                    criteria = next.get(PackedCriteria.arrMins(criteria), changes - i);
                     intstopNumber = Bits32_24_8.unpack8(PackedCriteria.payload(criteria));
                     connectionId = Bits32_24_8.unpack24(PackedCriteria.payload(criteria));
 
@@ -100,11 +95,10 @@ public class JourneyExtractor {
 
                     depId =  TT.stationId(connection.depStopId(connectionId));
                     depStop = stop(station.name(depId),
-                            TT.platformName(connectionId),
+                            TT.platformName(connection.depStopId(connectionId)),
                             station.longitude(depId),
                             station.latitude(depId));
-                    System.out.println("arrival time of foot leg" + i +":       " +  connection.arrMins(arrConnectionId));
-                    System.out.println("minutes between" +":       " +  transfers.minutesBetween(arrId, depId));
+
                     //Add the Foot Leg(arrId is the arrival station of the previous leg whereas depId is the departure of the next leg(so it is after)
                     legs.add(foot(arrStop, midnight.plusMinutes(connection.arrMins(arrConnectionId)), depStop,
                             midnight.plusMinutes(connection.arrMins(arrConnectionId) + transfers.minutesBetween(arrId, depId))));
@@ -123,6 +117,9 @@ public class JourneyExtractor {
 
                 List<Leg.IntermediateStop> intStops = new ArrayList<>();
                 int j = 1;
+
+                //Vérifie que les temps pour les instops c'est bien connection.depMins(j) et arrMins
+
                 while (j <= intstopNumber) {
                     int intStationID = TT.stationId(connection.depStopId(nextc[j]));
                     intStops.add(
@@ -132,13 +129,10 @@ public class JourneyExtractor {
                                             station.longitude(intStationID),
                                             station.latitude(intStationID)),
 
-                                    midnight.plusMinutes(connection.arrMins(nextc[j] - 1)), midnight.plusMinutes(connection.depMins(nextc[j]))));
+                                    midnight.plusMinutes(connection.depMins(nextc[j])), midnight.plusMinutes(connection.arrMins(nextc[j]))));
                     j++;
                 }
 
-                System.out.println(connectionId);
-                System.out.println("departure time of transport leg" + (i+1) +":       " +  connection.depMins(connectionId));
-                System.out.println("arrival time of transport leg" + (i + 1) +":       " +  connection.arrMins(arrConnectionId));
                 legs.add(transport(
                         depStop,
                         midnight.plusMinutes(connection.depMins(connectionId)),
@@ -150,7 +144,8 @@ public class JourneyExtractor {
                         trips.destination(connection.tripId(connectionId))));
             }
 
-            /*if (finalArrStationId != arrId) {
+
+            if (finalArrStationId != arrId) {
 
                 legs.add(foot(stop(station.name(arrId), TT.platformName(connection.arrStopId(arrConnectionId)),
                                 station.longitude(arrId), station.latitude(arrId)),
@@ -159,11 +154,9 @@ public class JourneyExtractor {
                                 station.longitude(finalArrStationId), station.latitude(finalArrStationId)),
 
                         midnight.plusMinutes(connection.arrMins(arrConnectionId)+ transfers.minutesBetween(arrId, finalArrStationId) )));
-            }*/
+            }
 
             journeys.add(new Journey(legs));
-            System.out.println(new Journey(legs).depTime());
-            System.out.println("__________");
         });
 
         journeys.sort(Comparator
