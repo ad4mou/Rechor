@@ -15,7 +15,6 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 class FileTimeTableTest {
-
     private TimeTable t;
 
     @BeforeEach
@@ -24,6 +23,22 @@ class FileTimeTableTest {
             t = FileTimeTable.in(Path.of("timetable"));
         });
     }
+
+
+    @Test
+    void stationsWorks(){
+        assertAll(
+                () -> assertEquals( "Gruyères"    ,  t.stations().name(11486)),
+                () -> assertEquals("Ecublens VD, EPFL", t.stations().name(7872))
+
+        );
+
+
+
+
+    }
+
+
 
     @Test
     void testInValidDirectory() throws IOException {
