@@ -7,6 +7,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.util.List;
 
@@ -29,7 +31,7 @@ class MyFileTimeTableTest {
         assertAll(
                 () -> assertEquals( "Gruyères"    ,  t.stations().name(11486)),
                 () -> assertEquals("Ecublens VD, EPFL", t.stations().name(7872)),
-                () -> assertEquals("ASC 500", t.stations().name(0)),
+                () -> assertEquals("ASC 500", t.stations().name(0))
         );
 
 
@@ -79,10 +81,32 @@ class MyFileTimeTableTest {
     }
 
     @Test
+    void testTripsForValidDate2() {
+        Trips trips = t.tripsFor(java.time.LocalDate.of(2025, 3, 21));
+        assertNotNull(trips);
+    }
+    @Test
+    void testTripsForInvalidDate() {
+        assertThrows(UncheckedIOException.class, ()-> {t.tripsFor(java.time.LocalDate.of(2025, 3, 24));});
+    }
+
+    @Test
     void testConnectionsForValidDate() {
         Connections connections = t.connectionsFor(java.time.LocalDate.of(2025, 3, 17));
         assertNotNull(connections);
         assertTrue(connections.size() > 0);
+    }
+
+    @Test
+    void testConnectionsForValidDate2() {
+        Connections connections = t.connectionsFor(java.time.LocalDate.of(2025, 3, 21));
+        assertNotNull(connections);
+        assertTrue(connections.size() > 0);
+    }
+
+    @Test
+    void testConnectionsForINValidDate() {
+        assertThrows(UncheckedIOException.class, ()-> {t.connectionsFor(java.time.LocalDate.of(2024, 3, 21));});
     }
 
 

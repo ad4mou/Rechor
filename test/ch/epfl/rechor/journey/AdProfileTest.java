@@ -22,7 +22,7 @@ class AdProfileTest {
 
     @BeforeEach
     void setUp() throws IOException {
-        TimeTable t = FileTimeTable.in(Path.of("timetable"));
+        t = FileTimeTable.in(Path.of("timetable")); // faut pas mettre timetable en type sinon ca marche pas
         LocalDate date = LocalDate.of(2025, Month.MARCH, 18);
         pf = readProfile(t, date, 11486);
     }
@@ -82,6 +82,30 @@ class AdProfileTest {
         Profile.Builder builder = new Profile.Builder(t, date, 11486);
         assertThrows(IndexOutOfBoundsException.class, () -> builder.forStation(-1));
         assertThrows(IndexOutOfBoundsException.class, () -> builder.forStation(1000000000));
+    }
+
+    @Test
+    void builderSetForStationThrowsExceptionForInvalidIndex() {
+        LocalDate date = LocalDate.of(2025, 3, 18);
+        Profile.Builder builder = new Profile.Builder(t, date, 11486);
+        assertThrows(IndexOutOfBoundsException.class, () -> builder.setForStation(-1, new ParetoFront.Builder()));
+        assertThrows(IndexOutOfBoundsException.class, () -> builder.setForStation(1000000000, new ParetoFront.Builder()));
+    }
+
+    @Test
+    void builderForTripThrowsExceptionForInvalidIndex() {
+        LocalDate date = LocalDate.of(2025, 3, 18);
+        Profile.Builder builder = new Profile.Builder(t, date, 11486);
+        assertThrows(IndexOutOfBoundsException.class, () -> builder.forTrip(-1));
+        assertThrows(IndexOutOfBoundsException.class, () -> builder.forTrip(1000000000));
+    }
+
+    @Test
+    void builderSetForTripThrowsExceptionForInvalidIndex() {
+        LocalDate date = LocalDate.of(2025, 3, 18);
+        Profile.Builder builder = new Profile.Builder(t, date, 11486);
+        assertThrows(IndexOutOfBoundsException.class, () -> builder.setForTrip(-1, new ParetoFront.Builder()));
+        assertThrows(IndexOutOfBoundsException.class, () -> builder.setForTrip(1000000000, new ParetoFront.Builder()));
     }
 
 
