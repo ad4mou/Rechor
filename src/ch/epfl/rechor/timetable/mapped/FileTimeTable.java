@@ -73,7 +73,7 @@ public record FileTimeTable(Path directory, List<String> stringTable, Stations s
     private static ByteBuffer getBuffer(Path directory, String filename) throws IOException{
         ByteBuffer buffer;
         try (FileChannel file =  FileChannel.open(directory.resolve(filename))){
-            buffer = file.map(READ_ONLY, 0, file.size() );
+            buffer = file.map(READ_ONLY, 0, file.size());
         }
         return buffer;
     }

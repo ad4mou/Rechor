@@ -27,7 +27,6 @@ class AdJourneyExtractorTest {
     void journeysWorks1() throws IOException {
         List<Journey> js = JourneyExtractor.journeys(createProfile(), 7872);
 
-
         assertEquals("BEGIN:VCALENDAR\n" +
                 "VERSION:2.0\n" +
                 "PRODID:ReCHor\n" +
@@ -137,8 +136,113 @@ class AdJourneyExtractorTest {
     @Test
     void journeyWorks6() throws IOException{
         List<Journey> js = JourneyExtractor.journeys(createProfile(), 18532);
+        assertEquals("BEGIN:VCALENDAR\n" +
+                "VERSION:2.0\n" +
+                "PRODID:ReCHor\n" +
+                "BEGIN:VEVENT\n" +
+                "DTSTART:20250318T160700\n" +
+                "DTEND:20250318T185100\n" +
+                "SUMMARY:Mitholz, Balmhorn → Gruyères\n" +
+                "DESCRIPTION:16h07 Mitholz, Balmhorn → Frutigen, Bahnhof (arr. 16h25 quai A)\n" +
+                " \\ntrajet à pied (3 min)\\n16h30 Frutigen (voie 1) → Spiez (arr. 16h44 voie \n" +
+                " 5)\\nchangement (4 min)\\n16h54 Spiez (voie 2) → Bern (arr. 17h25 voie 4)\\nc\n" +
+                " hangement (6 min)\\n17h34 Bern (voie 3) → Fribourg/Freiburg (arr. 17h56 voi\n" +
+                " e 2)\\nchangement (4 min)\\n18h04 Fribourg/Freiburg (voie 2) → Bulle (arr. 1\n" +
+                " 8h41 voie 2)\\nchangement (3 min)\\n18h44 Bulle (voie 4) → Gruyères (arr. 18\n" +
+                " h51 voie 2)\n" +
+                "END:VEVENT\n" +
+                "END:VCALENDAR", splitString(js.get(20)));
 
-        System.out.println(splitString(js.get(178)));
+
+    }
+    @Test
+    void journeyWorks7() throws IOException{
+        List<Journey> js = JourneyExtractor.journeys(createProfile(), 17300);
+
+        assertEquals("BEGIN:VCALENDAR\n" +
+                "VERSION:2.0\n" +
+                "PRODID:ReCHor\n" +
+                "BEGIN:VEVENT\n" +
+                "DTSTART:20250318T175600\n" +
+                "DTEND:20250318T205700\n" +
+                "SUMMARY:Luzern Gütsch (Talstation) → Gruyères\n" +
+                "DESCRIPTION:trajet à pied (1 min)\\n17h57 Luzern, Gütsch → Emmenbrücke, Bahn\n" +
+                " hof (arr. 18h07)\\ntrajet à pied (2 min)\\n18h11 Emmenbrücke (voie 1) → Olte\n" +
+                " n (arr. 18h52 voie 11)\\nchangement (5 min)\\n18h58 Olten (voie 12) → Bern (\n" +
+                " arr. 19h26 voie 7)\\nchangement (6 min)\\n19h34 Bern (voie 3) → Fribourg/Fre\n" +
+                " iburg (arr. 19h56 voie 2)\\nchangement (4 min)\\n20h04 Fribourg/Freiburg (vo\n" +
+                " ie 2) → Bulle (arr. 20h41 voie 2)\\nchangement (3 min)\\n20h50 Bulle (voie 4\n" +
+                " ) → Gruyères (arr. 20h57 voie 2)\n" +
+                "END:VEVENT\n" +
+                "END:VCALENDAR", splitString(js.get(39)));
+    }
+
+    @Test
+    void journeyWorks8() throws IOException{
+        List<Journey> js = JourneyExtractor.journeys(createProfile(), 12438);
+
+
+        assertEquals("BEGIN:VCALENDAR\n" +
+                "VERSION:2.0\n" +
+                "PRODID:ReCHor\n" +
+                "BEGIN:VEVENT\n" +
+                "DTSTART:20250318T052700\n" +
+                "DTEND:20250318T082800\n" +
+                "SUMMARY:Hilfikon, Sandbüel → Gruyères\n" +
+                "DESCRIPTION:5h27 Hilfikon, Sandbüel → Wohlen AG, Bahnhof (arr. 5h37)\\ntraje\n" +
+                " t à pied (3 min)\\n5h47 Wohlen AG (voie 3) → Olten (arr. 6h21 quai CD)\\ncha\n" +
+                " ngement (5 min)\\n6h29 Olten (voie 11) → Bern (arr. 6h56 voie 7)\\nchangemen\n" +
+                " t (6 min)\\n7h09 Bern (quai E-H) → Bulle (arr. 8h11 voie 2)\\nchangement (3 \n" +
+                " min)\\n8h20 Bulle (voie 4) → Gruyères (arr. 8h28 voie 1)\n" +
+                "END:VEVENT\n" +
+                "END:VCALENDAR", splitString(js.get(0)));
+
+    }
+
+    @Test
+    void journeyWorks9() throws IOException{
+        List<Journey> js = JourneyExtractor.journeys(createProfile(), 10000);
+
+        assertEquals("BEGIN:VCALENDAR\n" +
+                "VERSION:2.0\n" +
+                "PRODID:ReCHor\n" +
+                "BEGIN:VEVENT\n" +
+                "DTSTART:20250318T074200\n" +
+                "DTEND:20250318T112800\n" +
+                "SUMMARY:Gaillard, Bossonnets → Gruyères\n" +
+                "DESCRIPTION:7h42 Gaillard, Bossonnets → Ville-la-Grand, Eglise (arr. 8h00)\\\n" +
+                " nchangement (2 min)\\n8h10 Ville-la-Grand, Eglise → Annemasse, gare (arr. 8\n" +
+                " h15)\\ntrajet à pied (4 min)\\n8h20 Annemasse → Genève (arr. 8h43 voie 1)\\nc\n" +
+                " hangement (4 min)\\n8h54 Genève (voie 4) → Palézieux (arr. 9h56 voie 2)\\nch\n" +
+                " angement (3 min)\\n10h19 Palézieux (voie 12) → Gruyères (arr. 11h28 voie 1)\n" +
+                "END:VEVENT\n" +
+                "END:VCALENDAR", splitString(js.get(9)));
+    }
+
+    @Test
+    void journeyWorks10() throws IOException{
+        List<Journey> js = JourneyExtractor.journeys(createProfile(), 2347);
+
+
+        assertEquals("BEGIN:VCALENDAR\n" +
+                "VERSION:2.0\n" +
+                "PRODID:ReCHor\n" +
+                "BEGIN:VEVENT\n" +
+                "DTSTART:20250318T170900\n" +
+                "DTEND:20250318T232800\n" +
+                "SUMMARY:Bartenheim, Église → Gruyères\n" +
+                "DESCRIPTION:17h09 Bartenheim, Église → Helfrantzkirch, Mairie (arr. 17h17)\\\n" +
+                " nchangement (5 min)\\n18h14 Helfrantzkirch, Mairie → Sierentz, Centre (arr.\n" +
+                "  18h36)\\nchangement (2 min)\\n18h39 Sierentz, Centre → Basel, Bachgraben (a\n" +
+                " rr. 19h13)\\nchangement (1 min)\\n19h24 Basel, Bachgraben (quai B) → Basel, \n" +
+                " Bahnhof SBB (arr. 19h43 quai A)\\ntrajet à pied (6 min)\\n19h56 Basel SBB (v\n" +
+                " oie 4) → Bern (arr. 20h56 voie 7)\\nchangement (6 min)\\n21h04 Bern (voie 3)\n" +
+                "  → Palézieux (arr. 22h02 voie 1)\\nchangement (3 min)\\n22h19 Palézieux (voi\n" +
+                " e 12) → Gruyères (arr. 23h28 voie 1)\n" +
+                "END:VEVENT\n" +
+                "END:VCALENDAR", splitString(js.get(3)));
+
+
 
 
     }
@@ -164,6 +268,8 @@ class AdJourneyExtractorTest {
             return profileB.build();
         }
     }
+
+
 
 
     Profile createProfile() throws IOException{

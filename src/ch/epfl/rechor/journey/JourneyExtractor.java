@@ -136,7 +136,8 @@ public class JourneyExtractor {
                                             station.longitude(intStationID),
                                             station.latitude(intStationID)),
 
-                                    midnight.plusMinutes(connection.arrMins(nextc[j - 1])), midnight.plusMinutes(connection.depMins(nextc[j]))));
+                                    midnight.plusMinutes(connection.arrMins(nextc[j-1])),
+                                    midnight.plusMinutes(connection.depMins(nextc[j]))));
                     j++;
                 }
 
