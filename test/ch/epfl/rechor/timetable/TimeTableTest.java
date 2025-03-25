@@ -4,6 +4,7 @@ import ch.epfl.rechor.journey.Vehicle;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -49,6 +50,7 @@ class TimeTableTest {
     private static final class FakeTimeTable implements TimeTable {
         private final Platforms platforms;
         private final Stations stations;
+
 
         public FakeTimeTable(Platforms platforms, Stations stations) {
             this.platforms = platforms;

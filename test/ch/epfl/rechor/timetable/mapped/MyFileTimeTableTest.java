@@ -25,10 +25,11 @@ class MyFileTimeTableTest {
 
     @Test
     void stationsWorks(){
+
         assertAll(
                 () -> assertEquals( "Gruyères"    ,  t.stations().name(11486)),
-                () -> assertEquals("Ecublens VD, EPFL", t.stations().name(7872))
-
+                () -> assertEquals("Ecublens VD, EPFL", t.stations().name(7872)),
+                () -> assertEquals("ASC 500", t.stations().name(0)),
         );
 
 

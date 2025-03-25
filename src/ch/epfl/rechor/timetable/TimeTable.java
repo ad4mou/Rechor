@@ -1,6 +1,7 @@
 package ch.epfl.rechor.timetable;
 
 import java.time.LocalDate;
+import java.util.List;
 
 /*
  *	@author:      Adam Damou (391907)
@@ -88,4 +89,5 @@ public interface TimeTable {
             return null;
         }
     }
+
 }

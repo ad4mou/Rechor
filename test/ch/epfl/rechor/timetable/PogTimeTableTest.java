@@ -3,6 +3,7 @@ package ch.epfl.rechor.timetable;
 import org.junit.jupiter.api.Test;
 
 
+import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.function.LongConsumer;
 
@@ -72,6 +73,7 @@ class PogPlatforms implements Platforms {
 class PogTimeTable implements TimeTable {
     private final Stations s = new PogStations();
     private final Platforms p = new PogPlatforms();
+
 
     @Override
     public Stations stations() {
