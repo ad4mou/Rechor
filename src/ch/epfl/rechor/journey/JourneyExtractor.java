@@ -50,7 +50,7 @@ public class JourneyExtractor {
             Trips trips = TT.tripsFor(profile.date());
             Transfers transfers = TT.transfers();
 
-            List<Leg> legs = new ArrayList<>(PackedCriteria.changes(criteria)*2 -1); // the number of legs without initial and final foot legs
+            List<Leg> legs = new ArrayList<>(PackedCriteria.changes(criteria)*2);
 
 
             int intstopNumber = Bits32_24_8.unpack8(payload);
