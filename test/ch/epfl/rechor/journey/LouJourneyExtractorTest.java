@@ -283,8 +283,11 @@ public class LouJourneyExtractorTest {
 
         Pattern pattern = Pattern.compile(expectedJourneyIcal);
         Matcher matcher = pattern.matcher(j);
+        System.out.println(j);
 
         System.out.println(expectedJourneyIcal);
+
+        //Assertions.assertEquals(expectedJourneyIcal, j);
         System.out.println(j);
 
         Assertions.assertTrue(matcher.find());

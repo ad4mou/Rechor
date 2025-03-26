@@ -69,7 +69,7 @@ public class JourneyExtractor {
             int arrConnectionId = 0; // to store this connection Id to create the Foot Leg
             int depId = TT.stationId(connection.depStopId(connectionId));
             Stop depStop = stop(station.name(depId),
-                    TT.platformName(connectionId),
+                    TT.platformName(connection.depStopId(connectionId)),
                     station.longitude(depId),
                     station.latitude(depId));
 

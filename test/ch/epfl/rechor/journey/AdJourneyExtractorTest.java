@@ -224,6 +224,9 @@ class AdJourneyExtractorTest {
         List<Journey> js = JourneyExtractor.journeys(createProfile(), 2347);
 
 
+
+
+
         assertEquals("BEGIN:VCALENDAR\n" +
                 "VERSION:2.0\n" +
                 "PRODID:ReCHor\n" +
@@ -247,7 +250,26 @@ class AdJourneyExtractorTest {
 
     }
 
+    @Test
+    void journeyWorks11() throws IOException{
+        List<Journey> js = JourneyExtractor.journeys(createProfile(),15285);
 
+
+        assertEquals("BEGIN:VCALENDAR\n" +
+                "VERSION:2.0\n" +
+                "PRODID:ReCHor\n" +
+                "BEGIN:VEVENT\n" +
+                "DTSTART:20250318T053500\n" +
+                "DTEND:20250318T065100\n" +
+                "SUMMARY:Lausanne, gare → Gruyères\n" +
+                "DESCRIPTION:trajet à pied (5 min)\\n5h40 Lausanne (voie 1) → Romont FR (arr.\n" +
+                "  6h13 voie 2)\\nchangement (3 min)\\n6h22 Romont FR (voie 1) → Bulle (arr. 6\n" +
+                " h41 voie 2)\\nchangement (3 min)\\n6h44 Bulle (voie 4) → Gruyères (arr. 6h51\n" +
+                "  voie 2)\n" +
+                "END:VEVENT\n" +
+                "END:VCALENDAR", splitString(js.get(2)));
+
+        }
 
 
     Profile readProfile(TimeTable timeTable, LocalDate date, int arrStationId) throws IOException {
@@ -267,6 +289,10 @@ class AdJourneyExtractorTest {
             }
             return profileB.build();
         }
+
+
+
+
     }
 
 
