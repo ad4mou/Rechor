@@ -52,6 +52,7 @@ class AdProfileTest {
     @Test
     void tripsNotEmpty() {
         assertNotNull(pf.trips());
+        System.out.println(pf.trips().size());
     }
 
     @Test
