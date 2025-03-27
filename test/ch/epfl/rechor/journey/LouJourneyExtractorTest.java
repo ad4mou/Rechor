@@ -24,11 +24,14 @@ import java.util.regex.Pattern;
 
 public class LouJourneyExtractorTest {
 
-    Profile readProfile(TimeTable timeTable, LocalDate date, int arrStationId) throws IOException {
-        Path directory = Path.of("timetable");
-        Path path = directory.resolve("profile_" + date + "_" + arrStationId + ".txt");
+    Profile readProfile(TimeTable timeTable,
+                        LocalDate date,
+                        int arrStationId) throws IOException {
+        Path path =
+                Path.of("timetable/2025-03-18/profile_2025-03-18_11486.txt");
         try (BufferedReader r = Files.newBufferedReader(path)) {
-            Profile.Builder profileB = new Profile.Builder(timeTable, date, arrStationId);
+            Profile.Builder profileB =
+                    new Profile.Builder(timeTable, date, arrStationId);
             int stationId = -1;
             String line;
             while ((line = r.readLine()) != null) {
@@ -283,11 +286,8 @@ public class LouJourneyExtractorTest {
 
         Pattern pattern = Pattern.compile(expectedJourneyIcal);
         Matcher matcher = pattern.matcher(j);
-        System.out.println(j);
 
         System.out.println(expectedJourneyIcal);
-
-        //Assertions.assertEquals(expectedJourneyIcal, j);
         System.out.println(j);
 
         Assertions.assertTrue(matcher.find());

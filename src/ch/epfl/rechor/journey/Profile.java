@@ -50,7 +50,6 @@ public record Profile (TimeTable timeTable, LocalDate date,int arrStationId, Lis
      * @throws IllegalArgumentException If the station ID is invalid.
      */
     public ParetoFront forStation(int stationId){
-        Preconditions.checkArgument(stationId >= 0 && stationId < stationFront.size());
         return stationFront.get(stationId);
     }
 

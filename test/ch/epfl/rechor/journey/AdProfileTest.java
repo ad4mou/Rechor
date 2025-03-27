@@ -77,8 +77,8 @@ class AdProfileTest {
 
     @Test
     void forStationThrowsExceptionForInvalidIndex() {
-        assertThrows(IllegalArgumentException.class, () -> pf.forStation(-1));
-        assertThrows(IllegalArgumentException.class, () -> pf.forStation(100000000));
+        assertThrows(IndexOutOfBoundsException.class, () -> pf.forStation(-1));
+        assertThrows(IndexOutOfBoundsException.class, () -> pf.forStation(100000000));
     }
 
     @Test
@@ -117,7 +117,7 @@ class AdProfileTest {
     Profile readProfile(TimeTable timeTable,
                         LocalDate date,
                         int arrStationId) throws IOException {
-        Path path = Path.of("timetable/profile_" + date + "_" + arrStationId + ".txt");
+        Path path = Path.of("timetable/2025-03-18/profile_" + date + "_" + arrStationId + ".txt");
         try (BufferedReader r = Files.newBufferedReader(path)) {
             Profile.Builder profileB =
                     new Profile.Builder(timeTable, date, arrStationId);

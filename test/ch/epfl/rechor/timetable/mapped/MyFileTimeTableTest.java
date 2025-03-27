@@ -130,7 +130,7 @@ class MyFileTimeTableTest {
     }
     @Test
     void testTripsForInvalidDate() {
-        assertThrows(UncheckedIOException.class, ()-> {t.tripsFor(java.time.LocalDate.of(2025, 3, 24));});
+        assertThrows(UncheckedIOException.class, ()-> {t.tripsFor(java.time.LocalDate.of(2026, 3, 24));});
     }
 
     @Test
