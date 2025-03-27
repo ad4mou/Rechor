@@ -38,8 +38,6 @@ class MyFileTimeTableTest {
                 () -> assertEquals("Aigle, La Chapelle", t.stations().name(128*3)),
                 () -> assertEquals("Bardonnex, Feuillat", t.stations().name(128*18)),
                 () -> assertEquals("Pezzolo, Paese", t.stations().name(128*167))
-
-
         );
 
 

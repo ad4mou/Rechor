@@ -2,14 +2,11 @@ package ch.epfl.rechor.journey;
 
 import ch.epfl.rechor.Preconditions;
 import ch.epfl.rechor.timetable.Connections;
-import ch.epfl.rechor.timetable.Stations;
 import ch.epfl.rechor.timetable.TimeTable;
 import ch.epfl.rechor.timetable.Trips;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
 import java.util.List;
 
 /*
@@ -18,49 +15,38 @@ import java.util.List;
  */
 
 /**
- * Represents a profile for journeys on a specific date.
- * @param timeTable     The timetable containing journey information.
+ * Represents a profile for journeys going to a certain station on a specific date.
+ * @param timeTable     The timetable containing all the data
  * @param date          The date of the profile.
  * @param arrStationId  The ID of the arrival station.
- * @param stationFront  A list of Pareto fronts representing the best journeys.
+ * @param stationFront  A list of Pareto fronts for each station to know the most optimal journeys
  */
-public final record Profile (TimeTable timeTable, LocalDate date,int arrStationId, List<ParetoFront> stationFront) {
+public record Profile (TimeTable timeTable, LocalDate date,int arrStationId, List<ParetoFront> stationFront) {
 
     /**
-     * Constructs a Profile and ensures the station fronts are immuable.
-     *
-     * @param timeTable     The timetable for journeys.
-     * @param date          The relevant date.
-     * @param arrStationId  The arrival station ID.
-     * @param stationFront  The list of Pareto fronts.
+     * Constructs a Profile and ensures the station fronts are immutable
      */
     public Profile{
     stationFront = List.copyOf(stationFront);
     }
 
     /**
-     * Gets the connections available on the profile's date.
-     *
-     * @return The connections for the specified date.
+     * @return all the possible connections for the specified date
      */
     public Connections connections(){
         return timeTable.connectionsFor(date);
     }
 
     /**
-     * Gets the trips available on the profile's date.
-     *
-     * @return The trips for the specified date.
+     * @return all the possible trips for the specified date
      */
     public Trips trips(){
         return timeTable.tripsFor(date);
     }
 
     /**
-     * Gets the Pareto front for a given station.
-     *
      * @param stationId The ID of the station.
-     * @return The Pareto front for the station.
+     * @return the Pareto front of the given station.
      * @throws IllegalArgumentException If the station ID is invalid.
      */
     public ParetoFront forStation(int stationId){
@@ -69,7 +55,7 @@ public final record Profile (TimeTable timeTable, LocalDate date,int arrStationI
     }
 
     /**
-     * Builder class for constructing Profile instances.
+     * Builder class for constructing Profile instances
      */
     public final static class Builder{
         private final TimeTable timeTable;
@@ -78,11 +64,10 @@ public final record Profile (TimeTable timeTable, LocalDate date,int arrStationI
         private final ParetoFront.Builder[] stationBuilder, tripBuilder;
 
         /**
-         * Constructs a new Builder.
-         *
-         * @param timeTable     The timetable for journeys.
-         * @param date          The relevant date.
-         * @param arrStationId  The arrival station ID.
+         * Constructs a new Builder
+         * @param timeTable     The timetable containing all the data
+         * @param date          The date
+         * @param arrStationId  The arrival station ID
          */
         public Builder(TimeTable timeTable, LocalDate date, int arrStationId){
             this.timeTable = timeTable;
@@ -93,49 +78,46 @@ public final record Profile (TimeTable timeTable, LocalDate date,int arrStationI
         }
 
         /**
-         * Gets the Pareto front builder for a station.
-         *
-         * @param stationId The ID of the station.
-         * @return The Pareto front builder for the station.
+         * @param stationId The id of the station
+         * @return The Pareto front builder of the station
+         * @throws IndexOutOfBoundsException  if the station id is invalid
          */
         public ParetoFront.Builder forStation(int stationId){
-            return stationBuilder[stationId]; // will throw IndexOutOfBounds if index is invalid
+            return stationBuilder[stationId];
         }
 
         /**
-         * Sets the Pareto front builder for a station.
-         *
-         * @param stationId The ID of the station.
-         * @param builder   The Pareto front builder.
+         * Sets the Pareto front builder for a station
+         * @param stationId The ID of the station
+         * @param builder   The Pareto front builder
+         * @throws IndexOutOfBoundsException if the station id is invalid
          */
         public void setForStation(int stationId, ParetoFront.Builder builder){
-            stationBuilder[stationId] = builder;// will throw IndexOutOfBounds if index is invalid
+            stationBuilder[stationId] = builder;
         }
 
         /**
-         * Gets the Pareto front builder for a trip.
-         *
-         * @param tripId The ID of the trip.
-         * @return The Pareto front builder for the trip.
+         * @param tripId The ID of the trip
+         * @return The Pareto front builder of the given trip
+         * @throws IndexOutOfBoundsException if the trip id is invalid
          */
         public ParetoFront.Builder forTrip(int tripId){
-            return tripBuilder[tripId]; // will throw IndexOutOfBounds if index is invalid
+            return tripBuilder[tripId];
         }
 
         /**
-         * Sets the Pareto front builder for a trip.
-         *
-         * @param tripId  The ID of the trip.
-         * @param builder The Pareto front builder.
+         * Sets the Pareto front builder for a given trip
+         * @param tripId  The ID of the trip
+         * @param builder The Pareto front builder
+         * @throws IndexOutOfBoundsException if the trip id is invalid
          */
         public void setForTrip(int tripId, ParetoFront.Builder builder){
-            tripBuilder[tripId] = builder;// will throw IndexOutOfBounds if index is invalid
+            tripBuilder[tripId] = builder;
         }
 
         /**
-         * Builds a Profile instance from the collected station and trip data.
-         *
-         * @return A new Profile instance.
+         * Builds a Profile instance from the collected station and trip data
+         * @return the Profile built
          */
         public Profile build(){
             ArrayList<ParetoFront> stationFront = new ArrayList<>();
@@ -145,7 +127,6 @@ public final record Profile (TimeTable timeTable, LocalDate date,int arrStationI
             }
             return new Profile(timeTable, date, arrStationId, stationFront);
         }
-
     }
 
 

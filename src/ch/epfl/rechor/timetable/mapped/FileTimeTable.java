@@ -42,16 +42,14 @@ public record FileTimeTable(Path directory, List<String> stringTable, Stations s
 
     /**
      * Loads a TimeTable from the specified directory.
-     *
      * @param directory The path to the directory containing timetable data files.
-     * @return A { TimeTable instance loaded with data from the specified directory.
+     * @return A TimeTable instance loaded with data from the specified directory.
      * @throws IOException If an I/O error occurs while reading the files.
      */
     public static TimeTable in(Path directory) throws IOException{
         Path strings = directory.resolve("strings.txt");
 
         List<String> stringTable = List.copyOf(Files.readAllLines(strings, StandardCharsets.ISO_8859_1));
-
 
         BufferedStations stations = new BufferedStations(stringTable, getBuffer(directory, "stations.bin"));
         BufferedStationAliases stationsAliases = new BufferedStationAliases(stringTable, getBuffer(directory, "station-aliases.bin"));

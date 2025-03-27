@@ -67,15 +67,12 @@ class AdProfileTest {
         assertNotNull(pf.forStation(1));
     }
 
-    @Test
-    void stationFront() {
-        //System.out.println(pf.stationFront());
-    }
 
     @Test
     void stationFront2() {
         ParetoFront profile = pf.forStation(1);
-        System.out.println(profile.toString());
+        assertEquals("ParetoFront {(18h53, 22h59, 4), (17h53, 21h59, 4), (16h53, 20h59, 4), (15h59, 20h30, 5), (15h23, 19h59, 4), (14h23, 18h53, 4), (13h34, 17h59, 4), (12h57, 17h30, 5), (12h23, 16h53, 4), (11h53, 15h59, 4), (10h53, 14h59, 4), (9h23, 13h59, 4), (8h52, 12h53, 4), (8h04, 12h30, 5), (7h13, 11h59, 4), (7h05, 11h30, 5), (6h49, 10h59, 4), (5h44, 10h30, 5), (5h20, 9h59, 6), (4h18, 9h30, 5)}",
+                profile.toString());
     }
 
     @Test

@@ -7,7 +7,6 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-import ch.epfl.rechor.PackedRange;
 import ch.epfl.rechor.journey.Journey.Leg;
 import ch.epfl.rechor.timetable.*;
 
@@ -15,6 +14,8 @@ import ch.epfl.rechor.timetable.*;
  *	@author:      Adam Damou (391907)
  *  @author: Sacha Barnave-Gaffney (391280)
  */
+
+
 public class JourneyExtractor {
     private JourneyExtractor(){}
 
