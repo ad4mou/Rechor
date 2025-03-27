@@ -40,6 +40,13 @@ class AdProfileTest {
 
     }
 
+    @Test
+    void fullTest() throws IOException {
+        Profile pf = new Profile(FileTimeTable.in(Path.of("timetable")),LocalDate.now(),872,
+                List.of(new ParetoFront.Builder().add(8*60, 3, 0xFFF12132).build(),new ParetoFront.Builder().add(8*57, 1, 0xFFF12132).build()));
+        assertNotNull(pf);
+    }
+
 
 
 
