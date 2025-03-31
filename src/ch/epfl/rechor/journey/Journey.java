@@ -173,7 +173,7 @@ public record Journey(List<Leg> legs) {
      */
     public Journey {
         legs = List.copyOf(legs);
-        if (legs.size() == 0) throw new IllegalArgumentException();
+        Preconditions.checkArgument(legs.size()!=0);
         for (int i = 1; i < legs.size(); i++) {
 
             Preconditions.checkArgument(!(legs.get(i-1).arrTime()).isAfter(legs.get(i).depTime()));

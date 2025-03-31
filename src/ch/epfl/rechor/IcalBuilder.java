@@ -130,7 +130,7 @@ public final class IcalBuilder {
      * @return the event as a string in iCalendar format
      */
     public String build(){
-        if (!components.isEmpty()) throw new IllegalArgumentException();
+        Preconditions.checkArgument(components.isEmpty());
         return event.toString();
     }
 }
