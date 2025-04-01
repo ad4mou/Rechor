@@ -22,6 +22,7 @@ import static java.lang.String.valueOf;
  */
 public final class ParetoFront {
     private long [] front;
+    public static final ParetoFront EMPTY = new ParetoFront(new long[0]);
 
     /**
      * Constructor of ParetoFront
@@ -30,7 +31,7 @@ public final class ParetoFront {
     private ParetoFront(long [] front) {
         this.front = front;
     }
-    public static final ParetoFront EMPTY = new ParetoFront(new long[0]);
+
 
 
     /**
