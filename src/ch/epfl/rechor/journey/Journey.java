@@ -133,10 +133,7 @@ public record Journey(List<Leg> legs) {
              * checks that the parameters are not null and that the times are coherent
              */
             public Foot {
-                Objects.requireNonNull(depStop);
-                Objects.requireNonNull(depTime);
-                Objects.requireNonNull(arrStop);
-                Objects.requireNonNull(arrTime);
+                List.of(depStop,depTime, arrStop, arrTime).forEach(Objects::requireNonNull);
                 Preconditions.checkArgument(!arrTime.isBefore(depTime));
             }
 
@@ -173,16 +170,19 @@ public record Journey(List<Leg> legs) {
     public Journey {
         legs = List.copyOf(legs);
         Preconditions.checkArgument(!legs.isEmpty());
+        legs.forEach(Objects::requireNonNull);
+
         for (int i = 1; i < legs.size(); i++) {
+            Leg current = legs.get(i);
+            Leg previous = legs.get(i - 1);
+            Preconditions.checkArgument(!(current.depTime()).
+                                        isBefore(previous.arrTime()));
 
-            Preconditions.checkArgument(!(legs.get(i).depTime()).
-                                        isBefore(legs.get(i-1).arrTime()));
+            Preconditions.checkArgument((current.depStop().name())
+                                        .equals(previous.arrStop().name()));
 
-            Preconditions.checkArgument((legs.get(i).depStop().name())
-                                        .equals(legs.get(i-1).arrStop().name()));
-
-            if (legs.get(i).legType()) Preconditions.checkArgument(!legs.get(i-1).legType());
-            else Preconditions.checkArgument(legs.get(i-1).legType());
+            if (current.legType()) Preconditions.checkArgument(!previous.legType());
+            else Preconditions.checkArgument(previous.legType());
         }
     }
 
