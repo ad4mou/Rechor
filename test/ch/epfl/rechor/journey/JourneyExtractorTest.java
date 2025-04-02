@@ -28,7 +28,8 @@ class JourneyExtractorTest {
         var date = LocalDate.of(2025, Month.MARCH, 18);
         var arrStationId = stationId(timeTable, "Gruyères");
 
-        var path = testPath("profile_" + date + "_" + arrStationId + ".txt");
+        Path directory = Path.of("timetable/2025-03-18/");
+        var path = directory.resolve("profile_" + date + "_" + arrStationId + ".txt");
         try (BufferedReader r = Files.newBufferedReader(path)) {
             var profileB = new Profile.Builder(timeTable, date, arrStationId);
             var stationId = -1;

@@ -5,13 +5,14 @@ package ch.epfl.rechor;
  *  @author: Sacha Barnave-Gaffney (391280)
  */
 
+/**
+ * contains tools to manipulate the 24 and 8 bits numbers packed in 32 bits integer numbers
+ */
 public final class Bits32_24_8 {
     private Bits32_24_8() {}
 
-
     /**
      * Packs a 24-bit value and an 8-bit value into a single 32-bit integer.
-     *
      * @param bits24 The 24-bit value to be packed.
      * @param bits8 The 8-bit value to be packed.
      * @return The packed 32-bit integer containing both values.
@@ -23,7 +24,6 @@ public final class Bits32_24_8 {
 
         return bits24 << 8 | bits8;
     }
-
 
     /**
      * Unpacks the 24-bit value from a 32-bit packed integer.
@@ -42,8 +42,4 @@ public final class Bits32_24_8 {
     public static int unpack8(int bits32){
         return bits32 & 255;
     }
-
-
-
-
 }

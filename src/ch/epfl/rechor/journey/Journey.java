@@ -65,8 +65,8 @@ public record Journey(List<Leg> legs) {
         /**
          * class to represent an Intermediate Stop during a step(a leg) of the journey
          * @param stop the stop itself
-         * @param arrTime the arrival time
-         * @param depTime the departure time
+         * @param arrTime the time of the arrival to the stop
+         * @param depTime the time of the departure from the stop
          */
         record IntermediateStop(Stop stop, LocalDateTime arrTime, LocalDateTime depTime) {
 
@@ -76,7 +76,6 @@ public record Journey(List<Leg> legs) {
             public IntermediateStop {
                 Objects.requireNonNull(stop);
                 Preconditions.checkArgument(!depTime.isBefore(arrTime));
-
             }
 
         }
@@ -92,8 +91,8 @@ public record Journey(List<Leg> legs) {
          * @param route the name of the route taken
          * @param destination the destination that the Transport is heading to
          */
-        record Transport(Stop depStop, LocalDateTime depTime, Stop arrStop, LocalDateTime arrTime, List<IntermediateStop>
-                intermediateStops, Vehicle vehicle, String route, String destination) implements Leg  {
+        record Transport(Stop depStop, LocalDateTime depTime, Stop arrStop, LocalDateTime arrTime, List<IntermediateStop> intermediateStops,
+                                                    Vehicle vehicle, String route, String destination) implements Leg  {
 
             /**
              * Checks that the parameters are not null and that the times are coherent
@@ -173,16 +172,18 @@ public record Journey(List<Leg> legs) {
      */
     public Journey {
         legs = List.copyOf(legs);
-        Preconditions.checkArgument(legs.size()!=0);
+        Preconditions.checkArgument(!legs.isEmpty());
         for (int i = 1; i < legs.size(); i++) {
 
-            Preconditions.checkArgument(!(legs.get(i-1).arrTime()).isAfter(legs.get(i).depTime()));
-            Preconditions.checkArgument((legs.get(i).depStop().name()).equals(legs.get(i-1).arrStop().name()));
+            Preconditions.checkArgument(!(legs.get(i).depTime()).
+                                        isBefore(legs.get(i-1).arrTime()));
+
+            Preconditions.checkArgument((legs.get(i).depStop().name())
+                                        .equals(legs.get(i-1).arrStop().name()));
+
             if (legs.get(i).legType()) Preconditions.checkArgument(!legs.get(i-1).legType());
             else Preconditions.checkArgument(legs.get(i-1).legType());
-
         }
-
     }
 
     /**

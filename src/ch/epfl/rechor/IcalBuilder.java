@@ -1,12 +1,5 @@
 package ch.epfl.rechor;
 
-
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
-import java.text.*;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeFormatterBuilder;
@@ -14,12 +7,18 @@ import java.time.temporal.ChronoField;
 import java.util.ArrayList;
 import java.util.List;
 
+/*
+ *	@author:      Adam Damou (391907)
+ *  @author: Sacha Barnave-Gaffney (391280)
+ */
+
+
 /**
  * class to create Icalendar Events
  */
 public final class IcalBuilder {
-    private StringBuilder event;
-    private List<Component> components;
+    private final StringBuilder event;
+    private final List<Component> components;
 
     /**
      * Constructor for IcalBuilder
@@ -33,16 +32,15 @@ public final class IcalBuilder {
      * the two types of components
      */
     public enum Component{
-        VCALENDAR, VEVENT;
+        VCALENDAR, VEVENT
     }
 
     /**
      * all the possible attributes to be added to events
      */
     public enum Name{
-        BEGIN, END, PRODID, VERSION, UID, DTSTAMP, DTSTART, DTEND, SUMMARY, DESCRIPTION;
+        BEGIN, END, PRODID, VERSION, UID, DTSTAMP, DTSTART, DTEND, SUMMARY, DESCRIPTION
     }
-
 
     /**
      * adds an attribute to the event with a string
@@ -60,16 +58,15 @@ public final class IcalBuilder {
             event.append("\r\n");
         }
         else {
-            event.append(value.substring(0,firstLineLength));
+            event.append(value, 0, firstLineLength);
             event.append("\r\n");
             for (int i = firstLineLength; i < length; i += continuationLength) {
                 event.append(" ") ;
-                event.append(value.substring(i, Math.min(i+continuationLength, length)));
+                event.append(value, i, Math.min(i+continuationLength, length));
                 event.append("\r\n");
             }
         }
         return this;
-
     }
 
     /**
@@ -88,10 +85,12 @@ public final class IcalBuilder {
                 .appendValue(ChronoField.MINUTE_OF_HOUR,2)
                 .appendValue(ChronoField.SECOND_OF_MINUTE,2)
                 .toFormatter();
+
         event.append(name)
                 .append(":")
                 .append(formatter.format(dateTime))
                 .append("\r\n");
+
         return this;
     }
 
@@ -123,7 +122,6 @@ public final class IcalBuilder {
 
         return this;
     }
-
 
     /**
      * builds the event

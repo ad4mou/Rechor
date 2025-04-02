@@ -33,7 +33,7 @@ public final class FormatterFr {
         int hours = ((int)duration.getSeconds())/3600;
         int minutes =(((int)duration.getSeconds()) - hours*3600)/60;
 
-        if (hours<1) return minutes+ " min";
+        if (hours<1) return minutes + " min";
         else return hours + " h " + minutes + " min";
     }
 
@@ -49,8 +49,6 @@ public final class FormatterFr {
                 .toFormatter();
 
         return fmt.format(dateTime);
-
-
     }
 
     /**
@@ -58,21 +56,18 @@ public final class FormatterFr {
      * @return the platform name formatted for example "voie 1"
      */
     public static String formatPlatformName(Stop stop){
-        if (stop.platformName() == null || stop.platformName().equals("")) return "";
+        if (stop.platformName() == null || stop.platformName().isEmpty()) return "";
 
         else if (Character.isDigit(stop.platformName().charAt(0))) {
             return "voie "+ stop.platformName();
         }
 
         else return "quai " + stop.platformName();
-
     }
-
-
 
     /**
      * @param footLeg is a walk to take another transport
-     * @return the footleg type and duration formatted
+     * @return the Foot Leg type and duration formatted
      */
     public static String formatLeg(Journey.Leg.Foot footLeg){
 
@@ -83,11 +78,6 @@ public final class FormatterFr {
         else {
             return "trajet à pied (" + formatDuration(footLeg.duration()) + ")" ;
         }
-
-
-
-
-
     }
 
     /**
@@ -100,37 +90,29 @@ public final class FormatterFr {
                 .append(" ")
                 .append(leg.depStop().name());
                 if ((leg.depStop().platformName() != null) && (!leg.depStop().platformName().isEmpty())){
-                    fleg.append(" ("+formatPlatformName(leg.depStop())+")");
+                    fleg.append(" (")
+                            .append(formatPlatformName(leg.depStop()))
+                            .append(")");
                 }
                 fleg.append(" → ")
                         .append(leg.arrStop().name())
                         .append(" (arr. ")
                         .append(formatTime(leg.arrTime()));
                 if ((leg.arrStop().platformName() != null) && (!leg.arrStop().platformName().isEmpty())){
-                    fleg.append(" "+formatPlatformName(leg.arrStop()));
+                    fleg.append(" ")
+                            .append(formatPlatformName(leg.arrStop()));
                 }
                 fleg.append(")");
                 return fleg.toString();
-
-
     }
-
 
     /**
      * @param transportLeg a transport journey
      * @return the Destination of the current transport formatted
      */
     public static String formatRouteDestination(Journey.Leg.Transport transportLeg){
-        StringBuilder fleg = new StringBuilder()
-                .append(transportLeg.route())
-                .append(" Direction ")
-                .append(transportLeg.destination());
-        return fleg.toString();
-
+        return transportLeg.route() +
+                " Direction " +
+                transportLeg.destination();
     }
-
-
-
-
-
 }

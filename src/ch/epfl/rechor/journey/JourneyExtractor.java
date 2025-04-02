@@ -6,7 +6,6 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-
 import ch.epfl.rechor.journey.Journey.Leg;
 import ch.epfl.rechor.timetable.*;
 

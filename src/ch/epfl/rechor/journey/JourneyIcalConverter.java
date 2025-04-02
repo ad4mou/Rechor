@@ -1,10 +1,5 @@
 package ch.epfl.rechor.journey;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
 import ch.epfl.rechor.FormatterFr;
 import ch.epfl.rechor.IcalBuilder;
 
@@ -12,15 +7,23 @@ import java.time.LocalDateTime;
 import java.util.StringJoiner;
 import java.util.UUID;
 
-public class JourneyIcalConverter {
+/*
+ *	@author:      Adam Damou (391907)
+ *  @author: Sacha Barnave-Gaffney (391280)
+ */
+
+/**
+ * represents a converter of a Journey to an Icalendar event
+ */
+public final class JourneyIcalConverter {
 
     private JourneyIcalConverter(){}
 
     /**
-     * Converts a given Journey object into an iCalendar event string.
-     * The method generates an iCalendar format (.ics).
-     * @param journey The journey object containing the details of the trip.
-     * @return A string in iCalendar format representing the event.
+     * Converts a given Journey object into an iCalendar event string
+     * The method generates an iCalendar format (.ics)
+     * @param journey The journey object containing the details of the trip
+     * @return A string in iCalendar format representing the event
      */
     public static String toIcalendar(Journey journey){
         IcalBuilder trip = new IcalBuilder();
@@ -38,9 +41,9 @@ public class JourneyIcalConverter {
         for (Journey.Leg leg : journey.legs()){
             switch (leg) {
                 case Journey.Leg.Foot f ->
-                        legs.add(FormatterFr.formatLeg((Journey.Leg.Foot) leg));
+                        legs.add(FormatterFr.formatLeg(f));
                 case Journey.Leg.Transport t ->
-                        legs.add(FormatterFr.formatLeg((Journey.Leg.Transport) leg));
+                        legs.add(FormatterFr.formatLeg(t));
             }
         }
 
@@ -48,13 +51,6 @@ public class JourneyIcalConverter {
         trip.end();
         trip.end();
 
-
         return trip.build();
-
-
-
-
     }
-
-
 }

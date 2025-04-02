@@ -5,7 +5,10 @@ package ch.epfl.rechor;
  *  @author: Sacha Barnave-Gaffney (391280)
  */
 
-public class PackedRange {
+/**
+ * contains tools to manipulated int ranges packed in a 32 bit int number
+ */
+public final class PackedRange {
     private PackedRange(){}
 
     /**
@@ -22,7 +25,6 @@ public class PackedRange {
 
         return Bits32_24_8.pack(startInclusive, length);
     }
-
 
     /**
      * Extracts the length of the range from the packed 32-bit integer.
@@ -51,6 +53,4 @@ public class PackedRange {
         return Bits32_24_8.unpack24(interval) + Bits32_24_8.unpack8(interval);
 
     }
-
-
 }
