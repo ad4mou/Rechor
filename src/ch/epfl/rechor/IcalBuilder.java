@@ -23,46 +23,32 @@ public final class IcalBuilder {
     /**
      * Constructor for IcalBuilder
      */
-    public IcalBuilder(){
+    public IcalBuilder() {
         event = new StringBuilder();
         components = new ArrayList<>();
     }
 
     /**
-     * the two types of components
-     */
-    public enum Component{
-        VCALENDAR, VEVENT
-    }
-
-    /**
-     * all the possible attributes to be added to events
-     */
-    public enum Name{
-        BEGIN, END, PRODID, VERSION, UID, DTSTAMP, DTSTART, DTEND, SUMMARY, DESCRIPTION
-    }
-
-    /**
      * adds an attribute to the event with a string
-     * @param name the name of the attribute
+     *
+     * @param name  the name of the attribute
      * @param value the string of the attribute which is folded if its length exceeds 75 characters
      * @return the event with this attribute added to it
      */
-    public IcalBuilder add(Name name, String value){
+    public IcalBuilder add(Name name, String value) {
         value = name + ":" + value;
         int length = value.length();
         int firstLineLength = 75;
         int continuationLength = 74;
-        if (length<=firstLineLength) {
+        if (length <= firstLineLength) {
             event.append(value);
             event.append("\r\n");
-        }
-        else {
+        } else {
             event.append(value, 0, firstLineLength);
             event.append("\r\n");
             for (int i = firstLineLength; i < length; i += continuationLength) {
-                event.append(" ") ;
-                event.append(value, i, Math.min(i+continuationLength, length));
+                event.append(" ");
+                event.append(value, i, Math.min(i + continuationLength, length));
                 event.append("\r\n");
             }
         }
@@ -71,19 +57,20 @@ public final class IcalBuilder {
 
     /**
      * adds an attribute to the event with a date
-     * @param name the name of the attribute
+     *
+     * @param name     the name of the attribute
      * @param dateTime the date of that attribute
      * @return the event with this attribute added to it
      */
-    public IcalBuilder add(Name name, LocalDateTime dateTime){
+    public IcalBuilder add(Name name, LocalDateTime dateTime) {
         DateTimeFormatter formatter = new DateTimeFormatterBuilder()
-                .appendValue(ChronoField.YEAR_OF_ERA,4)
-                .appendValue(ChronoField.MONTH_OF_YEAR,2)
-                .appendValue(ChronoField.DAY_OF_MONTH,2)
+                .appendValue(ChronoField.YEAR_OF_ERA, 4)
+                .appendValue(ChronoField.MONTH_OF_YEAR, 2)
+                .appendValue(ChronoField.DAY_OF_MONTH, 2)
                 .appendLiteral("T")
-                .appendValue(ChronoField.HOUR_OF_DAY,2)
-                .appendValue(ChronoField.MINUTE_OF_HOUR,2)
-                .appendValue(ChronoField.SECOND_OF_MINUTE,2)
+                .appendValue(ChronoField.HOUR_OF_DAY, 2)
+                .appendValue(ChronoField.MINUTE_OF_HOUR, 2)
+                .appendValue(ChronoField.SECOND_OF_MINUTE, 2)
                 .toFormatter();
 
         event.append(name)
@@ -96,10 +83,11 @@ public final class IcalBuilder {
 
     /**
      * Begins a component of the event
+     *
      * @param component the component, can be VEVENT or VCALENDAR
      * @return the event with the component started
      */
-    public IcalBuilder begin(Component component){
+    public IcalBuilder begin(Component component) {
         event.append("BEGIN");
         event.append(":");
         event.append(component);
@@ -110,9 +98,10 @@ public final class IcalBuilder {
 
     /**
      * ends the last component to have been started
+     *
      * @return the event with the last component ended
      */
-    public IcalBuilder end(){
+    public IcalBuilder end() {
         if (components.isEmpty()) throw new IllegalArgumentException();
         event.append("END");
         event.append(":");
@@ -125,10 +114,25 @@ public final class IcalBuilder {
 
     /**
      * builds the event
+     *
      * @return the event as a string in iCalendar format
      */
-    public String build(){
+    public String build() {
         Preconditions.checkArgument(components.isEmpty());
         return event.toString();
+    }
+
+    /**
+     * the two types of components
+     */
+    public enum Component {
+        VCALENDAR, VEVENT
+    }
+
+    /**
+     * all the possible attributes to be added to events
+     */
+    public enum Name {
+        BEGIN, END, PRODID, VERSION, UID, DTSTAMP, DTSTART, DTEND, SUMMARY, DESCRIPTION
     }
 }

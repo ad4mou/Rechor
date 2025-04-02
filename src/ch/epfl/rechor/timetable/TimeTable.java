@@ -1,7 +1,6 @@
 package ch.epfl.rechor.timetable;
 
 import java.time.LocalDate;
-import java.util.List;
 
 /*
  *	@author:      Adam Damou (391907)
@@ -63,7 +62,8 @@ public interface TimeTable {
      * @return true if the given index is a platform index, false otherwise.
      */
     default boolean isPlatformId(int stopId) {
-        return ((stopId >= stations().size())) && ((stopId < stations().size()+ platforms().size()));
+        return ((stopId >= stations().size())) &&
+                ((stopId < stations().size() + platforms().size()));
     }
 
     /**

@@ -17,15 +17,17 @@ import java.util.UUID;
  */
 public final class JourneyIcalConverter {
 
-    private JourneyIcalConverter(){}
+    private JourneyIcalConverter() {
+    }
 
     /**
-     * Converts a given Journey object into an iCalendar event string
-     * The method generates an iCalendar format (.ics)
+     * Converts a given Journey object into an iCalendar event string The method generates an
+     * iCalendar format (.ics)
+     *
      * @param journey The journey object containing the details of the trip
      * @return A string in iCalendar format representing the event
      */
-    public static String toIcalendar(Journey journey){
+    public static String toIcalendar(Journey journey) {
         IcalBuilder trip = new IcalBuilder();
         trip.begin(IcalBuilder.Component.VCALENDAR);
         trip.add(IcalBuilder.Name.VERSION, "2.0");
@@ -35,15 +37,14 @@ public final class JourneyIcalConverter {
         trip.add(IcalBuilder.Name.DTSTAMP, LocalDateTime.now());
         trip.add(IcalBuilder.Name.DTSTART, journey.depTime());
         trip.add(IcalBuilder.Name.DTEND, journey.arrTime());
-        trip.add(IcalBuilder.Name.SUMMARY, journey.depStop().name() + " → " + journey.arrStop().name() );
+        trip.add(IcalBuilder.Name.SUMMARY,
+                journey.depStop().name() + " → " + journey.arrStop().name());
 
         StringJoiner legs = new StringJoiner("\\n");
-        for (Journey.Leg leg : journey.legs()){
+        for (Journey.Leg leg : journey.legs()) {
             switch (leg) {
-                case Journey.Leg.Foot f ->
-                        legs.add(FormatterFr.formatLeg(f));
-                case Journey.Leg.Transport t ->
-                        legs.add(FormatterFr.formatLeg(t));
+                case Journey.Leg.Foot f -> legs.add(FormatterFr.formatLeg(f));
+                case Journey.Leg.Transport t -> legs.add(FormatterFr.formatLeg(t));
             }
         }
 

@@ -29,14 +29,15 @@ public final class BufferedTransfers implements Transfers {
 
     /**
      * creates a transfers table
+     *
      * @param buffer the bytes table containing all the data
      */
-    public BufferedTransfers(ByteBuffer buffer){
+    public BufferedTransfers(ByteBuffer buffer) {
         this.buffer = new StructuredBuffer(new Structure(field(DEP_STATION_ID, U16),
-                            field(ARR_STATION_ID, U16), field(TRANSFER_MINUTES, U8)), buffer);
+                field(ARR_STATION_ID, U16), field(TRANSFER_MINUTES, U8)), buffer);
 
         int max = -1;
-        for( int i =0; i<this.buffer.size(); i++){
+        for (int i = 0; i < this.buffer.size(); i++) {
             max = Math.max(max, this.buffer.getU16(ARR_STATION_ID, i));
         }
 
@@ -44,8 +45,8 @@ public final class BufferedTransfers implements Transfers {
         int currentStationId = 0;
         int first = 0;
 
-        for (int j = 0; j < this.buffer.size(); j++){
-            if (currentStationId != this.buffer.getU16(ARR_STATION_ID, j)){
+        for (int j = 0; j < this.buffer.size(); j++) {
+            if (currentStationId != this.buffer.getU16(ARR_STATION_ID, j)) {
                 arrivingAt[currentStationId] = PackedRange.pack(first, j);
                 currentStationId = this.buffer.getU16(ARR_STATION_ID, j);
                 first = j;
@@ -53,7 +54,8 @@ public final class BufferedTransfers implements Transfers {
         }
 
         //add the last interval
-        if (this.buffer.size() != 0)  arrivingAt[currentStationId] = PackedRange.pack(first, this.buffer.size());
+        if (this.buffer.size() != 0)
+            arrivingAt[currentStationId] = PackedRange.pack(first, this.buffer.size());
 
     }
 
@@ -79,7 +81,8 @@ public final class BufferedTransfers implements Transfers {
 
     /**
      * @param stationId the index of the arrival station.
-     * @return the packed interval of all changes indexes of which the given station is the destination
+     * @return the packed interval of all changes indexes of which the given station is the
+     * destination
      * @throws IndexOutOfBoundsException if stationId is invalid.
      */
     @Override
@@ -96,7 +99,8 @@ public final class BufferedTransfers implements Transfers {
      */
     @Override
     public int minutesBetween(int depStationId, int arrStationId) {
-        for (int i = PackedRange.startInclusive(arrivingAt(arrStationId)); i< PackedRange.endExclusive(arrivingAt(arrStationId));i++){
+        int limit = PackedRange.endExclusive(arrivingAt(arrStationId));
+        for (int i = PackedRange.startInclusive(arrivingAt(arrStationId)); i < limit; i++) {
             if (depStationId(i) == depStationId) {
                 return minutes(i);
             }

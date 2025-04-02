@@ -5,6 +5,7 @@ import ch.epfl.rechor.FormatterFr;
 import java.time.LocalDateTime;
 import java.util.NoSuchElementException;
 import java.util.function.LongConsumer;
+
 import static ch.epfl.rechor.journey.PackedCriteria.*;
 
 /*
@@ -17,14 +18,105 @@ import static ch.epfl.rechor.journey.PackedCriteria.*;
  */
 public final class ParetoFront {
     public static final ParetoFront EMPTY = new ParetoFront(new long[0]);
-    private final long [] front;
+    private final long[] front;
 
     /**
      * Constructor of ParetoFront
+     *
      * @param front list of criteria
      */
-    private ParetoFront(long [] front) {
+    private ParetoFront(long[] front) {
         this.front = front;
+    }
+
+    /**
+     * @return the size of the Pareto Front
+     */
+    public int size() {
+        return front.length;
+    }
+
+    /**
+     * @param arrMins arrival Minutes
+     * @param changes number of changes
+     * @return the criteria in the Pareto Front that has these values
+     * @throws NoSuchElementException if there is no such element in the front
+     */
+    public long get(int arrMins, int changes) {
+        for (long l : front) {
+            if (PackedCriteria.withoutDepMins(l) >> 32 == (PackedCriteria.pack(arrMins, changes,
+                    0) >> 32))
+                return l;
+        }
+        throw new NoSuchElementException();
+    }
+
+    /**
+     * makes all the criteria of the front do a given action
+     *
+     * @param action the action to do
+     */
+    public void forEach(LongConsumer action) {
+        for (long l : front) {
+            action.accept(l);
+        }
+    }
+
+    /**
+     * @return the front and all its criteria in string format
+     */
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("ParetoFront {");
+
+        forEach(value -> {
+            sb.append("(");
+            if (PackedCriteria.hasDepMins(value)) {
+                if (depMins(value) < 0) {
+                    if (depMins(value) % 60 != 0)
+                        sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 3,
+                                3, Math.floorMod(depMins(value) / 60 - 1, 24),
+                                Math.floorMod(depMins(value), 60), 0)));
+                    else
+                        sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 3,
+                                3, Math.floorMod(depMins(value) / 60, 24),
+                                Math.floorMod(depMins(value), 60), 0)));
+                    sb.append("[J-1]");
+                } else {
+                    sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 3,
+                            3, Math.floorMod(depMins(value) / 60, 24),
+                            Math.floorMod(depMins(value), 60), 0)));
+                    if (depMins(value) >= 24 * 60) sb.append("[J+1]");
+                }
+                sb.append(", ");
+            }
+
+            if (arrMins(value) < 0) {
+                if (arrMins(value) % 60 != 0)
+                    sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 3,
+                            3, Math.floorMod(arrMins(value) / 60 - 1, 24),
+                            Math.floorMod(arrMins(value), 60), 0)));
+                else
+                    sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 3,
+                            3, Math.floorMod(arrMins(value) / 60, 24),
+                            Math.floorMod(arrMins(value), 60), 0)));
+                sb.append("[J-1]");
+            } else {
+                sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 3, 3,
+                        Math.floorMod(arrMins(value) / 60, 24), Math.floorMod(arrMins(value), 60)
+                        , 0)));
+                if (arrMins(value) >= 24 * 60) sb.append("[J+1]");
+            }
+            sb.append(", ")
+                    .append(PackedCriteria.changes(value))
+                    .append(")")
+                    .append(", ");
+        });
+        if (sb.length() > 15) sb.delete(sb.length() - 2, sb.length());
+        sb.append("}");
+        return sb.toString();
+
     }
 
     /**
@@ -38,43 +130,46 @@ public final class ParetoFront {
         /**
          * Default Constructor, creates an empty front
          */
-        public Builder(){
+        public Builder() {
             builder = new long[2];
             actualSize = 0;
         }
 
         /**
          * Copy Constructor
+         *
          * @param that the ParetoFront builder to copy
          */
-        public Builder(Builder that){
+        public Builder(Builder that) {
 
             this.builder = new long[that.builder.length];
-            System.arraycopy(that.builder,0, this.builder, 0, that.actualSize);
+            System.arraycopy(that.builder, 0, this.builder, 0, that.actualSize);
             this.actualSize = that.actualSize;
         }
 
         /**
          * @return true if the front is empty and false otherwise
          */
-        public boolean isEmpty(){
+        public boolean isEmpty() {
             return actualSize == 0;
         }
 
         /**
          * @return the front builder with all the criteria removed
          */
-        public Builder clear(){
+        public Builder clear() {
             actualSize = 0;
             return this;
         }
 
         /**
-         * will add the given criteria to the front if it is not dominated by the others (and removes those it dominates)
+         * will add the given criteria to the front if it is not dominated by the others (and
+         * removes those it dominates)
+         *
          * @param packedTuple the criteria to add
          * @return the builder with this addition done
          */
-        public Builder add(long packedTuple){
+        public Builder add(long packedTuple) {
             int i = 0;
             long temp = packedTuple | 0xFFFFFFFL;
 
@@ -91,17 +186,17 @@ public final class ParetoFront {
                 if (!PackedCriteria.dominatesOrIsEqual(packedTuple, builder[j])) {
                     notDominated++;
                     builder[i - 1 + notDominated] = builder[j];
-                }
-                else Dominated++;
+                } else Dominated++;
             }
 
             // If there is at least one tuple dominated by the new one
-            if (Dominated>0){
+            if (Dominated > 0) {
 
                 long[] newFront = new long[builder.length];
                 System.arraycopy(builder, 0, newFront, 0, i);
                 newFront[i] = packedTuple;
-                if (notDominated != 0)  System.arraycopy(builder, i, newFront, i + 1, notDominated);
+                if (notDominated != 0)
+                    System.arraycopy(builder, i, newFront, i + 1, notDominated);
                 actualSize = i + 1 + notDominated;
                 builder = newFront;
             }
@@ -110,10 +205,11 @@ public final class ParetoFront {
             else {
                 // If capacity is equal to actual size, we increase the front size
                 if (actualSize == builder.length) {
-                    long[] newFront = new long[(int) Math.round(builder.length * 1.5)+1];
+                    long[] newFront = new long[(int) Math.round(builder.length * 1.5) + 1];
                     System.arraycopy(builder, 0, newFront, 0, i);
                     newFront[i] = packedTuple;
-                    System.arraycopy(builder, i, newFront, i + 1, builder.length - i);
+                    System.arraycopy(builder, i, newFront, i + 1,
+                            builder.length - i);
                     builder = newFront;
                 }
                 // If it's not, we simply add the tuple to its position
@@ -140,26 +236,27 @@ public final class ParetoFront {
         }
 
         /**
-         *
          * @param that another Builder
          * @return the Builder with all the criteria of the given Builder added to it
          */
-        public Builder addAll(Builder that){
+        public Builder addAll(Builder that) {
             that.forEach(this::add);
             return this;
         }
 
         /**
-         * @param that another Builder
+         * @param that    another Builder
          * @param depMins departure minutes
-         * @return True if at least one criteria dominates all the other Builder's criterias with the given departure minutes and False otherwise
+         * @return True if at least a criteria dominates all the other Builder's criterias with
+         * the given departure minutes and False otherwise
          */
-        public boolean fullyDominates(Builder that, int depMins){
+        public boolean fullyDominates(Builder that, int depMins) {
             boolean atLeastOneDominates = true;
-            for (int i = 0; i< that.actualSize; i++){
+            for (int i = 0; i < that.actualSize; i++) {
                 atLeastOneDominates = false;
-                for (int j = 0; j<actualSize; j++){
-                    if (PackedCriteria.dominatesOrIsEqual(builder[j], withDepMins(that.builder[i], depMins))){
+                for (int j = 0; j < actualSize; j++) {
+                    if (PackedCriteria.dominatesOrIsEqual(builder[j], withDepMins(that.builder[i]
+                            , depMins))) {
                         atLeastOneDominates = true;
                     }
                 }
@@ -173,105 +270,35 @@ public final class ParetoFront {
 
         /**
          * makes all the criteria of the builder do a given action
+         *
          * @param action the action to do
          */
-        public void forEach(LongConsumer action){
-            for (int i = 0; i< actualSize; i++){
+        public void forEach(LongConsumer action) {
+            for (int i = 0; i < actualSize; i++) {
                 action.accept(builder[i]);
             }
         }
 
         /**
          * Makes the Builder into a Pareto Front
+         *
          * @return the built Pareto Front
          */
-        public ParetoFront build(){
+        public ParetoFront build() {
             if (actualSize == 0) return EMPTY;
-            else {long [] front = new long[actualSize];
-            System.arraycopy(builder, 0, front, 0, actualSize);
-            return new ParetoFront(front);
+            else {
+                long[] front = new long[actualSize];
+                System.arraycopy(builder, 0, front, 0, actualSize);
+                return new ParetoFront(front);
             }
         }
 
         /**
          * @return the Builder and all its criteria in string format
          */
-        public String toString(){
+        public String toString() {
             return this.build().toString();
         }
-
-    }
-
-
-    /**
-     * @return the size of the Pareto Front
-     */
-    public int size(){
-        return front.length;
-    }
-
-    /**
-     * @param arrMins arrival Minutes
-     * @param changes number of changes
-     * @return the criteria in the Pareto Front that has these values
-     * @throws  NoSuchElementException if there is no such element in the front
-     */
-    public long get(int arrMins, int changes) {
-        for (long l : front) {
-            if (PackedCriteria.withoutDepMins(l) >> 32 == (PackedCriteria.pack(arrMins, changes, 0) >> 32))
-                return l;
-        }
-        throw new NoSuchElementException();
-    }
-
-    /**
-     * makes all the criteria of the front do a given action
-     * @param action the action to do
-     */
-    public void forEach(LongConsumer action){
-        for (long l : front) { action.accept(l); }
-    }
-
-    /**
-     * @return the front and all its criteria in string format
-     */
-    @Override
-    public String toString(){
-        StringBuilder sb = new StringBuilder();
-        sb.append("ParetoFront {");
-
-        forEach(value -> {
-            sb.append("(");
-            if (PackedCriteria.hasDepMins(value)) {
-                if (depMins(value) <0){
-                    if (depMins(value)%60 != 0) sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 3, 3 ,Math.floorMod(depMins(value)/60 - 1, 24) ,Math.floorMod(depMins(value), 60), 0 )));
-                    else sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 3, 3 ,Math.floorMod(depMins(value)/60, 24) ,Math.floorMod(depMins(value), 60), 0 )));
-                    sb.append("[J-1]");
-                }
-                else {
-                    sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 3, 3 ,Math.floorMod( depMins(value)/60, 24) ,Math.floorMod(depMins(value), 60), 0 )));
-                    if (depMins(value)>=24 * 60) sb.append("[J+1]");
-                }
-                sb.append(", ");
-            }
-
-            if (arrMins(value) <0) {
-                if (arrMins(value)%60 != 0) sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 3, 3 ,Math.floorMod(arrMins(value)/60 - 1, 24) ,Math.floorMod(arrMins(value), 60), 0 )));
-                else sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 3, 3 ,Math.floorMod(arrMins(value)/60, 24) ,Math.floorMod(arrMins(value), 60), 0 )));
-                sb.append("[J-1]");
-            }
-            else {
-                sb.append(FormatterFr.formatTime(LocalDateTime.of(2025, 3, 3 , Math.floorMod( arrMins(value)/60, 24) ,Math.floorMod(arrMins(value), 60), 0 )));
-                if (arrMins(value)>=24 * 60) sb.append("[J+1]");
-            }
-            sb.append(", ")
-                    .append(PackedCriteria.changes(value))
-                    .append(")")
-                    .append(", ");
-        });
-        if (sb.length() > 15) sb.delete(sb.length()-2, sb.length());
-        sb.append("}");
-        return sb.toString();
 
     }
 }

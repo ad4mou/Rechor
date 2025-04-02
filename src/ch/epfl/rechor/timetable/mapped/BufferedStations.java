@@ -3,7 +3,6 @@ package ch.epfl.rechor.timetable.mapped;
 import ch.epfl.rechor.timetable.Stations;
 
 import java.nio.ByteBuffer;
-import java.text.DecimalFormat;
 import java.util.List;
 
 import static ch.epfl.rechor.timetable.mapped.Structure.field;
@@ -21,23 +20,24 @@ public final class BufferedStations implements Stations {
     private static final int NAME_ID = 0;
     private static final int LON = 1;
     private static final int LAT = 2;
-    private static final double SCALE = Math.scalb( 360,-32);
+    private static final double SCALE = Math.scalb(360, -32);
     private final List<String> stringTable;
     private final StructuredBuffer buffer;
 
     /**
      * creates a stations table
+     *
      * @param stringTable the List of Strings used to find the values referenced in the data
-     * @param buffer the bytes table containing all the data
+     * @param buffer      the bytes table containing all the data
      */
     public BufferedStations(List<String> stringTable, ByteBuffer buffer) {
         this.stringTable = stringTable;
 
 
         this.buffer = new StructuredBuffer(new Structure(
-                        field(NAME_ID, Structure.FieldType.U16),
-                        field(LON, Structure.FieldType.S32),
-                        field(LAT, Structure.FieldType.S32)), buffer);
+                field(NAME_ID, Structure.FieldType.U16),
+                field(LON, Structure.FieldType.S32),
+                field(LAT, Structure.FieldType.S32)), buffer);
     }
 
     /**

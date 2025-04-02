@@ -27,7 +27,8 @@ public interface Transfers extends Indexed {
 
     /**
      * @param stationId the index of the arrival station.
-     * @return the packed interval of all changes indexes of which the given station is the destination
+     * @return the packed interval of all changes indexes of which the given station is the
+     * destination
      * @throws IndexOutOfBoundsException if stationId is invalid.
      */
     int arrivingAt(int stationId);
@@ -36,7 +37,7 @@ public interface Transfers extends Indexed {
      * @param depStationId the index of the departure station.
      * @param arrStationId the index of the arrival station.
      * @return the number of minutes between the departure and arrival stations.
-     * @throws IndexOutOfBoundsException if any of the indexes are invalid.
+     * @throws IndexOutOfBoundsException        if any of the indexes are invalid.
      * @throws java.util.NoSuchElementException if no change is possible.
      */
     int minutesBetween(int depStationId, int arrStationId);

@@ -22,18 +22,19 @@ public final class FormatterFr {
     /**
      * private constructor to make it impossible to instantiate this class
      */
-    private FormatterFr() {}
+    private FormatterFr() {
+    }
 
     /**
      * @param duration the duration to format
      * @return the duration in hours and minutes with spaces and units
      */
-    public static String formatDuration(Duration duration){
+    public static String formatDuration(Duration duration) {
 
-        int hours = ((int)duration.getSeconds())/3600;
-        int minutes =(((int)duration.getSeconds()) - hours*3600)/60;
+        int hours = ((int) duration.getSeconds()) / 3600;
+        int minutes = (((int) duration.getSeconds()) - hours * 3600) / 60;
 
-        if (hours<1) return minutes + " min";
+        if (hours < 1) return minutes + " min";
         else return hours + " h " + minutes + " min";
     }
 
@@ -41,11 +42,11 @@ public final class FormatterFr {
      * @param dateTime the date to format
      * @return the date with just hours and minutes in format "16h30"
      */
-    public static String formatTime(LocalDateTime dateTime){
+    public static String formatTime(LocalDateTime dateTime) {
         DateTimeFormatter fmt = new DateTimeFormatterBuilder()
                 .appendValue(ChronoField.HOUR_OF_DAY)
                 .appendLiteral('h')
-                .appendValue(ChronoField.MINUTE_OF_HOUR,2)
+                .appendValue(ChronoField.MINUTE_OF_HOUR, 2)
                 .toFormatter();
 
         return fmt.format(dateTime);
@@ -55,28 +56,24 @@ public final class FormatterFr {
      * @param stop the Transport station
      * @return the platform name formatted for example "voie 1"
      */
-    public static String formatPlatformName(Stop stop){
+    public static String formatPlatformName(Stop stop) {
         if (stop.platformName() == null || stop.platformName().isEmpty()) return "";
 
         else if (Character.isDigit(stop.platformName().charAt(0))) {
-            return "voie "+ stop.platformName();
-        }
-
-        else return "quai " + stop.platformName();
+            return "voie " + stop.platformName();
+        } else return "quai " + stop.platformName();
     }
 
     /**
      * @param footLeg is a walk to take another transport
      * @return the Foot Leg type and duration formatted
      */
-    public static String formatLeg(Journey.Leg.Foot footLeg){
+    public static String formatLeg(Journey.Leg.Foot footLeg) {
 
-        if (footLeg.isTransfer()){
+        if (footLeg.isTransfer()) {
             return "changement (" + formatDuration(footLeg.duration()) + ")";
-        }
-
-        else {
-            return "trajet à pied (" + formatDuration(footLeg.duration()) + ")" ;
+        } else {
+            return "trajet à pied (" + formatDuration(footLeg.duration()) + ")";
         }
     }
 
@@ -84,33 +81,33 @@ public final class FormatterFr {
      * @param leg a transport journey
      * @return for the departure and arrival, time and stop name formatted
      */
-    public static String formatLeg(Journey.Leg.Transport leg){
+    public static String formatLeg(Journey.Leg.Transport leg) {
         StringBuilder fleg = new StringBuilder()
                 .append(formatTime(leg.depTime()))
                 .append(" ")
                 .append(leg.depStop().name());
-                if ((leg.depStop().platformName() != null) && (!leg.depStop().platformName().isEmpty())){
-                    fleg.append(" (")
-                            .append(formatPlatformName(leg.depStop()))
-                            .append(")");
-                }
-                fleg.append(" → ")
-                        .append(leg.arrStop().name())
-                        .append(" (arr. ")
-                        .append(formatTime(leg.arrTime()));
-                if ((leg.arrStop().platformName() != null) && (!leg.arrStop().platformName().isEmpty())){
-                    fleg.append(" ")
-                            .append(formatPlatformName(leg.arrStop()));
-                }
-                fleg.append(")");
-                return fleg.toString();
+        if ((leg.depStop().platformName() != null) && (!leg.depStop().platformName().isEmpty())) {
+            fleg.append(" (")
+                    .append(formatPlatformName(leg.depStop()))
+                    .append(")");
+        }
+        fleg.append(" → ")
+                .append(leg.arrStop().name())
+                .append(" (arr. ")
+                .append(formatTime(leg.arrTime()));
+        if ((leg.arrStop().platformName() != null) && (!leg.arrStop().platformName().isEmpty())) {
+            fleg.append(" ")
+                    .append(formatPlatformName(leg.arrStop()));
+        }
+        fleg.append(")");
+        return fleg.toString();
     }
 
     /**
      * @param transportLeg a transport journey
      * @return the Destination of the current transport formatted
      */
-    public static String formatRouteDestination(Journey.Leg.Transport transportLeg){
+    public static String formatRouteDestination(Journey.Leg.Transport transportLeg) {
         return transportLeg.route() +
                 " Direction " +
                 transportLeg.destination();

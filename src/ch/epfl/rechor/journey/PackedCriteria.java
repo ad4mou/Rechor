@@ -12,55 +12,59 @@ import ch.epfl.rechor.Preconditions;
  */
 public class PackedCriteria {
 
-    private PackedCriteria(){}
+    private PackedCriteria() {
+    }
 
     /**
      * Packs the given values of arrival minutes, changes, and payload into a single long
+     *
      * @param arrMins The arrival minutes (between -240 and 2880)
      * @param changes The number of changes (0 to 127)
      * @param payload The payload to store (a 32-bit integer)
      * @return A long representing the packed criteria
      */
-    public static long pack(int arrMins, int changes, int payload){
-        Preconditions.checkArgument((arrMins < 2880) && ( arrMins>= -240));
+    public static long pack(int arrMins, int changes, int payload) {
+        Preconditions.checkArgument((arrMins < 2880) && (arrMins >= -240));
         Preconditions.checkArgument(changes >> 7 == 0);
 
         arrMins += 240;
         arrMins = arrMins << 7;
         int criteria = arrMins | changes;
 
-        return  Integer.toUnsignedLong(criteria) << 32 | Integer.toUnsignedLong(payload);
+        return Integer.toUnsignedLong(criteria) << 32 | Integer.toUnsignedLong(payload);
     }
 
     /**
      * Verifies if the packed criteria contains departure minutes
+     *
      * @param criteria The packed criteria
      * @return True if the packed criteria contains departure minutes, false otherwise
      */
-    public static boolean hasDepMins( long criteria){
+    public static boolean hasDepMins(long criteria) {
         return (criteria & 0x7FF8000000000000L) != 0;
     }
 
     /**
      * Gives the departure minutes from the packed criteria
+     *
      * @param criteria The packed criteria
      * @return The departure minutes
      * @throws IllegalArgumentException If the packed criteria does not contain departure minutes
      */
-    public static int depMins(long criteria){
+    public static int depMins(long criteria) {
         Preconditions.checkArgument(hasDepMins(criteria));
 
         criteria = criteria >>> 51;
         criteria = criteria & 0xFFF;
 
-        return 4095 - (int) criteria - 240 ;
+        return 4095 - (int) criteria - 240;
     }
 
     /**
      * @param criteria The packed criteria
      * @return The arrival minutes of the packed criteria
      */
-    public static int arrMins(long criteria){
+    public static int arrMins(long criteria) {
         criteria = criteria >>> 39;
         criteria = criteria & 4095;
         return (int) criteria - 240;
@@ -68,32 +72,35 @@ public class PackedCriteria {
 
     /**
      * Gives the number of changes from the packed criteria.
+     *
      * @param criteria The packed criteria
      * @return The number of changes
      */
-    public static int changes(long criteria){
+    public static int changes(long criteria) {
         criteria = criteria >>> 32;
         criteria = criteria & 127;
 
-        return  (int) criteria;
+        return (int) criteria;
     }
 
     /**
      * Gives the payload from the packed criteria
+     *
      * @param criteria The packed criteria
      * @return The payload
      */
-    public static int payload(long criteria){
+    public static int payload(long criteria) {
         return (int) criteria;
     }
 
     /**
      * @param criteria1 packed criteria 1
-     * @param criteria2  packed criteria 2
+     * @param criteria2 packed criteria 2
      * @return True if the first criteria dominates or is equal to the second, false otherwise
-     * @throws IllegalArgumentException If a criteria  has departure minutes whilst the other doesn't
+     * @throws IllegalArgumentException If a criteria  has departure minutes whilst the other
+     *                                  doesn't
      */
-    public static boolean dominatesOrIsEqual(long criteria1, long criteria2){
+    public static boolean dominatesOrIsEqual(long criteria1, long criteria2) {
         Preconditions.checkArgument(hasDepMins(criteria1) == hasDepMins(criteria2));
 
         boolean arr = arrMins(criteria1) <= arrMins(criteria2);
@@ -105,42 +112,46 @@ public class PackedCriteria {
 
     /**
      * Removes the departure minutes from the packed criteria
+     *
      * @param criteria The packed criteria
      * @return The packed criteria with the departure minutes removed
      */
-    public static long withoutDepMins(long criteria){
+    public static long withoutDepMins(long criteria) {
         return criteria & 0x8007FFFFFFFFFFFFL;
     }
 
     /**
      * Adds the specified departure minutes to the packed criteria
+     *
      * @param criteria The packed criteria
      * @param depMins1 The departure minutes to add
      * @return The packed criteria with the added departure minutes
      */
-    public static long withDepMins(long criteria, int depMins1){
+    public static long withDepMins(long criteria, int depMins1) {
 
         depMins1 = 4095 - depMins1 - 240;
-        return withoutDepMins(criteria) | (Integer.toUnsignedLong(depMins1) <<51);
+        return withoutDepMins(criteria) | (Integer.toUnsignedLong(depMins1) << 51);
     }
 
     /**
      * Adds a change to the packed criteria
+     *
      * @param criteria The packed criteria
      * @return The packed criteria with an additional change
      */
-    public static long withAdditionalChange(long criteria){
+    public static long withAdditionalChange(long criteria) {
         return criteria + (1L << 32);
 
     }
 
     /**
      * Sets the payload in the packed criteria
+     *
      * @param criteria The packed criteria
      * @param payload1 The new payload to set
      * @return The packed criteria with the updated payload
      */
-    public static long withPayload(long criteria, int payload1){
+    public static long withPayload(long criteria, int payload1) {
         return (criteria & 0xFFFFFFFF00000000L) | Integer.toUnsignedLong(payload1);
     }
 }

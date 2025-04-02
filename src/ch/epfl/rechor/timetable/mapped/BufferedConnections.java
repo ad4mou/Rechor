@@ -7,12 +7,10 @@ package ch.epfl.rechor.timetable.mapped;
  */
 
 import ch.epfl.rechor.Bits32_24_8;
-import ch.epfl.rechor.journey.PackedCriteria;
 import ch.epfl.rechor.timetable.Connections;
 
 import java.nio.ByteBuffer;
 import java.nio.IntBuffer;
-import java.sql.Struct;
 
 import static ch.epfl.rechor.timetable.mapped.Structure.FieldType.S32;
 import static ch.epfl.rechor.timetable.mapped.Structure.FieldType.U16;
@@ -33,16 +31,18 @@ public final class BufferedConnections implements Connections {
 
     /**
      * creates a connections table
-     * @param buffer the bytes table containing all the data for the connections themselves
-     * @param succBuffer the bytes table containing all the data about the next connection of each connection
+     *
+     * @param buffer     the bytes table containing all the data for the connections themselves
+     * @param succBuffer the bytes table containing all the data about the next connection of each
+     *                   connection
      */
 
-    public BufferedConnections(ByteBuffer buffer, ByteBuffer succBuffer){
-        connections = new StructuredBuffer(new Structure(field(DEP_STOP_ID, U16), field(DEP_MINUTES, U16),
+    public BufferedConnections(ByteBuffer buffer, ByteBuffer succBuffer) {
+        connections = new StructuredBuffer(new Structure(field(DEP_STOP_ID, U16),
+                field(DEP_MINUTES, U16),
                 field(ARR_STOP_ID, U16), field(ARR_MINUTES, U16), field(TRIP_POS_ID, S32)), buffer);
 
         nextConnections = succBuffer.asIntBuffer();
-
 
 
     }

@@ -8,7 +8,7 @@ package ch.epfl.rechor.timetable;
 /**
  * represents indexed trips using Transports
  */
-public interface Trips extends Indexed{
+public interface Trips extends Indexed {
 
     /**
      * @param id the index of the trip.

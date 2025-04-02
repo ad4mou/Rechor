@@ -9,7 +9,7 @@ package ch.epfl.rechor.timetable;
 /**
  * represents indexed station aliases
  */
-public interface StationAliases extends Indexed{
+public interface StationAliases extends Indexed {
 
     /**
      * @param id the index of the alias.

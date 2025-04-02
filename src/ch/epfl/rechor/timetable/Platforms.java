@@ -8,7 +8,7 @@ package ch.epfl.rechor.timetable;
 /**
  * represents indexed platforms
  */
-public interface Platforms extends Indexed{
+public interface Platforms extends Indexed {
 
     /**
      * @param id the index of the platform.
@@ -22,5 +22,5 @@ public interface Platforms extends Indexed{
      * @return the index of the station to which the platform belongs
      * @throws IndexOutOfBoundsException if the index is invalid.
      */
-    public abstract int stationId(int id);
+    int stationId(int id);
 }

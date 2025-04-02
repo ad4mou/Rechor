@@ -8,7 +8,7 @@ package ch.epfl.rechor.timetable;
 /**
  * represents indexed connections
  */
-public interface Connections extends Indexed{
+public interface Connections extends Indexed {
 
     /**
      * @param id the index of the connection.

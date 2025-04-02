@@ -1,6 +1,5 @@
 package ch.epfl.rechor.timetable.mapped;
 
-import ch.epfl.rechor.timetable.Routes;
 import ch.epfl.rechor.timetable.Trips;
 
 import java.nio.ByteBuffer;
@@ -25,11 +24,12 @@ public final class BufferedTrips implements Trips {
 
     /**
      * creates a table with all the different trips
+     *
      * @param stringTable the List of Strings used to find the values referenced in the data
-     * @param buffer the bytes table containing all the data
+     * @param buffer      the bytes table containing all the data
      */
-    public BufferedTrips(List<String> stringTable, ByteBuffer buffer){
-        this.stringTable= stringTable;
+    public BufferedTrips(List<String> stringTable, ByteBuffer buffer) {
+        this.stringTable = stringTable;
         this.buffer = new StructuredBuffer(new Structure(
                 field(ROUTE_ID, Structure.FieldType.U16),
                 field(DESTINATION_ID, Structure.FieldType.U16)), buffer);
@@ -42,7 +42,7 @@ public final class BufferedTrips implements Trips {
      */
     @Override
     public int routeId(int id) {
-        return buffer.getU16(ROUTE_ID,id);
+        return buffer.getU16(ROUTE_ID, id);
     }
 
     /**
@@ -52,7 +52,7 @@ public final class BufferedTrips implements Trips {
      */
     @Override
     public String destination(int id) {
-        return stringTable.get(buffer.getU16(DESTINATION_ID,id));
+        return stringTable.get(buffer.getU16(DESTINATION_ID, id));
     }
 
     /**

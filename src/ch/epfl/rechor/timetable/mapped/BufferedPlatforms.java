@@ -24,11 +24,12 @@ public final class BufferedPlatforms implements Platforms {
 
     /**
      * creates a platforms table
+     *
      * @param stringTable the List of Strings used to find the values referenced in the data
-     * @param buffer the bytes table containing all the data
+     * @param buffer      the bytes table containing all the data
      */
-    public BufferedPlatforms(List<String> stringTable, ByteBuffer buffer){
-        this.stringTable= stringTable;
+    public BufferedPlatforms(List<String> stringTable, ByteBuffer buffer) {
+        this.stringTable = stringTable;
         this.buffer = new StructuredBuffer(new Structure(
                 field(NAME_ID, Structure.FieldType.U16),
                 field(STATION_ID, Structure.FieldType.U16)), buffer);
@@ -41,7 +42,7 @@ public final class BufferedPlatforms implements Platforms {
      */
     @Override
     public String name(int id) {
-        return stringTable.get(buffer.getU16(NAME_ID,id));
+        return stringTable.get(buffer.getU16(NAME_ID, id));
     }
 
     /**
@@ -51,7 +52,7 @@ public final class BufferedPlatforms implements Platforms {
      */
     @Override
     public int stationId(int id) {
-        return buffer.getU16(STATION_ID,id);
+        return buffer.getU16(STATION_ID, id);
     }
 
     /**

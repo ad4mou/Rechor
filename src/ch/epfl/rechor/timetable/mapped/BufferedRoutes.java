@@ -24,11 +24,12 @@ public final class BufferedRoutes implements Routes {
 
     /**
      * creates a routes table
+     *
      * @param stringTable the List of Strings used to find the values referenced in the data
-     * @param buffer the bytes table containing all the data
+     * @param buffer      the bytes table containing all the data
      */
-    public BufferedRoutes(List<String> stringTable, ByteBuffer buffer){
-        this.stringTable= stringTable;
+    public BufferedRoutes(List<String> stringTable, ByteBuffer buffer) {
+        this.stringTable = stringTable;
         this.buffer = new StructuredBuffer(new Structure(
                 field(NAME_ID, Structure.FieldType.U16),
                 field(KIND, Structure.FieldType.U8)), buffer);
@@ -41,7 +42,7 @@ public final class BufferedRoutes implements Routes {
      */
     @Override
     public Vehicle vehicle(int id) {
-        return Vehicle.ALL.get(buffer.getU8(KIND,id));
+        return Vehicle.ALL.get(buffer.getU8(KIND, id));
     }
 
     /**
@@ -51,7 +52,7 @@ public final class BufferedRoutes implements Routes {
      */
     @Override
     public String name(int id) {
-        return stringTable.get(buffer.getU16(NAME_ID,id));
+        return stringTable.get(buffer.getU16(NAME_ID, id));
     }
 
     /**

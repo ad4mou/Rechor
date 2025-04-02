@@ -13,5 +13,5 @@ public interface Indexed {
     /**
      * @return the size of the indexed data.
      */
-    public abstract int size();
+    int size();
 }
