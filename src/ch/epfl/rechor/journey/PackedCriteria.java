@@ -11,6 +11,8 @@ import ch.epfl.rechor.Preconditions;
  * contains tools to manipulate packed optimization criteria
  */
 public class PackedCriteria {
+    private static int MIN_CONSTANT = 240;
+    private static int MASK_12BITS = 4095;
 
     private PackedCriteria() {
     }
@@ -24,10 +26,10 @@ public class PackedCriteria {
      * @return A long representing the packed criteria
      */
     public static long pack(int arrMins, int changes, int payload) {
-        Preconditions.checkArgument((arrMins < 2880) && (arrMins >= -240));
+        Preconditions.checkArgument((arrMins < 2880) && (arrMins >= -MIN_CONSTANT));
         Preconditions.checkArgument(changes >> 7 == 0);
 
-        arrMins += 240;
+        arrMins += MIN_CONSTANT;
         arrMins = arrMins << 7;
         int criteria = arrMins | changes;
 
@@ -57,7 +59,7 @@ public class PackedCriteria {
         criteria = criteria >>> 51;
         criteria = criteria & 0xFFF;
 
-        return 4095 - (int) criteria - 240;
+        return MASK_12BITS - (int) criteria - MIN_CONSTANT;
     }
 
     /**
@@ -66,8 +68,8 @@ public class PackedCriteria {
      */
     public static int arrMins(long criteria) {
         criteria = criteria >>> 39;
-        criteria = criteria & 4095;
-        return (int) criteria - 240;
+        criteria = criteria & MASK_12BITS;
+        return (int) criteria - MIN_CONSTANT;
     }
 
     /**
@@ -129,7 +131,7 @@ public class PackedCriteria {
      */
     public static long withDepMins(long criteria, int depMins1) {
 
-        depMins1 = 4095 - depMins1 - 240;
+        depMins1 = MASK_12BITS - depMins1 - MIN_CONSTANT;
         return withoutDepMins(criteria) | (Integer.toUnsignedLong(depMins1) << 51);
     }
 
