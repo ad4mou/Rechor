@@ -22,7 +22,6 @@ public final class ParetoFront {
 
     /**
      * Constructor of ParetoFront
-     *
      * @param front list of criteria
      */
     private ParetoFront(long[] front) {
@@ -44,8 +43,7 @@ public final class ParetoFront {
      */
     public long get(int arrMins, int changes) {
         for (long l : front) {
-            if (PackedCriteria.withoutDepMins(l) >> 32 == (PackedCriteria.pack(arrMins, changes,
-                    0) >> 32))
+            if (withoutDepMins(l) >> 32 == (pack(arrMins, changes, 0) >> 32))
                 return l;
         }
         throw new NoSuchElementException();
@@ -53,7 +51,6 @@ public final class ParetoFront {
 
     /**
      * makes all the criteria of the front do a given action
-     *
      * @param action the action to do
      */
     public void forEach(LongConsumer action) {
@@ -252,11 +249,10 @@ public final class ParetoFront {
          */
         public boolean fullyDominates(Builder that, int depMins) {
             boolean atLeastOneDominates = true;
-            for (int i = 0; i < that.actualSize; i++) {
+            for (long l1 : this.builder){
                 atLeastOneDominates = false;
-                for (int j = 0; j < actualSize; j++) {
-                    if (PackedCriteria.dominatesOrIsEqual(builder[j], withDepMins(that.builder[i]
-                            , depMins))) {
+                for(long l2 : that.builder){
+                    if (dominatesOrIsEqual(l1, withDepMins(l2, depMins))) {
                         atLeastOneDominates = true;
                     }
                 }

@@ -6,7 +6,7 @@ package ch.epfl.rechor.timetable;
  */
 
 /**
- * for all indexed data
+ * represents indexed data
  */
 public interface Indexed {
 

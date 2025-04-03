@@ -11,16 +11,16 @@ package ch.epfl.rechor.timetable;
 public interface Platforms extends Indexed {
 
     /**
-     * @param id the index of the platform.
-     * @return the name of the platform.
-     * @throws IndexOutOfBoundsException if the index is invalid.
+     * @param id the index of the platform
+     * @return the name of the platform
+     * @throws IndexOutOfBoundsException if the index is invalid
      */
     String name(int id);
 
     /**
-     * @param id the index of the platform.
+     * @param id the index of the platform
      * @return the index of the station to which the platform belongs
-     * @throws IndexOutOfBoundsException if the index is invalid.
+     * @throws IndexOutOfBoundsException if the index is invalid
      */
     int stationId(int id);
 }

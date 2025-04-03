@@ -19,18 +19,17 @@ public interface Stations extends Indexed {
     String name(int id);
 
     /**
-     * Returns the longitude, in degrees, of the station for the given index.
-     *
-     * @param id the index of the station.
+     * Returns the longitude, in degrees, of the station for the given index
+     * @param id the index of the station
      * @return the longitude of the station
-     * @throws IndexOutOfBoundsException if the index is invalid.
+     * @throws IndexOutOfBoundsException if the index is invalid
      */
     double longitude(int id);
 
     /**
-     * @param id the index of the station.
+     * @param id the index of the station
      * @return the latitude of the station
-     * @throws IndexOutOfBoundsException if the index is invalid.
+     * @throws IndexOutOfBoundsException if the index is invalid
      */
     double latitude(int id);
 
