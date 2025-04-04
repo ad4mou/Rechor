@@ -46,9 +46,9 @@ public final class BufferedStationAliases implements StationAliases {
     }
 
     /**
-     * @param id the index of the alias.
-     * @return the station name corresponding to the alias.
-     * @throws IndexOutOfBoundsException if the index is invalid.
+     * @param id the index of the alias
+     * @return the station name corresponding to the alias
+     * @throws IndexOutOfBoundsException if the index is invalid
      */
     public String stationName(int id) {
         return stringTable.get(buffer.getU16(STATION_NAME_ID, id));
