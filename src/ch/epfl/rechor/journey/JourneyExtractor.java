@@ -148,7 +148,8 @@ public class JourneyExtractor {
         String route = routes.name(trips.routeId(connections.tripId(connectionId)));
         String destination = trips.destination(connections.tripId(connectionId));
 
-        return new Leg.Transport(depStop, depTime, arrStop,arrTime, intStops, vehicle, route,destination);
+        return new Leg.Transport(depStop, depTime, arrStop,arrTime, intStops, vehicle,
+                        route,destination);
     }
 
     private static Leg.Foot foot(int depId, int depStopId, int arrId, int arrStopId,
@@ -157,7 +158,8 @@ public class JourneyExtractor {
         Stop depStop = stop(depId, depStopId, TT, stations);
         LocalDateTime depTime = midnight.plusMinutes(depMins);
         Stop arrStop = stop(arrId, arrStopId, TT, stations);
-        LocalDateTime arrTime = midnight.plusMinutes(depMins + transfers.minutesBetween(depId, arrId));
+        LocalDateTime arrTime = midnight.plusMinutes(depMins +
+                    transfers.minutesBetween(depId, arrId));
 
         return new Leg.Foot(depStop, depTime, arrStop, arrTime);
 

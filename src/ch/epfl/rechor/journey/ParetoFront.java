@@ -249,7 +249,7 @@ public final class ParetoFront {
             for (int i = 0; i< that.actualSize; i++){
                 atLeastOneDominates = false;
                 for (int j = 0; j<actualSize; j++){
-                    if (PackedCriteria.dominatesOrIsEqual(builder[j], withDepMins(that.builder[i], depMins))){
+                    if (dominatesOrIsEqual(builder[j], withDepMins(that.builder[i], depMins))){
                         atLeastOneDominates = true;
                     }
                 }

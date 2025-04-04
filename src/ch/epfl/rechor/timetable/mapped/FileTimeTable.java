@@ -56,7 +56,8 @@ public record FileTimeTable(Path directory, List<String> stringTable, Stations s
         BufferedRoutes routes = new BufferedRoutes(stringTable,
                         getBuffer(directory, "routes.bin"));
 
-        BufferedTransfers transfers = new BufferedTransfers(getBuffer(directory, "transfers.bin"));
+        BufferedTransfers transfers = new BufferedTransfers(getBuffer(directory,
+                                                        "transfers.bin"));
 
         return new FileTimeTable(directory, stringTable, stations, stationsAliases,
                                 platforms, routes, transfers);
@@ -86,7 +87,8 @@ public record FileTimeTable(Path directory, List<String> stringTable, Stations s
         Path directoryOfTheDate = Path.of(directory + "/" + date.toString());
         BufferedTrips trips;
         try {
-            trips = new BufferedTrips(stringTable, getBuffer(directoryOfTheDate, "trips.bin"));
+            trips = new BufferedTrips(stringTable, getBuffer(directoryOfTheDate,
+                                                            "trips.bin"));
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

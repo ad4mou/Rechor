@@ -104,7 +104,7 @@ public class LouStructuredBufferTest {
         }
 
         final int totalExpectedSize = nbByteField;
-        int nb2 = rand.nextInt(0,50);
+        int nb2 = rand.nextInt(1,50);
         final int expectedSize = nb2;
 
         byte[] bytes = new byte[totalExpectedSize *nb2];
