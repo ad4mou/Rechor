@@ -2,7 +2,7 @@ package ch.epfl.rechor.journey;
 
 
 import java.util.Objects;
-import static ch.epfl.rechor.Preconditions.checkArgument;
+import static ch.epfl.rechor.Preconditions.*;
 
 /*
  *	@author:      Adam Damou (391907)
