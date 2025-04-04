@@ -1,18 +1,18 @@
 package ch.epfl.rechor.journey;
 
-import ch.epfl.rechor.Preconditions;
+import static ch.epfl.rechor.Preconditions.checkArgument;
 
 /*
  *	@author:      Adam Damou (391907)
  *  @author: Sacha Barnave-Gaffney (391280)
  */
 
+
+
 /**
  * contains tools to manipulate packed optimization criteria
  */
 public class PackedCriteria {
-    private static int MIN_CONSTANT = 240;
-    private static int MASK_12BITS = 4095;
 
     private PackedCriteria() {
     }
@@ -26,10 +26,10 @@ public class PackedCriteria {
      * @return A long representing the packed criteria
      */
     public static long pack(int arrMins, int changes, int payload) {
-        Preconditions.checkArgument((arrMins < 2880) && (arrMins >= -MIN_CONSTANT));
-        Preconditions.checkArgument(changes >> 7 == 0);
+        checkArgument((arrMins < 2880) && (arrMins >= -240));
+        checkArgument(changes >> 7 == 0);
 
-        arrMins += MIN_CONSTANT;
+        arrMins += 240;
         arrMins = arrMins << 7;
         int criteria = arrMins | changes;
 
@@ -38,7 +38,6 @@ public class PackedCriteria {
 
     /**
      * Verifies if the packed criteria contains departure minutes
-     *
      * @param criteria The packed criteria
      * @return True if the packed criteria contains departure minutes, false otherwise
      */
@@ -48,18 +47,17 @@ public class PackedCriteria {
 
     /**
      * Gives the departure minutes from the packed criteria
-     *
      * @param criteria The packed criteria
      * @return The departure minutes
      * @throws IllegalArgumentException If the packed criteria does not contain departure minutes
      */
     public static int depMins(long criteria) {
-        Preconditions.checkArgument(hasDepMins(criteria));
+        checkArgument(hasDepMins(criteria));
 
         criteria = criteria >>> 51;
         criteria = criteria & 0xFFF;
 
-        return MASK_12BITS - (int) criteria - MIN_CONSTANT;
+        return 4095 - (int) criteria - 240;
     }
 
     /**
@@ -68,13 +66,12 @@ public class PackedCriteria {
      */
     public static int arrMins(long criteria) {
         criteria = criteria >>> 39;
-        criteria = criteria & MASK_12BITS;
-        return (int) criteria - MIN_CONSTANT;
+        criteria = criteria & 4095;
+        return (int) criteria - 240;
     }
 
     /**
-     * Gives the number of changes from the packed criteria.
-     *
+     * Gives the number of changes from the packed criteria
      * @param criteria The packed criteria
      * @return The number of changes
      */
@@ -87,7 +84,6 @@ public class PackedCriteria {
 
     /**
      * Gives the payload from the packed criteria
-     *
      * @param criteria The packed criteria
      * @return The payload
      */
@@ -103,7 +99,7 @@ public class PackedCriteria {
      *                                  doesn't
      */
     public static boolean dominatesOrIsEqual(long criteria1, long criteria2) {
-        Preconditions.checkArgument(hasDepMins(criteria1) == hasDepMins(criteria2));
+        checkArgument(hasDepMins(criteria1) == hasDepMins(criteria2));
 
         boolean arr = arrMins(criteria1) <= arrMins(criteria2);
         boolean changes = changes(criteria1) <= changes(criteria2);
@@ -114,7 +110,6 @@ public class PackedCriteria {
 
     /**
      * Removes the departure minutes from the packed criteria
-     *
      * @param criteria The packed criteria
      * @return The packed criteria with the departure minutes removed
      */
@@ -124,20 +119,18 @@ public class PackedCriteria {
 
     /**
      * Adds the specified departure minutes to the packed criteria
-     *
      * @param criteria The packed criteria
      * @param depMins1 The departure minutes to add
      * @return The packed criteria with the added departure minutes
      */
     public static long withDepMins(long criteria, int depMins1) {
 
-        depMins1 = MASK_12BITS - depMins1 - MIN_CONSTANT;
+        depMins1 = 4095 - depMins1 - 240;
         return withoutDepMins(criteria) | (Integer.toUnsignedLong(depMins1) << 51);
     }
 
     /**
      * Adds a change to the packed criteria
-     *
      * @param criteria The packed criteria
      * @return The packed criteria with an additional change
      */
@@ -148,7 +141,6 @@ public class PackedCriteria {
 
     /**
      * Sets the payload in the packed criteria
-     *
      * @param criteria The packed criteria
      * @param payload1 The new payload to set
      * @return The packed criteria with the updated payload

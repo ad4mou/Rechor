@@ -15,7 +15,6 @@ public final class Preconditions {
 
     /**
      * verifies a given condition
-     *
      * @param shouldBeTrue the condition to verify
      * @throws IllegalArgumentException if the condition is false
      */

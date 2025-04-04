@@ -1,17 +1,15 @@
 package ch.epfl.rechor.timetable.mapped;
 
+import ch.epfl.rechor.timetable.Platforms;
+import java.nio.ByteBuffer;
+import java.util.List;
+import static ch.epfl.rechor.timetable.mapped.Structure.field;
 
 /*
  *	@author:      Adam Damou (391907)
  *  @author: Sacha Barnave-Gaffney (391280)
  */
 
-import ch.epfl.rechor.timetable.Platforms;
-
-import java.nio.ByteBuffer;
-import java.util.List;
-
-import static ch.epfl.rechor.timetable.mapped.Structure.field;
 
 /**
  * represents a flattened platforms table
@@ -24,7 +22,6 @@ public final class BufferedPlatforms implements Platforms {
 
     /**
      * creates a platforms table
-     *
      * @param stringTable the List of Strings used to find the values referenced in the data
      * @param buffer      the bytes table containing all the data
      */

@@ -172,7 +172,7 @@ public final class ParetoFront {
 
             // Search for the insert position of the Tuple
             while ((i < actualSize) && (builder[i] <= temp)) {
-                if (PackedCriteria.dominatesOrIsEqual(builder[i], packedTuple)) return this;
+                if (dominatesOrIsEqual(builder[i], packedTuple)) return this;
                 i++;
             }
 
@@ -180,7 +180,7 @@ public final class ParetoFront {
             int notDominated = 0;
             // See if the new tuple dominates some of the tuples after it
             for (int j = i; j < actualSize; j++) {
-                if (!PackedCriteria.dominatesOrIsEqual(packedTuple, builder[j])) {
+                if (!dominatesOrIsEqual(packedTuple, builder[j])) {
                     notDominated++;
                     builder[i - 1 + notDominated] = builder[j];
                 } else Dominated++;
@@ -202,11 +202,10 @@ public final class ParetoFront {
             else {
                 // If capacity is equal to actual size, we increase the front size
                 if (actualSize == builder.length) {
-                    long[] newFront = new long[(int) Math.round(builder.length * 1.5) + 1];
+                    long[] newFront = new long[(int) Math.round(builder.length * 1.5)];
                     System.arraycopy(builder, 0, newFront, 0, i);
                     newFront[i] = packedTuple;
-                    System.arraycopy(builder, i, newFront, i + 1,
-                            builder.length - i);
+                    System.arraycopy(builder, i, newFront, i + 1, builder.length - i);
                     builder = newFront;
                 }
                 // If it's not, we simply add the tuple to its position
@@ -226,9 +225,7 @@ public final class ParetoFront {
          * @return the Builder a criteria that has the given values added to it
          */
         public Builder add(int arrMins, int changes, int payload) {
-
-            add(PackedCriteria.pack(arrMins, changes, payload));
-
+            add(pack(arrMins, changes, payload));
             return this;
         }
 
@@ -249,10 +246,10 @@ public final class ParetoFront {
          */
         public boolean fullyDominates(Builder that, int depMins) {
             boolean atLeastOneDominates = true;
-            for (long l1 : this.builder){
+            for (int i = 0; i< that.actualSize; i++){
                 atLeastOneDominates = false;
-                for(long l2 : that.builder){
-                    if (dominatesOrIsEqual(l1, withDepMins(l2, depMins))) {
+                for (int j = 0; j<actualSize; j++){
+                    if (PackedCriteria.dominatesOrIsEqual(builder[j], withDepMins(that.builder[i], depMins))){
                         atLeastOneDominates = true;
                     }
                 }
@@ -276,7 +273,6 @@ public final class ParetoFront {
         }
 
         /**
-         * Makes the Builder into a Pareto Front
          *
          * @return the built Pareto Front
          */

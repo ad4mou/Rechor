@@ -2,10 +2,8 @@ package ch.epfl.rechor.timetable.mapped;
 
 import ch.epfl.rechor.journey.Vehicle;
 import ch.epfl.rechor.timetable.Routes;
-
 import java.nio.ByteBuffer;
 import java.util.List;
-
 import static ch.epfl.rechor.timetable.mapped.Structure.field;
 
 /*
@@ -24,7 +22,6 @@ public final class BufferedRoutes implements Routes {
 
     /**
      * creates a routes table
-     *
      * @param stringTable the List of Strings used to find the values referenced in the data
      * @param buffer      the bytes table containing all the data
      */

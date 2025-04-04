@@ -1,28 +1,26 @@
 package ch.epfl.rechor.timetable.mapped;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
-
 import ch.epfl.rechor.timetable.*;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.ByteBuffer;
 import java.nio.channels.FileChannel;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.List;
 
 import static java.nio.channels.FileChannel.MapMode.READ_ONLY;
+import static java.nio.charset.StandardCharsets.ISO_8859_1;
+
+/*
+ *	@author:      Adam Damou (391907)
+ *  @author: Sacha Barnave-Gaffney (391280)
+ */
 
 /**
  * Represents the timetable of a public transport
- *
  * @param directory      the path to the folder
  * @param stringTable    the table of strings
  * @param stations       the stations
@@ -35,34 +33,33 @@ public record FileTimeTable(Path directory, List<String> stringTable, Stations s
                             StationAliases stationAliases, Platforms platforms, Routes routes,
                             Transfers transfers) implements TimeTable {
 
-
     /**
-     * Loads a TimeTable from the specified directory.
-     *
-     * @param directory The path to the directory containing timetable data files.
-     * @return A TimeTable instance loaded with data from the specified directory.
-     * @throws IOException If an I/O error occurs while reading the files.
+     * Loads a TimeTable from the specified directory
+     * @param directory The path to the directory containing timetable data files
+     * @return A TimeTable instance loaded with data from the specified directory
+     * @throws IOException If an I/O error occurs while reading the files
      */
     public static TimeTable in(Path directory) throws IOException {
         Path strings = directory.resolve("strings.txt");
 
-        List<String> stringTable = List.copyOf(Files.readAllLines(strings,
-                StandardCharsets.ISO_8859_1));
+        List<String> stringTable = List.copyOf(Files.readAllLines(strings, ISO_8859_1));
 
-        BufferedStations stations = new BufferedStations(stringTable, getBuffer(directory,
-                "stations.bin"));
+        BufferedStations stations = new BufferedStations(stringTable,
+                        getBuffer(directory, "stations.bin"));
+
         BufferedStationAliases stationsAliases = new BufferedStationAliases(stringTable,
-                getBuffer(directory, "station-aliases.bin"));
-        BufferedPlatforms platforms = new BufferedPlatforms(stringTable, getBuffer(directory,
-                "platforms.bin"));
-        BufferedRoutes routes = new BufferedRoutes(stringTable, getBuffer(directory,
-                "routes.bin"));
-        BufferedTransfers transfers = new BufferedTransfers(getBuffer(directory,
-                "transfers.bin"));
+                                    getBuffer(directory, "station-aliases.bin"));
 
-        return new FileTimeTable(directory, stringTable, stations, stationsAliases, platforms,
-                routes, transfers);
+        BufferedPlatforms platforms = new BufferedPlatforms(stringTable,
+                            getBuffer(directory, "platforms.bin"));
 
+        BufferedRoutes routes = new BufferedRoutes(stringTable,
+                        getBuffer(directory, "routes.bin"));
+
+        BufferedTransfers transfers = new BufferedTransfers(getBuffer(directory, "transfers.bin"));
+
+        return new FileTimeTable(directory, stringTable, stations, stationsAliases,
+                                platforms, routes, transfers);
 
     }
 
@@ -89,8 +86,7 @@ public record FileTimeTable(Path directory, List<String> stringTable, Stations s
         Path directoryOfTheDate = Path.of(directory + "/" + date.toString());
         BufferedTrips trips;
         try {
-            trips = new BufferedTrips(stringTable, getBuffer(directoryOfTheDate,
-                    "trips.bin"));
+            trips = new BufferedTrips(stringTable, getBuffer(directoryOfTheDate, "trips.bin"));
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
@@ -114,6 +110,4 @@ public record FileTimeTable(Path directory, List<String> stringTable, Stations s
         }
         return connections;
     }
-
-
 }

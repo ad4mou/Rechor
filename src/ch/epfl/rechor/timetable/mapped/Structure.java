@@ -1,6 +1,7 @@
 package ch.epfl.rechor.timetable.mapped;
 
-import ch.epfl.rechor.Preconditions;
+import static ch.epfl.rechor.Preconditions.checkArgument;
+
 
 /*
  *	@author:      Adam Damou (391907)
@@ -12,26 +13,20 @@ import ch.epfl.rechor.Preconditions;
  */
 public class Structure {
     private final int sizeTot;
-    private final Field[] fields;
     private final int[] tabOffset;
     private int size;
 
     /**
      * Constructor of a Structure
-     *
      * @param fields the different fields of data
      * @throws IllegalArgumentException if the field indexes are not in increasing order and start
      *                                  at 0
      */
     public Structure(Field... fields) {
-        this.fields = new Field[fields.length];
-        System.arraycopy(fields, 0, this.fields, 0, fields.length);// a verif si
-        //bien applqiue
-
         this.tabOffset = new int[fields.length];
 
         for (int i = 0; i < fields.length; i++) {
-            Preconditions.checkArgument(fields[i].index == i);
+            checkArgument(fields[i].index == i);
             tabOffset[i] = size;
             size += FieldType.size(fields[i].type());
         }
@@ -40,7 +35,6 @@ public class Structure {
 
     /**
      * serves to simplify the creation of a new Field
-     *
      * @param index the index of the field in the structure
      * @param type  the type of the field
      * @return the new Field with the given attributes
@@ -59,7 +53,6 @@ public class Structure {
     /**
      * serves to know the position of the field of a certain element when all elements are in a
      * bytes table
-     *
      * @param fieldIndex   the index of the field
      * @param elementIndex the index of the element
      * @return the index in the bytes table
@@ -78,21 +71,16 @@ public class Structure {
         S32;
 
         static int size(FieldType type) {
-            switch (type) {
-                case U8:
-                    return 1;
-                case U16:
-                    return 2;
-                case S32:
-                    return 4;
-            }
-            return 0;
+            return switch (type) {
+                case U8 -> 1;
+                case U16 -> 2;
+                case S32 -> 4;
+            };
         }
     }
 
     /**
      * Represents a field of data in the structure
-     *
      * @param index the index of the field in the structure
      * @param type  the type of the field (number of bits)
      */

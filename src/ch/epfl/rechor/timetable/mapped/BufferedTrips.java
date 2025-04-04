@@ -24,7 +24,6 @@ public final class BufferedTrips implements Trips {
 
     /**
      * creates a table with all the different trips
-     *
      * @param stringTable the List of Strings used to find the values referenced in the data
      * @param buffer      the bytes table containing all the data
      */
@@ -62,6 +61,4 @@ public final class BufferedTrips implements Trips {
     public int size() {
         return buffer.size();
     }
-
-
 }

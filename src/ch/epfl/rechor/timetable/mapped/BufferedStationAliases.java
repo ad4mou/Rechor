@@ -1,11 +1,5 @@
 package ch.epfl.rechor.timetable.mapped;
 
-
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
 import ch.epfl.rechor.timetable.StationAliases;
 
 import java.nio.ByteBuffer;
@@ -13,6 +7,12 @@ import java.util.List;
 
 import static ch.epfl.rechor.timetable.mapped.Structure.FieldType.U16;
 import static ch.epfl.rechor.timetable.mapped.Structure.field;
+
+/*
+ *	@author:      Adam Damou (391907)
+ *  @author: Sacha Barnave-Gaffney (391280)
+ */
+
 
 /**
  * represents a flattened station aliases table
@@ -25,7 +25,6 @@ public final class BufferedStationAliases implements StationAliases {
 
     /**
      * creates a station aliases table
-     *
      * @param stringTable the List of Strings used to find the values referenced in the data
      * @param buffer      the bytes table containing all the data
      */

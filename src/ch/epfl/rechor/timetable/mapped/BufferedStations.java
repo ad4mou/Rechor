@@ -26,13 +26,11 @@ public final class BufferedStations implements Stations {
 
     /**
      * creates a stations table
-     *
      * @param stringTable the List of Strings used to find the values referenced in the data
      * @param buffer      the bytes table containing all the data
      */
     public BufferedStations(List<String> stringTable, ByteBuffer buffer) {
         this.stringTable = stringTable;
-
 
         this.buffer = new StructuredBuffer(new Structure(
                 field(NAME_ID, Structure.FieldType.U16),

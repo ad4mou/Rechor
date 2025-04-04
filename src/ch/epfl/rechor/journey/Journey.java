@@ -1,6 +1,5 @@
 package ch.epfl.rechor.journey;
 
-import ch.epfl.rechor.Preconditions;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
@@ -8,40 +7,18 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
+import static ch.epfl.rechor.Preconditions.*;
+
 /*
  *	@author:      Adam Damou (391907)
  *  @author: Sacha Barnave-Gaffney (391280)
  */
 
 /**
- * class to represent a journey to go from one place to another.
- *
+ * class to represent a journey to go from one place to another
  * @param legs the different steps taken during the journey
  */
 public record Journey(List<Leg> legs) {
-
-    /**
-     * Checks that Foot and Transport Legs alternate in the journey Checks that the Stops and Times
-     * are coherent
-     */
-    public Journey {
-        legs = List.copyOf(legs);
-        Preconditions.checkArgument(!legs.isEmpty());
-        legs.forEach(Objects::requireNonNull);
-
-        for (int i = 1; i < legs.size(); i++) {
-            Leg current = legs.get(i);
-            Leg previous = legs.get(i - 1);
-            Preconditions.checkArgument(!(current.depTime()).
-                    isBefore(previous.arrTime()));
-
-            Preconditions.checkArgument((current.depStop().name())
-                    .equals(previous.arrStop().name()));
-
-            if (current.legType()) Preconditions.checkArgument(!previous.legType());
-            else Preconditions.checkArgument(previous.legType());
-        }
-    }
 
     /**
      * @return the departure stop of a leg
@@ -137,7 +114,7 @@ public record Journey(List<Leg> legs) {
              */
             public IntermediateStop {
                 Objects.requireNonNull(stop);
-                Preconditions.checkArgument(!depTime.isBefore(arrTime));
+                checkArgument(!depTime.isBefore(arrTime));
             }
 
         }
@@ -169,7 +146,7 @@ public record Journey(List<Leg> legs) {
                 Objects.requireNonNull(vehicle);
                 Objects.requireNonNull(route);
                 Objects.requireNonNull(destination);
-                Preconditions.checkArgument(!arrTime.isBefore(depTime));
+                checkArgument(!arrTime.isBefore(depTime));
 
                 intermediateStops = List.copyOf(intermediateStops);
 
@@ -200,7 +177,7 @@ public record Journey(List<Leg> legs) {
              */
             public Foot {
                 List.of(depStop, depTime, arrStop, arrTime).forEach(Objects::requireNonNull);
-                Preconditions.checkArgument(!arrTime.isBefore(depTime));
+                checkArgument(!arrTime.isBefore(depTime));
             }
 
             /**
@@ -227,6 +204,29 @@ public record Journey(List<Leg> legs) {
                 return false;
             }
 
+        }
+    }
+
+    /**
+     * Checks that Foot and Transport Legs alternate in the journey
+     * Checks that the Stops and Times are coherent
+     */
+    public Journey {
+        legs = List.copyOf(legs);
+        checkArgument(!legs.isEmpty());
+        legs.forEach(Objects::requireNonNull);
+
+        for (int i = 1; i < legs.size(); i++) {
+            Leg current = legs.get(i);
+            Leg previous = legs.get(i - 1);
+            checkArgument(!(current.depTime()).
+                    isBefore(previous.arrTime()));
+
+            checkArgument((current.depStop().name())
+                    .equals(previous.arrStop().name()));
+
+            if (current.legType()) checkArgument(!previous.legType());
+            else checkArgument(previous.legType());
         }
     }
 

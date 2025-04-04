@@ -6,9 +6,10 @@ package ch.epfl.rechor.timetable.mapped;
  *  @author: Sacha Barnave-Gaffney (391280)
  */
 
-import ch.epfl.rechor.Preconditions;
 
 import java.nio.ByteBuffer;
+
+import static ch.epfl.rechor.Preconditions.checkArgument;
 
 
 /**
@@ -20,14 +21,13 @@ public class StructuredBuffer {
 
     /**
      * creates a structure bytes table
-     *
      * @param structure the structure that the table follows
      * @param buffer    the bytes table
      * @throws IllegalArgumentException if the sizes of the buffer and the structure are not
      *                                  compatible
      */
     public StructuredBuffer(Structure structure, ByteBuffer buffer) {
-        Preconditions.checkArgument(buffer.capacity() % structure.totalSize() == 0);
+        checkArgument(buffer.capacity() % structure.totalSize() == 0);
         this.buffer = buffer;
         this.structure = structure;
     }

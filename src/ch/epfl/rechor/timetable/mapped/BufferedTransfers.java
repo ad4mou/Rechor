@@ -1,20 +1,21 @@
 package ch.epfl.rechor.timetable.mapped;
 
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
-import ch.epfl.rechor.PackedRange;
 import ch.epfl.rechor.timetable.Transfers;
 
 import java.nio.ByteBuffer;
 import java.util.NoSuchElementException;
 
+import static ch.epfl.rechor.PackedRange.*;
 import static ch.epfl.rechor.timetable.mapped.Structure.FieldType.U16;
 import static ch.epfl.rechor.timetable.mapped.Structure.FieldType.U8;
 import static ch.epfl.rechor.timetable.mapped.Structure.field;
+
+/*
+ *	@author:      Adam Damou (391907)
+ *  @author: Sacha Barnave-Gaffney (391280)
+ */
+
 
 /**
  * represents flattened transfers table
@@ -29,12 +30,13 @@ public final class BufferedTransfers implements Transfers {
 
     /**
      * creates a transfers table
-     *
      * @param buffer the bytes table containing all the data
      */
     public BufferedTransfers(ByteBuffer buffer) {
-        this.buffer = new StructuredBuffer(new Structure(field(DEP_STATION_ID, U16),
-                field(ARR_STATION_ID, U16), field(TRANSFER_MINUTES, U8)), buffer);
+        this.buffer = new StructuredBuffer(new Structure(
+                field(DEP_STATION_ID, U16),
+                field(ARR_STATION_ID, U16),
+                field(TRANSFER_MINUTES, U8)), buffer);
 
         int max = -1;
         for (int i = 0; i < this.buffer.size(); i++) {
@@ -47,7 +49,7 @@ public final class BufferedTransfers implements Transfers {
 
         for (int j = 0; j < this.buffer.size(); j++) {
             if (currentStationId != this.buffer.getU16(ARR_STATION_ID, j)) {
-                arrivingAt[currentStationId] = PackedRange.pack(first, j);
+                arrivingAt[currentStationId] = pack(first, j);
                 currentStationId = this.buffer.getU16(ARR_STATION_ID, j);
                 first = j;
             }
@@ -55,7 +57,7 @@ public final class BufferedTransfers implements Transfers {
 
         //add the last interval
         if (this.buffer.size() != 0)
-            arrivingAt[currentStationId] = PackedRange.pack(first, this.buffer.size());
+            arrivingAt[currentStationId] = pack(first, this.buffer.size());
 
     }
 
@@ -99,8 +101,8 @@ public final class BufferedTransfers implements Transfers {
      */
     @Override
     public int minutesBetween(int depStationId, int arrStationId) {
-        int limit = PackedRange.endExclusive(arrivingAt(arrStationId));
-        for (int i = PackedRange.startInclusive(arrivingAt(arrStationId)); i < limit; i++) {
+        int bound = endExclusive(arrivingAt(arrStationId));
+        for (int i = startInclusive(arrivingAt(arrStationId)); i < bound; i++) {
             if (depStationId(i) == depStationId) {
                 return minutes(i);
             }

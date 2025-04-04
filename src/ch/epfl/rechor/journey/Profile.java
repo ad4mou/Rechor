@@ -14,11 +14,10 @@ import java.util.List;
  */
 
 /**
- * Represents a profile for journeys going to a certain station on a specific date.
- *
+ * Represents a profile for journeys going to a certain station on a specific date
  * @param timeTable    The timetable containing all the data
- * @param date         The date of the profile.
- * @param arrStationId The ID of the arrival station.
+ * @param date         The date of the profile
+ * @param arrStationId The ID of the arrival station
  * @param stationFront A list of Pareto fronts for each station to know the most optimal journeys
  */
 public record Profile(TimeTable timeTable, LocalDate date, int arrStationId,
@@ -65,7 +64,6 @@ public record Profile(TimeTable timeTable, LocalDate date, int arrStationId,
 
         /**
          * Constructs a new Builder
-         *
          * @param timeTable    The timetable containing all the data
          * @param date         The date
          * @param arrStationId The arrival station ID
@@ -89,7 +87,6 @@ public record Profile(TimeTable timeTable, LocalDate date, int arrStationId,
 
         /**
          * Sets the Pareto front builder for a station
-         *
          * @param stationId The ID of the station
          * @param builder   The Pareto front builder
          * @throws IndexOutOfBoundsException if the station id is invalid
@@ -109,7 +106,6 @@ public record Profile(TimeTable timeTable, LocalDate date, int arrStationId,
 
         /**
          * Sets the Pareto front builder for a given trip
-         *
          * @param tripId  The ID of the trip
          * @param builder The Pareto front builder
          * @throws IndexOutOfBoundsException if the trip id is invalid
@@ -120,14 +116,14 @@ public record Profile(TimeTable timeTable, LocalDate date, int arrStationId,
 
         /**
          * Builds a Profile instance from the collected station and trip data
-         *
          * @return the Profile built
          */
         public Profile build() {
             ArrayList<ParetoFront> stationFront = new ArrayList<>();
-            for (int i = 0; i < timeTable.stations().size(); i++) {
-                if (stationBuilder[i] == null) stationFront.add(ParetoFront.EMPTY);
-                else stationFront.add(stationBuilder[i].build());
+
+            for (ParetoFront.Builder builder : stationBuilder) {
+                if (builder == null) stationFront.add(ParetoFront.EMPTY);
+                else stationFront.add(builder.build());
             }
             return new Profile(timeTable, date, arrStationId, stationFront);
         }
