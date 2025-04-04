@@ -34,6 +34,6 @@ public record Router(TimeTable timeTable){
 
 
         }
-
+        return profile.build();
     }
 }

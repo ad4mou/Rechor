@@ -131,28 +131,35 @@ public class JourneyExtractor {
 
     //Methods to make the code more readable
     private static Stop stop(int stationId, int stopId, TimeTable TT, Stations stations) {
-        return new Stop(stations.name(stationId), TT.platformName(stopId),
-                stations.longitude(stationId), stations.latitude(stationId));
+        String station = stations.name(stationId);
+        String platform = TT.platformName(stopId);
+        double longitude = stations.longitude(stationId);
+        double latitude = stations.latitude(stationId);
+        return new Stop(station, platform, longitude, latitude);
     }
 
     private static Leg.Transport transport(Stop depStop, int connectionId, Stop arrStop,
                                            int arrConnectionId, List<Leg.IntermediateStop> intStops,
                                            Connections connections, Routes routes, Trips trips,
                                            LocalDateTime midnight) {
+        LocalDateTime depTime = midnight.plusMinutes(connections.depMins(connectionId));
+        LocalDateTime arrTime = midnight.plusMinutes(connections.arrMins(arrConnectionId));
+        Vehicle vehicle = routes.vehicle(trips.routeId(connections.tripId(connectionId)));
+        String route = routes.name(trips.routeId(connections.tripId(connectionId)));
+        String destination = trips.destination(connections.tripId(connectionId));
 
-        return new Leg.Transport(depStop, midnight.plusMinutes(connections.depMins(connectionId)),
-                arrStop, midnight.plusMinutes(connections.arrMins(arrConnectionId)), intStops,
-                routes.vehicle(trips.routeId(connections.tripId(connectionId))),
-                routes.name(trips.routeId(connections.tripId(connectionId))),
-                trips.destination(connections.tripId(connectionId)));
+        return new Leg.Transport(depStop, depTime, arrStop,arrTime, intStops, vehicle, route,destination);
     }
 
     private static Leg.Foot foot(int depId, int depStopId, int arrId, int arrStopId,
                                  int depMins, TimeTable TT, Stations stations,
                                  Transfers transfers, LocalDateTime midnight) {
-        return new Leg.Foot(stop(depId, depStopId, TT, stations), midnight.plusMinutes(depMins),
-                stop(arrId, arrStopId, TT, stations),
-                midnight.plusMinutes(depMins + transfers.minutesBetween(depId, arrId)));
+        Stop depStop = stop(depId, depStopId, TT, stations);
+        LocalDateTime depTime = midnight.plusMinutes(depMins);
+        Stop arrStop = stop(arrId, arrStopId, TT, stations);
+        LocalDateTime arrTime = midnight.plusMinutes(depMins + transfers.minutesBetween(depId, arrId));
+
+        return new Leg.Foot(depStop, depTime, arrStop, arrTime);
 
     }
 
@@ -160,11 +167,10 @@ public class JourneyExtractor {
                                                 int departingConnection, TimeTable TT,
                                                 Stations stations, Connections connections,
                                                 LocalDateTime midnight) {
-        return new Leg.IntermediateStop(new Stop(stations.name(intStationID),
-                TT.platformName(connections.depStopId(departingConnection)),
-                stations.longitude(intStationID),
-                stations.latitude(intStationID)),
-                midnight.plusMinutes(connections.arrMins(arrivingConnection)),
-                midnight.plusMinutes(connections.depMins(departingConnection)));
+        Stop intStop = stop(intStationID, connections.depStopId(departingConnection), TT, stations);
+        LocalDateTime arrTime = midnight.plusMinutes(connections.arrMins(arrivingConnection)) ;
+        LocalDateTime depTime = midnight.plusMinutes(connections.depMins(departingConnection));
+
+        return new Leg.IntermediateStop(intStop, arrTime, depTime);
     }
 }
