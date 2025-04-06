@@ -26,7 +26,7 @@ class AdJourneyExtractorTest {
     @Test
     void journeysWorks1() throws IOException {
         List<Journey> js = JourneyExtractor.journeys(createProfile(), 7872);
-
+        System.out.println(createProfile().forStation(7872));
         assertEquals("BEGIN:VCALENDAR\n" +
                 "VERSION:2.0\n" +
                 "PRODID:ReCHor\n" +

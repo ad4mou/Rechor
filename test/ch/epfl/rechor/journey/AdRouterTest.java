@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.time.LocalDate;
+import java.time.Month;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -18,7 +19,7 @@ class AdRouterTest {
 
         TimeTable TT = FileTimeTable.in(Path.of("timetable"));
         Router router = new Router(TT);
-        Profile profile = router.profile(LocalDate.of(2025, 4, 1), 11486);
+        Profile profile = router.profile(LocalDate.of(2025, 3, 18), 11486);
         ParetoFront front = profile.forStation(7872);
         System.out.println(front.toString());
 
