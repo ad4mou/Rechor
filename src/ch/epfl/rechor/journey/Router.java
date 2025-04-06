@@ -34,11 +34,15 @@ public record Router(TimeTable timeTable) {
         int arrivingAt = transfers.arrivingAt(arrStationId);
 
         for (int i = startInclusive(arrivingAt); i < endExclusive(arrivingAt); i++) {
-            walkTime[i] = transfers.minutes(i);
+            walkTime[transfers.depStationId(i)] = transfers.minutes(i);
         }
 
 
         for (int i = 0; i < size; i++) {
+            if (walkTime[TT.stationId(connections.arrStopId(i))] != -1) {
+                System.out.printf("Connection %d: walkable to destination, arr at %d\n", i, connections.arrMins(i));
+            }
+
             ParetoFront.Builder f = new ParetoFront.Builder();
             int stationId = timeTable.stationId(connections.arrStopId(i));
             if (walkTime[stationId] != -1) {
@@ -62,12 +66,10 @@ public record Router(TimeTable timeTable) {
                     }
                 });
             }
-            ParetoFront.Builder trips = profile.forTrip(connections.tripId(i));
+            if ( trip!= null){
+                trip.addAll(f);
+                profile.setForTrip(connections.tripId(i), trip);
 
-            if ( trips!= null){
-                trips.addAll(f);
-                profile.setForTrip(connections.tripId(i), trips);
-            }
             else profile.setForTrip(connections.tripId(i), f);
 
             arrivingAt = transfers.arrivingAt(TT.stationId(connections.depStopId(i)));
@@ -76,8 +78,10 @@ public record Router(TimeTable timeTable) {
                 int d = connections.depMins(i) - transfers.minutes(j);
                 int depc = transfers.depStationId(j);
                 f.forEach((long criteria) -> {
-                    ParetoFront.Builder newc = profile.forStation(depc).add(withDepMins(pack(arrMins(criteria),
-                            changes(criteria), 0xFFFFFFFF), d));
+                    ParetoFront.Builder newc = profile.forStation(depc)
+                            .add(withDepMins(pack(arrMins(criteria),
+                                    changes(criteria), 0xFFFFFFFF), d));
+
 
                     profile.setForStation(depc, newc);
                 });
