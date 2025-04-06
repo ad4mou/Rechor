@@ -66,10 +66,10 @@ public record Router(TimeTable timeTable) {
                     }
                 });
             }
-            if ( trip!= null){
+            if ( trip!= null) {
                 trip.addAll(f);
                 profile.setForTrip(connections.tripId(i), trip);
-
+            }
             else profile.setForTrip(connections.tripId(i), f);
 
             arrivingAt = transfers.arrivingAt(TT.stationId(connections.depStopId(i)));
