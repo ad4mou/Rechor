@@ -15,12 +15,11 @@ class AdRouterTest {
 
     //example etape 1
     @Test
-    void profil1eWorks() throws IOException {
+    void profileWorks() throws IOException {
 
-        TimeTable TT = FileTimeTable.in(Path.of("timetable"));
+        TimeTable TT = FileTimeTable.in(Path.of("timetableTest"));
         Router router = new Router(TT);
-        Profile profile = router.profile(LocalDate.of(2025, 3, 18), 11486);
-        System.out.println(TT.stations().name(7872));
+        Profile profile = router.profile(LocalDate.of(2025, 4, 1), 11486);
         ParetoFront front = profile.forStation(7872);
         System.out.println(front.toString());
 

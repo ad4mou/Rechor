@@ -18,6 +18,7 @@ public class LouProfileTest {
 
     private final HexFormat hexFormat = HexFormat.ofDelimiter(" ");
     private static final int ITERATION = 10;
+    public static LocalDate date = LocalDate.of(2025, 4, 1 );
 
     @Test
     void ProfileTestConstructorAndAccessors() throws IOException {
@@ -26,7 +27,6 @@ public class LouProfileTest {
 
         TimeTable timeTable = FileTimeTable.in(path);
 
-        LocalDate date = LocalDate.now();
 
         int arrStationID = 0x5E6B;//24171 Otelfingen
 
@@ -176,7 +176,6 @@ public class LouProfileTest {
 
 
         FileTimeTable filetimeTable = new FileTimeTable(path, stringTable, stations, stationAliases, platforms, routes, transfers);
-        LocalDate date = LocalDate.now();
         int arrStationID = 0x5E6B;//24171 Otelfingen
         Profile profile = new Profile(filetimeTable, date, arrStationID, stationFront);
 
@@ -219,7 +218,6 @@ public class LouProfileTest {
 
 
         FileTimeTable fileTimeTable = new FileTimeTable(path, stringTable, stations, stationAliases, platforms, routes, transfers);
-        LocalDate date = LocalDate.now();
         int arrStationID = 0x5E6B;//24171 Otelfingen
 
         Profile.Builder PBNull = new Profile.Builder(fileTimeTable, date, arrStationID);
@@ -251,7 +249,6 @@ public class LouProfileTest {
     void ProfileTestBuilderOnNonTrivialInputsForStation() throws IOException{
         Path path = Path.of("timetable");
         TimeTable fileTimeTable = FileTimeTable.in(path);
-        LocalDate date = LocalDate.now();
 
         int arrStationID = 0x5E6B;//24171 Otelfingen
 
@@ -287,7 +284,6 @@ public class LouProfileTest {
     void ProfileTestBuilderOnNonTrivialInputsForTrips() throws IOException{
         Path path = Path.of("timetable");
         TimeTable fileTimeTable = FileTimeTable.in(path);
-        LocalDate date = LocalDate.now();
 
         int arrStationID = 0x5E6B;//24171 Otelfingen
 
@@ -323,7 +319,6 @@ public class LouProfileTest {
     void ProfileTestBuilderOnNonTrivialInputsNoInterferation() throws IOException{
         Path path = Path.of("timetable");
         TimeTable fileTimeTable = FileTimeTable.in(path);
-        LocalDate date = LocalDate.now();
 
         int arrStationID = 0x5E6B;//24171 Otelfingen
 
@@ -362,7 +357,7 @@ public class LouProfileTest {
     void ProfileTestBuilderBuild() throws IOException {
         Path path = Path.of("timetable");
         TimeTable fileTimeTable = FileTimeTable.in(path);
-        LocalDate date = LocalDate.now();
+
         int arrStationID = 0x5E6B;//24171 Otelfingen
         Random rand = new Random();
         Map<Integer, ParetoFront.Builder> map = new HashMap<>();
@@ -407,7 +402,6 @@ public class LouProfileTest {
     void ProfileTestBuilderOnTrivialInputs() throws IOException {
         Path path = Path.of("timetable");
         TimeTable fileTimeTable = FileTimeTable.in(path);
-        LocalDate date = LocalDate.now();
         int arrStationID = 0x5E6B;//24171 Otelfingen
 
         Profile.Builder profileBuilder = new Profile.Builder(fileTimeTable, date, arrStationID);
