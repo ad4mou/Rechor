@@ -12,8 +12,7 @@ public final class CachedTimeTable implements TimeTable{
     private final TimeTable horaire;
     private Connections connections;
     private Trips trips;
-    private LocalDate dateTrips;
-    private LocalDate dateConnections;
+    private LocalDate date;
 
 
     public CachedTimeTable(TimeTable horaire){
@@ -71,38 +70,41 @@ public final class CachedTimeTable implements TimeTable{
     }
 
     /**
-     * @param date the date for which active trips are requested.
+     * @param d the date for which active trips are requested.
      * @return the active trips on the given date.
      */
     @Override
-    public Trips tripsFor(LocalDate date) {
+    public Trips tripsFor(LocalDate d) {
         if (trips == null) {
-            dateTrips = date;
+            date = d;
             trips = horaire.tripsFor(date);
             return trips;
-        }else if (date == dateTrips) {
+        }else if (date.equals(d)) {
             return trips;
         }else {
-            dateTrips=date;
+            date = d;
             trips= horaire.tripsFor(date);
             return trips;
         }
     }
 
     /**
-     * @param date the date for which active connections are requested.
+     * @param d the date for which active connections are requested.
      * @return the active connections on the given date
      */
     @Override
-    public Connections connectionsFor(LocalDate date) {
+    public Connections connectionsFor(LocalDate d) {
         if (connections == null) {
-            dateConnections= date;
+            this.date= d;
             connections= horaire.connectionsFor(date);
             return connections;
-        }else if (date == dateConnections) {
+        }
+        else if (date.equals(d)) {
             return connections;
-        }else {
-            dateConnections = date;
+        }
+
+        else {
+            date = d;
             connections = horaire.connectionsFor(date);
             return connections;
         }

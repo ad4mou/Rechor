@@ -1,16 +1,15 @@
 package ch.epfl.rechor.journey;
 
+import ch.epfl.rechor.Bits32_24_8;
+import ch.epfl.rechor.PackedRange;
 import ch.epfl.rechor.timetable.*;
 
-import javax.crypto.spec.PSource;
-import javax.print.DocFlavor;
-import javax.sound.midi.Soundbank;
 import java.time.LocalDate;
 import java.util.Arrays;
-import java.util.stream.IntStream;
 
 import static ch.epfl.rechor.PackedRange.*;
 import static ch.epfl.rechor.journey.PackedCriteria.*;
+import static ch.epfl.rechor.Bits32_24_8.*;
 
 /*
  *	@author:      Adam Damou (391907)
@@ -33,7 +32,9 @@ public record Router(TimeTable TT) {
         Arrays.fill(walkTime, -1);
 
         int arrivingAt = transfers.arrivingAt(arrStationId);
+        System.out.println(PackedRange.length(arrivingAt));
         for (int i = startInclusive(arrivingAt); i < endExclusive(arrivingAt); i++) {
+            System.out.println(TT.stations().name(transfers.depStationId(i)));
             walkTime[transfers.depStationId(i)] = transfers.minutes(i);
         }
 
@@ -41,17 +42,21 @@ public record Router(TimeTable TT) {
         int arrl;
         int tripl;
         int depl;
+
         ParetoFront.Builder stationFront;
         ParetoFront.Builder triplFront;
-
+        System.out.println(size);
         for (int i = 0; i < size; i++) { //Pour chaque liaison l
+
 
             f.clear();//frontière f vide
             arrl = TT.stationId(connections.arrStopId(i)); //arrl
+//            int payload = Bits32_24_8.pack(i,connections.tripPos()-connections.tripPos(i)+1);
             int arrmins = connections.arrMins(i);
             //Option 1
             if (walkTime[arrl] != -1) { //s'il existe un changement
-                f.add(arrmins + walkTime[arrl], 0, 0xFFFF_FFFF); //ajout du tuple à f
+                f.add(arrmins + walkTime[arrl], 0, i);//ajout du tuple à f
+
             }
 
             //Option 2:
@@ -64,15 +69,19 @@ public record Router(TimeTable TT) {
 
             //Option 3
             stationFront = profile.forStation(arrl);
+            int payload = i;
             if (stationFront!= null){
+                int l = i;
                 stationFront.forEach((long criteria) -> { //pour les tuples de p[arr(l)]
                     // h_dep(t) et h arr l
                     if (depMins(criteria) >= arrmins) {
-                        f.add(arrMins(criteria), changes(criteria) + 1, 0xFFFF_FFFF);
+                        f.add(arrMins(criteria), changes(criteria) + 1, payload);
                     }
                 });
             }
+            //
 
+            if (f.isEmpty()) continue;
             //Mise à jour de la frontière de la course
             if ( triplFront != null) triplFront.addAll(f);
             else profile.setForTrip(tripl, new ParetoFront.Builder(f));
@@ -88,8 +97,13 @@ public record Router(TimeTable TT) {
                 int depc = transfers.depStationId(j);
                 //pour tous les tuples de f
                 ParetoFront.Builder depcFront = profile.forStation(depc);
+                stationFront = profile.forStation(TT.stationId(connections.depStopId(i)));
+                if ((stationFront != null) && stationFront.fullyDominates(f, d)) continue;
+                int dep = i;
                 f.forEach((long criteria) -> {
-                    long newValue = withDepMins(pack(arrMins(criteria), changes(criteria), 0xFFFFFFFF), d);
+                    int intStops = connections.tripPos(payload(criteria)) - connections.tripPos(dep) ;
+                    int payload2 = Bits32_24_8.pack(dep, intStops);
+                    long newValue = withDepMins(pack(arrMins(criteria), changes(criteria), payload2), d);
                     if (depcFront != null) depcFront.add(newValue);
                     else profile.setForStation(depc, new ParetoFront.Builder().add(newValue));
                 });
@@ -100,4 +114,5 @@ public record Router(TimeTable TT) {
 
         return profile.build();
     }
+
 }
