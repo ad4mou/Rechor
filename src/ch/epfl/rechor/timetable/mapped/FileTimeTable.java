@@ -58,12 +58,6 @@ public record FileTimeTable(Path directory, List<String> stringTable, Stations s
 
         BufferedTransfers transfers = new BufferedTransfers(getBuffer(directory,
                                                         "transfers.bin"));
-        System.out.println("transfers = " + transfers.size());
-        System.out.println("stationsAliases = " + stationsAliases.size());
-        System.out.println("platforms.size() = " + platforms.size());
-        System.out.println("stations = " + stations.size());
-        System.out.println("stringTable = " + stringTable.size());
-        System.out.println("routes.size() = " + routes.size());
 
         return new FileTimeTable(directory, stringTable, stations, stationsAliases,
                                 platforms, routes, transfers);
@@ -98,7 +92,6 @@ public record FileTimeTable(Path directory, List<String> stringTable, Stations s
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
-        System.out.println(trips.size());
         return trips;
     }
 
@@ -117,7 +110,7 @@ public record FileTimeTable(Path directory, List<String> stringTable, Stations s
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
-        System.out.println(connections.size());
+
 
         return connections;
     }
