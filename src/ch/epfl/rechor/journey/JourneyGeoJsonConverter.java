@@ -1,10 +1,8 @@
 package ch.epfl.rechor.journey;
 
 import ch.epfl.rechor.Json;
-import ch.epfl.rechor.journey.Journey;
 
-import java.util.Map;
-import java.util.TreeMap;
+import java.util.*;
 
 /*
  *	@author:      Adam Damou (391907)
@@ -12,29 +10,43 @@ import java.util.TreeMap;
  */
 
 
-
 public class JourneyGeoJsonConverter {
-    private JourneyGeoJsonConverter(){}
+    private JourneyGeoJsonConverter() {
+    }
 
 
-    public String toGeoJson(Journey journey){
+    public String toGeoJson(Journey journey) {
 
-        Map<Json, String> map = new TreeMap<>();
-        map.put(Json.)
-        for( Journey.Leg l : journey.legs()){
+        List<Json> coordinates = new ArrayList<>();
 
+        journey.legs().forEach((l) -> {
+            coordinates.add(position(l.depStop()));
+            if (l instanceof Journey.Leg.Transport)
+                l.intermediateStops().forEach( i -> coordinates.add(position(i.stop())));
 
+            coordinates.add(position(l.arrStop()));
+        });
 
+        Json.JArray array = new Json.JArray(coordinates);
 
+        Map<Json, String> map = new HashMap<>();
+        Json type = new Json.JString("type");
+        map.put(type, "LineString");
+        Json coords = new Json.JString("coordinates");
+        map.put(coords, array.toString());
 
-        }
+        Json.JObject object = new Json.JObject(map);
 
-
-
-
-
+        return object.toString();
 
     }
 
+    private static Json.JArray position(Stop stop){
+        Json.JNumber longitude = new Json.JNumber(Math.round(stop.longitude() * 100000.0) / 100000.0);
+        Json.JNumber latitude = new Json.JNumber(Math.round(stop.latitude() * 100000.0) / 100000.0);
+        return new Json.JArray(List.of(longitude, latitude));
+
+
+    }
 
 }
