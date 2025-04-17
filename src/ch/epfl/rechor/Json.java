@@ -16,8 +16,7 @@ public sealed interface Json {
         @Override
         public String toString() {
             StringJoiner sj = new StringJoiner(",","[","]");
-            for (int i = 0; i < list.size(); i++)
-                sj.add(list.get(i).toString());
+            for (Json json : list) sj.add(json.toString());
             return sj.toString();
         }
     }
@@ -32,7 +31,7 @@ public sealed interface Json {
     record JString(String stringJson) implements Json{
         @Override
         public String toString() {
-            return stringJson;
+            return "\"" + stringJson + "\"";
         }
     }
     record JNumber(double doubleJson) implements Json{

@@ -11,17 +11,13 @@ import java.util.*;
 
 
 public class JourneyGeoJsonConverter {
-    private JourneyGeoJsonConverter() {
-    }
-
+    private JourneyGeoJsonConverter() {}
 
     public static String toGeoJson(Journey journey) {
 
         List<Json> coordinates = new ArrayList<>();
 
         journey.legs().forEach((l) -> {
-
-
             coordinates.add(position(l.depStop()));
 
             if (l instanceof Journey.Leg.Transport)
@@ -30,7 +26,7 @@ public class JourneyGeoJsonConverter {
             coordinates.add(position(l.arrStop()));
         });
 
-        Json.JArray array = new Json.JArray(coordinates);
+        Json.JArray array = new Json.JArray(coordinates.stream().distinct().toList());
 
         Map<Json, String> map = new HashMap<>();
         Json type = new Json.JString("type");
@@ -40,12 +36,12 @@ public class JourneyGeoJsonConverter {
 
         Json.JObject object = new Json.JObject(map);
 
-        String noWhitespace = object.toString().replaceAll("\\s+", "");
-        return noWhitespace;
+        return object.toString().replaceAll("\\s+", "");
 
     }
 
     private static Json.JArray position(Stop stop){
+
         Json.JNumber longitude = new Json.JNumber(Math.round(stop.longitude() * 100000.0) / 100000.0);
         Json.JNumber latitude = new Json.JNumber(Math.round(stop.latitude() * 100000.0) / 100000.0);
         return new Json.JArray(List.of(longitude, latitude));
