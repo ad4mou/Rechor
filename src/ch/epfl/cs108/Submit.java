@@ -30,7 +30,7 @@ public final class Submit {
     // CONFIGURATION
     // -------------
     // Jeton du premier membre du groupe
-    private static final String TOKEN_1 = "sheeTue4";
+    private static final String TOKEN_1 = "vai8oPh1";
     // Jeton du second membre (identique au premier pour les personnes travaillant seules)
     private static final String TOKEN_2 = "Iutef9ae"; //id de Sacha Barnave_gaffney pour rednu int
     // Noms des éventuels fichiers Java additionnels à inclure (p.ex. "MyClass.java")
