@@ -2,19 +2,28 @@ package ch.epfl.rechor.gui;
 
 import ch.epfl.rechor.FormatterFr;
 import ch.epfl.rechor.journey.Journey;
+import ch.epfl.rechor.journey.JourneyGeoJsonConverter;
+import ch.epfl.rechor.journey.JourneyIcalConverter;
 import javafx.beans.value.ObservableValue;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Accordion;
+import javafx.scene.control.Button;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TitledPane;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.Pane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.scene.shape.Circle;
-import javafx.scene.shape.Line;
 import javafx.scene.text.Text;
-import javafx.scene.layout.StackPane;
 import javafx.scene.image.ImageView;
+import javafx.stage.FileChooser;
+
+import java.awt.*;
+import java.io.File;
+import java.io.IOException;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.nio.file.Files;
+
 /*
  *	@author:      Adam Damou (391907)
  *  @author: Sacha Barnave-Gaffney (391280)
@@ -35,15 +44,28 @@ public record DetailUI(Node rootNode){
         noJourneyVBox.getChildren().add(noJourneyText);
         mainVBox.getChildren().add(noJourneyVBox);
 
+
         // StackPane pour les anntoations et legs
         StackPane stepsStackPane = new StackPane();
         stepsStackPane.setId("annotations");
+        GridPaneUpdate lines = new GridPaneUpdate();//es cerels
+        lines.setId("lines");
+        stepsStackPane.getChildren().addAll(lines);
+        lines.setMouseTransparent(true); //reponse stacjoverflow pour eviter bug
         Pane annotationsPane = new Pane();
         annotationsPane.setId("annotations");
         GridPane stepsGridPane = new GridPane();
         stepsGridPane.setId("legs");
         stepsStackPane.getChildren().addAll(annotationsPane, stepsGridPane);
         mainVBox.getChildren().add(stepsStackPane);
+
+        HBox hBox = new HBox();
+        hBox.setId("hbox");
+        mainVBox.getChildren().add(hBox);
+        hBox.setAlignment(Pos.CENTER);
+        // a la fin car ordre importnat
+
+
 
         //creation des legs
         if (observable.getValue() != null) {
@@ -147,11 +169,64 @@ public record DetailUI(Node rootNode){
                     stepsGridPane.getChildren().addAll(arrTime, arrCircle, arrStation, arrPlatform);
 
                     currentRow += lineCount;
+
+                    lines.addConnection(depCircle,arrCircle);
+
+
                     
                 }
             }
 
+            Button mapButton = new Button("Carte");
+            mapButton.setOnAction(e -> {
+                //Map
+                String scheme = "https";
+                String authority = "umap.osm.ch";
+                String acces = "/fr/map";
+
+                String request = "data=" + JourneyGeoJsonConverter.toGeoJson(journey);
+                URI map = null;
+                try {
+                    map = new URI(scheme,authority,acces,request,null);
+                    System.out.println(JourneyGeoJsonConverter.toGeoJson(journey));
+                    System.out.println(map);
+                } catch (URISyntaxException ex) {
+                }
+                try {
+                    Desktop.getDesktop().browse(map);
+                } catch (IOException ex) {
+                }
+            });
+            hBox.getChildren().add(mapButton);
+
+            //Calandar
+            Button calendarButton = new Button("Calendrier");
+            calendarButton.setOnAction(e -> {
+                FileChooser fileChooser = new FileChooser();
+                fileChooser.setTitle("iCalendar");
+                fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("iCalander", "*.ics"));
+                String defaultFileName = "voyage_" + journey.legs().get(0).depTime().toLocalDate() + ".ics";
+                fileChooser.setInitialFileName(defaultFileName);
+
+                File selectedFile = fileChooser.showSaveDialog(null);//stack overflow pour eviter des bugs a d annulation
+                if (selectedFile != null) {
+                    try {
+                        String icalContent = JourneyIcalConverter.toIcalendar(journey);
+                        Files.writeString(selectedFile.toPath(), icalContent);
+
+                    } catch (IOException j) {
+                    }
+                }
+            });
+            hBox.getChildren().add(calendarButton);
+            hBox.setAlignment(Pos.CENTER);
+
+
+
+
         }
+
+
 
 
 
