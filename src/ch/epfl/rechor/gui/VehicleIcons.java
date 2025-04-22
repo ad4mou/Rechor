@@ -14,6 +14,7 @@ public final class VehicleIcons {
     private static final Map<Vehicle, Image> myMap = new EnumMap<>(Vehicle.class);
 
     private VehicleIcons() {}
+
     public static Image iconFor(Vehicle vehicle) {
         return myMap.computeIfAbsent(vehicle, v -> new Image(v.name() + ".png"));
     }
