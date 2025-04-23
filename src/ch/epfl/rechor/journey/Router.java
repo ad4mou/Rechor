@@ -32,9 +32,9 @@ public record Router(TimeTable TT) {
         Arrays.fill(walkTime, -1);
 
         int arrivingAt = transfers.arrivingAt(arrStationId);
-        System.out.println(PackedRange.length(arrivingAt));
+
         for (int i = startInclusive(arrivingAt); i < endExclusive(arrivingAt); i++) {
-            System.out.println(TT.stations().name(transfers.depStationId(i)));
+
             walkTime[transfers.depStationId(i)] = transfers.minutes(i);
         }
 
@@ -45,7 +45,7 @@ public record Router(TimeTable TT) {
 
         ParetoFront.Builder stationFront;
         ParetoFront.Builder triplFront;
-        System.out.println(size);
+
         for (int i = 0; i < size; i++) { //Pour chaque liaison l
 
 
@@ -111,6 +111,7 @@ public record Router(TimeTable TT) {
 
             }
         }
+
 
         return profile.build();
     }

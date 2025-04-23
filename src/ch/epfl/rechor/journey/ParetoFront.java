@@ -20,6 +20,7 @@ public final class ParetoFront {
     public static final ParetoFront EMPTY = new ParetoFront(new long[0]);
     private final long[] front;
 
+
     /**
      * Constructor of ParetoFront
      * @param front list of criteria

@@ -6,11 +6,13 @@ import ch.epfl.rechor.timetable.TimeTable;
 import ch.epfl.rechor.timetable.mapped.FileTimeTable;
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
+import java.io.*;
 import java.nio.file.Path;
 import java.sql.Time;
 import java.time.LocalDate;
 import java.time.Month;
+import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -24,7 +26,8 @@ class AdRouterTest {
         Router router = new Router(TT);
         Profile profile = router.profile(LocalDate.of(2025, 4, 1), stationId(TT.stations(), "Gruyères"));
         ParetoFront front = profile.forStation(stationId(TT.stations(), "Ecublens VD, EPFL"));
-        System.out.println(front.toString());
+        String f = front.toString();
+        assertTrue(f.contains("16h11, 17h59") && f.contains("16h36, 18h30") && f.contains("16h51, 18h53"));
     }
 
     public static int stationId(Stations stations, String name) {
@@ -34,6 +37,7 @@ class AdRouterTest {
         return -1;
     }
 
+    //Test donné par le prof
     @Test
     void testGlobal() throws IOException {
         long tStart = System.nanoTime();
@@ -49,10 +53,67 @@ class AdRouterTest {
         Journey journey = JourneyExtractor
                 .journeys(profile, depStationId)
                 .get(32);
-        System.out.println(JourneyIcalConverter.toIcalendar(journey));
 
         double elapsed = (System.nanoTime() - tStart) * 1e-9;
-        System.out.printf("Temps écoulé : %.3f s%n", elapsed);
+
+        assertTrue(elapsed < 2.5);
+
+        //System.out.printf("Temps écoulé : %.3f s%n", elapsed);
+        assertEquals( "BEGIN:VCALENDAR\n" +
+                "VERSION:2.0\n" +
+                "PRODID:ReCHor\n" +
+                "BEGIN:VEVENT\n" +
+                "SUMMARY:Ecublens VD, EPFL → Gruyères\n" +
+                "DESCRIPTION:16h13 Ecublens VD, EPFL → Renens VD, gare (arr. 16h19)\\ntrajet \n" +
+                " à pied (3 min)\\n16h26 Renens VD (voie 4) → Lausanne (arr. 16h33 voie 5)\\nc\n" +
+                " hangement (5 min)\\n16h40 Lausanne (voie 1) → Romont FR (arr. 17h13 voie 2)\n" +
+                " \\nchangement (3 min)\\n17h22 Romont FR (voie 1) → Bulle (arr. 17h41 voie 2)\n" +
+                " \\nchangement (3 min)\\n17h50 Bulle (voie 4) → Gruyères (arr. 17h57 voie 2)\n" +
+                "END:VEVENT\n" +
+                "END:VCALENDAR", splitString(journey));
+
+
+    }
+
+    @Test
+    void comparingProfile() throws IOException {
+        TimeTable TT = new CachedTimeTable(FileTimeTable.in(Path.of("timetable-12")));
+        Router router = new Router(TT);
+        Profile p = router.profile(LocalDate.of(2025, 3, 18), stationId(TT.stations(), "Gruyères"));
+
+        try(Writer o = new FileWriter("testProfile");){
+            for (int i = 0; i < TT.stations().size(); i++) {
+                ParetoFront front = p.forStation(i);
+
+                front.forEach( l -> {
+                    try {
+                        o.write(Long.toHexString(l));
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
+                });
+                o.write("/n");
+            }
+        }
+        catch (IOException e){
+            System.out.print("Error");
+        }
+
+
+
+
+
+
+    }
+
+
+
+    String splitString(Journey journey){
+        List<String> actual = new ArrayList<>(List.of(JourneyIcalConverter.toIcalendar(journey).split("\\r\\n")));
+        //remove the DTSTAMP and UID AND Dates to test only the journey computed by the CSA Algorithm
+        actual.remove(7); actual.remove(6);
+        actual.remove(5); actual.remove(4);
+        return String.join("\n", actual);
     }
 
 }
