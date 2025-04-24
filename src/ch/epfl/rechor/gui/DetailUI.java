@@ -197,6 +197,7 @@ public record DetailUI(Node rootNode){
                 } catch (IOException ex) {
                 }
             });
+            mapButton.setAlignment(Pos.CENTER_LEFT);
             hBox.getChildren().add(mapButton);
 
             //Calandar
@@ -218,6 +219,7 @@ public record DetailUI(Node rootNode){
                     }
                 }
             });
+            calendarButton.setAlignment(Pos.CENTER_RIGHT);
             hBox.getChildren().add(calendarButton);
             hBox.setAlignment(Pos.CENTER);
 
