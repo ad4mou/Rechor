@@ -75,7 +75,7 @@ class AdJsonTest {
                                 "[7.15105,46.80315]]", array2.toString());
 
     }
-    
+
 
 
 }

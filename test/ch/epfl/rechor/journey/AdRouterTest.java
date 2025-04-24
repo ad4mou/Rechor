@@ -105,6 +105,9 @@ class AdRouterTest {
         Router router = new Router(TT);
         Profile p = router.profile(LocalDate.of(2025, 3, 18), stationId(TT.stations(), "Gruyères"));
 
+        ParetoFront f = p.forStation(0);
+        System.out.println(f.toString());
+        System.out.println();
         try(Writer o = new FileWriter("testProfile");){
             for (int i = 0; i < TT.stations().size(); i++) {
                 ParetoFront front = p.forStation(i);
