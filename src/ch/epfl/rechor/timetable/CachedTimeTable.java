@@ -1,23 +1,29 @@
 package ch.epfl.rechor.timetable;
 
+import java.time.LocalDate;
 
 /*
  *	@author:      Adam Damou (391907)
  *  @author: Sacha Barnave-Gaffney (391280)
  */
 
-import java.time.LocalDate;
 
+
+/**
+ * Represents a timetable that caches data to avoid redundant loading
+ */
 public final class CachedTimeTable implements TimeTable{
-    private final TimeTable horaire;
+    private final TimeTable underlyingTimeTable;
     private Connections connections;
     private Trips trips;
     private LocalDate date;
 
-
-    public CachedTimeTable(TimeTable horaire){
-        this.horaire=horaire;
-
+    /**
+     * Constructor of a CachedTimeTable
+     * @param underlyingTimeTable the underlying timetable to cache data from
+     */
+    public CachedTimeTable(TimeTable underlyingTimeTable){
+        this.underlyingTimeTable=underlyingTimeTable;
     }
 
     /**
@@ -25,7 +31,7 @@ public final class CachedTimeTable implements TimeTable{
      */
     @Override
     public Stations stations() {
-        return horaire.stations();
+        return underlyingTimeTable.stations();
     }
 
     /**
@@ -33,7 +39,7 @@ public final class CachedTimeTable implements TimeTable{
      */
     @Override
     public StationAliases stationAliases() {
-        return horaire.stationAliases();
+        return underlyingTimeTable.stationAliases();
     }
 
     /**
@@ -41,7 +47,7 @@ public final class CachedTimeTable implements TimeTable{
      */
     @Override
     public Platforms platforms() {
-        return horaire.platforms();
+        return underlyingTimeTable.platforms();
     }
 
     /**
@@ -50,7 +56,7 @@ public final class CachedTimeTable implements TimeTable{
      */
     @Override
     public boolean isStationId(int stopId) {
-        return horaire.isStationId(stopId);
+        return underlyingTimeTable.isStationId(stopId);
     }
 
     /**
@@ -58,7 +64,7 @@ public final class CachedTimeTable implements TimeTable{
      */
     @Override
     public Routes routes() {
-        return horaire.routes();
+        return underlyingTimeTable.routes();
     }
 
     /**
@@ -66,7 +72,7 @@ public final class CachedTimeTable implements TimeTable{
      */
     @Override
     public Transfers transfers() {
-        return horaire.transfers();
+        return underlyingTimeTable.transfers();
     }
 
     /**
@@ -77,13 +83,13 @@ public final class CachedTimeTable implements TimeTable{
     public Trips tripsFor(LocalDate d) {
         if (trips == null) {
             date = d;
-            trips = horaire.tripsFor(date);
+            trips = underlyingTimeTable.tripsFor(date);
             return trips;
         }else if (date.equals(d)) {
             return trips;
         }else {
             date = d;
-            trips= horaire.tripsFor(date);
+            trips= underlyingTimeTable.tripsFor(date);
             return trips;
         }
     }
@@ -96,7 +102,7 @@ public final class CachedTimeTable implements TimeTable{
     public Connections connectionsFor(LocalDate d) {
         if (connections == null) {
             this.date= d;
-            connections= horaire.connectionsFor(date);
+            connections= underlyingTimeTable.connectionsFor(date);
             return connections;
         }
         else if (date.equals(d)) {
@@ -105,7 +111,7 @@ public final class CachedTimeTable implements TimeTable{
 
         else {
             date = d;
-            connections = horaire.connectionsFor(date);
+            connections = underlyingTimeTable.connectionsFor(date);
             return connections;
         }
     }

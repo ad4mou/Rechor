@@ -71,9 +71,33 @@ class AdRouterTest {
                 " \\nchangement (3 min)\\n17h50 Bulle (voie 4) → Gruyères (arr. 17h57 voie 2)\n" +
                 "END:VEVENT\n" +
                 "END:VCALENDAR", splitString(journey));
+    }
+
+
+    //Trajet CFF Chavannes Concorde à Ouchy
+    @Test
+    void comparingToCFF() throws IOException{
+        TimeTable TT = new CachedTimeTable(FileTimeTable.in(Path.of("timetable-17")));
+        Router router = new Router(TT);
+        int concorde = stationId(TT.stations(), "Chavannes-R., Concorde");
+        int ouchy = stationId(TT.stations(), "Lausanne, Ouchy-Olympique");
+
+        Profile p = router.profile(LocalDate.of(2025, 4, 24), ouchy);
+
+        List<Journey> j = JourneyExtractor.journeys(p, concorde);
+
+        j.forEach(i -> System.out.println(JourneyIcalConverter.toIcalendar(i)));
+
+        //Some trips are identical to those of CFF, others are very different. Weird.
+
+
+
 
 
     }
+
+
+
 
     @Test
     void comparingProfile() throws IOException {
@@ -88,11 +112,12 @@ class AdRouterTest {
                 front.forEach( l -> {
                     try {
                         o.write(Long.toHexString(l));
+                        o.write(",");
                     } catch (IOException e) {
                         throw new RuntimeException(e);
                     }
                 });
-                o.write("/n");
+                o.write("\n");
             }
         }
         catch (IOException e){
