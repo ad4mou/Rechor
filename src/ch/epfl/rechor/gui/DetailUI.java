@@ -6,6 +6,7 @@ import ch.epfl.rechor.journey.JourneyGeoJsonConverter;
 import ch.epfl.rechor.journey.JourneyIcalConverter;
 import javafx.beans.value.ObservableValue;
 import javafx.geometry.Pos;
+import javafx.geometry.VPos;
 import javafx.scene.Node;
 import javafx.scene.control.Accordion;
 import javafx.scene.control.Button;
@@ -34,10 +35,13 @@ public record DetailUI(Node rootNode) {
     public static DetailUI create(ObservableValue<Journey> observable) {
         //Cree la base le truuc en haut de la pyramide
         ScrollPane scrollPane = new ScrollPane();
+        scrollPane.setId("detail");
         scrollPane.getStylesheets().add("detail.css");
 
         StackPane stackPane = new StackPane();
+        scrollPane.setContent(stackPane);
         VBox mainVBox = new VBox();
+        stackPane.getChildren().add(mainVBox);
 
 
         // if there is no journey
@@ -48,24 +52,30 @@ public record DetailUI(Node rootNode) {
         mainVBox.getChildren().add(noJourneyVBox);
 
 
+
         // StackPane for anntoations and legs
         StackPane stepsStackPane = new StackPane();
-        stepsStackPane.setId("annotations");
+        Pane stepsPane = new Pane();
+        stepsPane.setId("annotations");
+        stepsStackPane.getChildren().add(stepsPane);
         GridPaneUpdate lines = new GridPaneUpdate();//es cerels
         lines.setId("lines");
-        stepsStackPane.getChildren().addAll(lines);
+        stepsPane.getChildren().addAll(lines);
         lines.setMouseTransparent(true); //reponse stacjoverflow pour eviter bug
         Pane annotationsPane = new Pane();
         annotationsPane.setId("annotations");
-        GridPane stepsGridPane = new GridPane();
+        GridPaneUpdate stepsGridPane = new GridPaneUpdate();
         stepsGridPane.setId("legs");
-        stepsStackPane.getChildren().addAll(annotationsPane, stepsGridPane);
+        stepsPane.getChildren().addAll(annotationsPane, stepsGridPane);
         mainVBox.getChildren().add(stepsStackPane);
 
         HBox hBox = new HBox();
-        hBox.setId("hbox");
+        hBox.setId("buttons");
         mainVBox.getChildren().add(hBox);
+        mainVBox.setAlignment(Pos.CENTER);
         hBox.setAlignment(Pos.CENTER);
+
+
         // a la fin car ordre importnat
 
 
@@ -79,9 +89,9 @@ public record DetailUI(Node rootNode) {
                     case Journey.Leg.Foot foot -> {
                         // etape a pied  une seul ligne
                         Text text = new Text(FormatterFr.formatLeg((Journey.Leg.Foot) foot));
-                        GridPane.setColumnIndex(text, 2);
-                        GridPane.setRowIndex(text, currentRow);
-                        GridPane.setColumnSpan(text, 2);
+                        GridPaneUpdate.setColumnIndex(text, 2);
+                        GridPaneUpdate.setRowIndex(text, currentRow);
+                        GridPaneUpdate.setColumnSpan(text, 2);
                         stepsGridPane.getChildren().add(text);
 
                         currentRow += 1;
@@ -100,10 +110,10 @@ public record DetailUI(Node rootNode) {
                         }
 
 
-                        GridPane.setConstraints(depTime, 0, currentRow);
-                        GridPane.setConstraints(depCircle, 1, currentRow);
-                        GridPane.setConstraints(depStation, 2, currentRow);
-                        GridPane.setConstraints(depPlatform, 3, currentRow);
+                        GridPaneUpdate.setConstraints(depTime, 0, currentRow);
+                        GridPaneUpdate.setConstraints(depCircle, 1, currentRow);
+                        GridPaneUpdate.setConstraints(depStation, 2, currentRow);
+                        GridPaneUpdate.setConstraints(depPlatform, 3, currentRow);
 
                         stepsGridPane.getChildren().addAll(depTime, depCircle, depStation, depPlatform);
 
@@ -113,9 +123,12 @@ public record DetailUI(Node rootNode) {
 
                         Text destination = new Text(FormatterFr.formatRouteDestination(transport));
 
-                        GridPane.setConstraints(vehicleIcon, 0, currentRow + 1);
-                        GridPane.setConstraints(destination, 2, currentRow + 1);
-                        GridPane.setColumnSpan(destination, 2);
+                        GridPaneUpdate.setConstraints(vehicleIcon, 0, currentRow + 1);
+                        GridPaneUpdate.setConstraints(destination, 2, currentRow + 1);
+                        GridPaneUpdate.setColumnSpan(destination, 2);
+
+                        GridPaneUpdate.setValignment(vehicleIcon, VPos.CENTER);
+
 
                         stepsGridPane.getChildren().addAll(vehicleIcon, destination);
 
@@ -123,7 +136,7 @@ public record DetailUI(Node rootNode) {
 
                         //  arr int
                         if (!transport.intermediateStops().isEmpty()) {
-                            GridPane grid = new GridPane();
+                            GridPaneUpdate grid = new GridPaneUpdate();
 
                             int row = 0;
                             for (Journey.Leg.IntermediateStop stop : transport.intermediateStops()) {
@@ -131,28 +144,34 @@ public record DetailUI(Node rootNode) {
                                 Text departureTime = new Text(FormatterFr.formatTime(stop.depTime()));
                                 Text stationName = new Text(stop.stop().name());
 
-                                GridPane.setConstraints(arrivalTime, 0, row);
-                                GridPane.setConstraints(departureTime, 1, row);
-                                GridPane.setConstraints(stationName, 2, row);
+                                GridPaneUpdate.setConstraints(arrivalTime, 0, row);
+                                GridPaneUpdate.setConstraints(departureTime, 1, row);
+                                GridPaneUpdate.setConstraints(stationName, 2, row);
 
                                 grid.getChildren().addAll(arrivalTime, departureTime, stationName);
 
                                 row++;
+
+
                             }
                             TitledPane accordion = new TitledPane(
                                     transport.intermediateStops().size() + " arrêt(s), " + FormatterFr.formatDuration(transport.duration()),
                                     grid);
                             Accordion accordion2 = new Accordion(accordion);
-                            GridPane.setConstraints(accordion2, 2, currentRow + 2);
-                            GridPane.setColumnSpan(accordion2, 2);
+                            GridPaneUpdate.setConstraints(accordion2, 2, currentRow + 2);
+                            GridPaneUpdate.setColumnSpan(accordion2, 2);
+
 
                             stepsGridPane.getChildren().add(accordion2);
-                            GridPane.setConstraints(grid, 2, currentRow + 2);
-                            GridPane.setColumnSpan(grid, 2);
+                            GridPaneUpdate.setConstraints(grid, 2, currentRow + 2);
+                            GridPaneUpdate.setColumnSpan(grid, 2);
                             grid.getStyleClass().add("intermediate-stops");
                             stepsGridPane.getChildren().add(grid);
 
                             lineCount = 4;
+                            grid.setVgap(0);  // No vertical gap between rows
+                            grid.setHgap(0);  // No horizontal gap between columns
+
                         }
 
                         // arrive
@@ -164,16 +183,19 @@ public record DetailUI(Node rootNode) {
                             arrPlatform = new Text(transport.arrStop().platformName());
                         } else arrPlatform = new Text("voie " + transport.arrStop().platformName());
 
-                        GridPane.setConstraints(arrTime, 0, currentRow + lineCount - 1);
-                        GridPane.setConstraints(arrCircle, 1, currentRow + lineCount - 1);
-                        GridPane.setConstraints(arrStation, 2, currentRow + lineCount - 1);
-                        GridPane.setConstraints(arrPlatform, 3, currentRow + lineCount - 1);
+                        GridPaneUpdate.setConstraints(arrTime, 0, currentRow + lineCount - 1);
+                        GridPaneUpdate.setConstraints(arrCircle, 1, currentRow + lineCount - 1);
+                        GridPaneUpdate.setConstraints(arrStation, 2, currentRow + lineCount - 1);
+                        GridPaneUpdate.setConstraints(arrPlatform, 3, currentRow + lineCount - 1);
 
                         stepsGridPane.getChildren().addAll(arrTime, arrCircle, arrStation, arrPlatform);
 
                         currentRow += lineCount;
 
                         lines.addConnection(depCircle, arrCircle);
+
+
+
 
 
                     }
@@ -201,7 +223,6 @@ public record DetailUI(Node rootNode) {
                 } catch (IOException ex) {
                 }
             });
-            mapButton.setAlignment(Pos.CENTER_LEFT);
             hBox.getChildren().add(mapButton);
 
             //Calandar
@@ -223,9 +244,7 @@ public record DetailUI(Node rootNode) {
                     }
                 }
             });
-            calendarButton.setAlignment(Pos.CENTER_RIGHT);
             hBox.getChildren().add(calendarButton);
-            hBox.setAlignment(Pos.CENTER);
 
 
         }
@@ -236,7 +255,6 @@ public record DetailUI(Node rootNode) {
         noJourneyVBox.setVisible(!hasJourney);
         stepsStackPane.setVisible(hasJourney);
         //ajout final
-        stackPane.getChildren().add(mainVBox);
         scrollPane.setContent(stackPane);
 
         return new DetailUI(scrollPane);

@@ -1,5 +1,6 @@
 package ch.epfl.rechor.gui;
 
+import javafx.geometry.Point2D;
 import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
@@ -30,12 +31,14 @@ public final class GridPaneUpdate extends GridPane {
             Circle startCircle = connection.getKey();
             Circle endCircle = connection.getValue();
 
-            double startX = startCircle.getBoundsInParent().getMinX() + startCircle.getRadius();
-            double startY = startCircle.getBoundsInParent().getMinY()+startCircle.getRadius();
-            double endX = endCircle.getBoundsInParent().getMinX()+endCircle.getRadius();
-            double endY = endCircle.getBoundsInParent().getMinY() + endCircle.getRadius();
 
-            Line line = new Line(startX, startY, endX, endY);
+            Point2D start = startCircle.localToParent(startCircle.getCenterX(), startCircle.getCenterY());
+            Point2D end = endCircle.localToParent(endCircle.getCenterX(), endCircle.getCenterY());
+            //J ai lu sur stack overflow sur une question similaire line et circle. Le fiat de
+            // passe par les coordonne int ne marche pas dcp j ai du changer
+            Line line = new Line(start.getX(), start.getY(), end.getX(), end.getY());
+
+
             line.setStroke(Color.RED);
             line.setStrokeWidth(2);
 

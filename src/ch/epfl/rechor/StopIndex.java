@@ -27,8 +27,7 @@ public final class StopIndex {
         List<String> matchings;
 
         List<String> subqueries = Arrays.asList(query.split(" "));
-        System.out.println("Subqueries regex:");
-        subqueries.forEach(System.out::println);
+
         boolean containsUppercase = query.chars().anyMatch(Character::isUpperCase);
         int flags = Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE;
         Pattern RE = containsUppercase ? Pattern.compile("[aceiou]") : Pattern.compile("[aceiou]", flags);
@@ -48,15 +47,13 @@ public final class StopIndex {
                 .toList();
 
         List<Pattern> patterns = subqueries.stream().map(p -> Pattern.compile(p, flags)).toList();
-        System.out.println("Compiled patterns:");
-        patterns.forEach(p -> System.out.println("  - " + p.pattern()));
+
 
         matchings = Stream.concat(stops.stream(), aliases.keySet().stream())
                 .filter(s -> patterns.stream().allMatch(p -> p.matcher(s).find()))
                 .toList();
 
-        System.out.println("Matchings:");
-        matchings.forEach(System.out::println);
+
 
         Map<String, Integer> scores = new HashMap<>();
 
