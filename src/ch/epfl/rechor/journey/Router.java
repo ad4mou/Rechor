@@ -107,12 +107,8 @@ public record Router(TimeTable TT) {
                     if (depcFront != null) depcFront.add(newValue);
                     else profile.setForStation(depc, new ParetoFront.Builder().add(newValue));
                 });
-
-
             }
         }
-
-
         return profile.build();
     }
 

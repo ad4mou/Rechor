@@ -30,12 +30,7 @@ class AdRouterTest {
         assertTrue(f.contains("16h11, 17h59") && f.contains("16h36, 18h30") && f.contains("16h51, 18h53"));
     }
 
-    public static int stationId(Stations stations, String name) {
-        for (int i = 0; i < stations.size(); i++) {
-            if (stations.name(i).equals(name)) return i;
-        }
-        return -1;
-    }
+
 
     //Test donné par le prof
     @Test
@@ -89,14 +84,7 @@ class AdRouterTest {
         j.forEach(i -> System.out.println(JourneyIcalConverter.toIcalendar(i)));
 
         //Some trips are identical to those of CFF, others are very different. Weird.
-
-
-
-
-
     }
-
-
 
 
     @Test
@@ -127,14 +115,13 @@ class AdRouterTest {
             System.out.print("Error");
         }
 
-
-
-
-
-
     }
-
-
+    public static int stationId(Stations stations, String name) {
+        for (int i = 0; i < stations.size(); i++) {
+            if (stations.name(i).equals(name)) return i;
+        }
+        return -1;
+    }
 
     String splitString(Journey journey){
         List<String> actual = new ArrayList<>(List.of(JourneyIcalConverter.toIcalendar(journey).split("\\r\\n")));

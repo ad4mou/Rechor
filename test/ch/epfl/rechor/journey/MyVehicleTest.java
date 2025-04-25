@@ -1,5 +1,7 @@
 package ch.epfl.rechor.journey;
 
+import ch.epfl.rechor.gui.VehicleIcons;
+import javafx.scene.image.Image;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -22,4 +24,5 @@ class MyVehicleTest {
         var actualList = ALL;
         assertEquals(expectedList, actualList);
     }
+
 }
