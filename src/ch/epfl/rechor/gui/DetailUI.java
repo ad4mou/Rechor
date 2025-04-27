@@ -109,7 +109,6 @@ public record DetailUI(Node rootNode) {
                             depPlatform.setStyle("-fx-font-weight: bold;");
                         }
 
-
                         GridPaneUpdate.setConstraints(depTime, 0, currentRow);
                         GridPaneUpdate.setConstraints(depCircle, 1, currentRow);
                         GridPaneUpdate.setConstraints(depStation, 2, currentRow);

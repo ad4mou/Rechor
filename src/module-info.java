@@ -10,4 +10,5 @@ module ReCHor {
     exports ch.epfl.rechor.timetable.mapped;
     exports ch.epfl.gui_debug;
 
+
 }
