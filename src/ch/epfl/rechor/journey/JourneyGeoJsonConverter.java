@@ -30,8 +30,8 @@ public class JourneyGeoJsonConverter {
 
         Map<Json, String> map = new HashMap<>();
         Json type = new Json.JString("type");
-        map.put(type, "\"LineString\"");// ca marceh pas car pas bon ordre mais surout il faut
-        // les guillmet ocmme dans l exemple
+        Json line = new Json.JString("LineString");
+        map.put(type, line.toString());
 
         Json coords = new Json.JString("coordinates");
         map.put(coords, array.toString());

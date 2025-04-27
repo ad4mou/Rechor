@@ -172,7 +172,7 @@ public final class ParetoFront {
             long temp = packedTuple | 0xFFFFFFFL;
 
             // Search for the insert position of the Tuple
-            while ((i < actualSize) && (builder[i] <= temp)) {
+            while (i < actualSize && builder[i] <= temp) {
                 if (dominatesOrIsEqual(builder[i], packedTuple)) return this;
                 i++;
             }

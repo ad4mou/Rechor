@@ -1,6 +1,7 @@
 # Default ignored files
 /.idea/
 /.idea/workspace.xml
+/out/
 /timetable/
 /timetable-12/
 /timetable-13/
