@@ -51,7 +51,6 @@ public record Router(TimeTable TT) {
 
             f.clear();//frontière f vide
             arrl = TT.stationId(connections.arrStopId(i)); //arrl
-//            int payload = Bits32_24_8.pack(i,connections.tripPos()-connections.tripPos(i)+1);
             int arrmins = connections.arrMins(i);
             //Option 1
             if (walkTime[arrl] != -1) { //s'il existe un changement

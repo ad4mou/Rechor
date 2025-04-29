@@ -14,6 +14,7 @@ import java.util.List;
  *	@author:      Adam Damou (391907)
  *  @author: Sacha Barnave-Gaffney (391280)
  */
+
 public final class GridPaneUpdate extends GridPane {
     private final List<Pair<Circle, Circle>> connections = new ArrayList<>();
 
@@ -31,13 +32,10 @@ public final class GridPaneUpdate extends GridPane {
             Circle startCircle = connection.getKey();
             Circle endCircle = connection.getValue();
 
-
             Point2D start = startCircle.localToParent(startCircle.getCenterX(), startCircle.getCenterY());
             Point2D end = endCircle.localToParent(endCircle.getCenterX(), endCircle.getCenterY());
-            //J ai lu sur stack overflow sur une question similaire line et circle. Le fiat de
-            // passe par les coordonne int ne marche pas dcp j ai du changer
-            Line line = new Line(start.getX(), start.getY(), end.getX(), end.getY());
 
+            Line line = new Line(start.getX(), start.getY(), end.getX(), end.getY());
 
             line.setStroke(Color.RED);
             line.setStrokeWidth(2);

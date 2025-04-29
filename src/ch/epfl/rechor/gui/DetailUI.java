@@ -4,6 +4,7 @@ import ch.epfl.rechor.FormatterFr;
 import ch.epfl.rechor.journey.Journey;
 import ch.epfl.rechor.journey.JourneyGeoJsonConverter;
 import ch.epfl.rechor.journey.JourneyIcalConverter;
+import ch.epfl.rechor.journey.Stop;
 import javafx.beans.value.ObservableValue;
 import javafx.geometry.Pos;
 import javafx.geometry.VPos;
@@ -24,6 +25,7 @@ import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.nio.file.Files;
+import java.util.List;
 
 /*
  *	@author:      Adam Damou (391907)
@@ -33,89 +35,99 @@ import java.nio.file.Files;
 
 public record DetailUI(Node rootNode) {
     public static DetailUI create(ObservableValue<Journey> observable) {
-        //Cree la base le truuc en haut de la pyramide
+
         ScrollPane scrollPane = new ScrollPane();
         scrollPane.setId("detail");
         scrollPane.getStylesheets().add("detail.css");
 
         StackPane stackPane = new StackPane();
         scrollPane.setContent(stackPane);
+
         VBox mainVBox = new VBox();
-        stackPane.getChildren().add(mainVBox);
+        add(stackPane, mainVBox);
 
 
         // if there is no journey
         VBox noJourneyVBox = new VBox();
         noJourneyVBox.setId("no-journey");
+
         Text noJourneyText = new Text("Aucun voyage");
-        noJourneyVBox.getChildren().add(noJourneyText);
-        mainVBox.getChildren().add(noJourneyVBox);
+        add(noJourneyVBox, noJourneyText);
+        add(mainVBox, noJourneyVBox);
 
 
 
-        // StackPane for anntoations and legs
+        // StackPane for annotations and legs
         StackPane stepsStackPane = new StackPane();
         Pane stepsPane = new Pane();
         stepsPane.setId("annotations");
-        stepsStackPane.getChildren().add(stepsPane);
-        GridPaneUpdate lines = new GridPaneUpdate();//es cerels
+        add(stepsStackPane, stepsPane);
+
+        GridPaneUpdate lines = new GridPaneUpdate();
         lines.setId("lines");
-        stepsPane.getChildren().addAll(lines);
-        lines.setMouseTransparent(true); //reponse stacjoverflow pour eviter bug
+        add(stepsPane, lines);
+        lines.setMouseTransparent(true);
+
         Pane annotationsPane = new Pane();
         annotationsPane.setId("annotations");
+
         GridPaneUpdate stepsGridPane = new GridPaneUpdate();
         stepsGridPane.setId("legs");
-        stepsPane.getChildren().addAll(annotationsPane, stepsGridPane);
-        mainVBox.getChildren().add(stepsStackPane);
+
+        addAll(stepsPane, annotationsPane, stepsGridPane);
+        add(mainVBox, stepsStackPane);
 
         HBox hBox = new HBox();
         hBox.setId("buttons");
-        mainVBox.getChildren().add(hBox);
+        add(mainVBox, hBox);
+
         mainVBox.setAlignment(Pos.CENTER);
         hBox.setAlignment(Pos.CENTER);
 
-
-        // a la fin car ordre importnat
-
+        boolean hasJourney = (observable.getValue() != null);
 
         //creation des legs
-        if (observable.getValue() != null) {
+        if (hasJourney) {
             Journey journey = observable.getValue();
             int currentRow = 0;
 
             for (Journey.Leg leg : journey.legs()) {
                 switch (leg) {
                     case Journey.Leg.Foot foot -> {
-                        // etape a pied  une seul ligne
-                        Text text = new Text(FormatterFr.formatLeg((Journey.Leg.Foot) foot));
+                        Text text = new Text(FormatterFr.formatLeg(foot));
                         GridPaneUpdate.setColumnIndex(text, 2);
                         GridPaneUpdate.setRowIndex(text, currentRow);
                         GridPaneUpdate.setColumnSpan(text, 2);
-                        stepsGridPane.getChildren().add(text);
+                        add(stepsGridPane, text);
 
                         currentRow += 1;
                     }
+
                     case Journey.Leg.Transport transport -> {
-                        //cas pou transport
+
+                        //Line 1
                         Text depTime = new Text(FormatterFr.formatTime(transport.depTime()));
                         depTime.getStyleClass().add("departure");
+                        GridPaneUpdate.setConstraints(depTime, 0, currentRow);
+
                         Circle depCircle = new Circle(3);
-                        Text depStation = new Text(transport.depStop().name());
-                        Text depPlatform = new Text(transport.depStop().platformName());
-                        if (!transport.depStop().platformName().isEmpty()) {
-                            depPlatform = new Text("voie " + transport.depStop().platformName());
-                            // mettre en gras donc texte style methode donnne sur stacjoverfloz
+                        GridPaneUpdate.setConstraints(depCircle, 1, currentRow);
+
+                        Stop stop = transport.depStop();
+                        Text depStation = new Text(stop.name());
+                        GridPaneUpdate.setConstraints(depStation, 2, currentRow);
+
+                        String platform = stop.platformName();
+                        Text depPlatform;
+                        if (platform.isEmpty()) depPlatform = new Text(platform);
+                        else {
+                            depPlatform = new Text("voie " + platform);
                             depPlatform.setStyle("-fx-font-weight: bold;");
                         }
-
-                        GridPaneUpdate.setConstraints(depTime, 0, currentRow);
-                        GridPaneUpdate.setConstraints(depCircle, 1, currentRow);
-                        GridPaneUpdate.setConstraints(depStation, 2, currentRow);
                         GridPaneUpdate.setConstraints(depPlatform, 3, currentRow);
+                        addAll(stepsGridPane, depTime, depCircle, depStation, depPlatform);
 
-                        stepsGridPane.getChildren().addAll(depTime, depCircle, depStation, depPlatform);
-
+                        //Line 2
                         ImageView vehicleIcon = new ImageView(VehicleIcons.iconFor(transport.vehicle()));
                         vehicleIcon.setFitWidth(31);
                         vehicleIcon.setFitHeight(31);
@@ -129,43 +141,42 @@ public record DetailUI(Node rootNode) {
                         GridPaneUpdate.setValignment(vehicleIcon, VPos.CENTER);
 
 
-                        stepsGridPane.getChildren().addAll(vehicleIcon, destination);
+                        addAll(stepsGridPane, vehicleIcon, destination);
 
                         int lineCount = 3;
 
-                        //  arr int
-                        if (!transport.intermediateStops().isEmpty()) {
+                        //  intermediate stops
+                        List<Journey.Leg.IntermediateStop> intStops = transport.intermediateStops();
+                        if (!intStops.isEmpty()) {
                             GridPaneUpdate grid = new GridPaneUpdate();
+                            for (int i = 0; i < intStops.size(); i++) {
 
-                            int row = 0;
-                            for (Journey.Leg.IntermediateStop stop : transport.intermediateStops()) {
-                                Text arrivalTime = new Text(FormatterFr.formatTime(stop.arrTime()));
-                                Text departureTime = new Text(FormatterFr.formatTime(stop.depTime()));
-                                Text stationName = new Text(stop.stop().name());
 
-                                GridPaneUpdate.setConstraints(arrivalTime, 0, row);
-                                GridPaneUpdate.setConstraints(departureTime, 1, row);
-                                GridPaneUpdate.setConstraints(stationName, 2, row);
+                                Journey.Leg.IntermediateStop intStop = intStops.get(i);
+                                Text arrivalTime = new Text(FormatterFr.formatTime(intStop.arrTime()));
+                                Text departureTime = new Text(FormatterFr.formatTime(intStop.depTime()));
+                                Text stationName = new Text(intStop.stop().name());
 
-                                grid.getChildren().addAll(arrivalTime, departureTime, stationName);
+                                GridPaneUpdate.setConstraints(arrivalTime, 0, i);
+                                GridPaneUpdate.setConstraints(departureTime, 1, i);
+                                GridPaneUpdate.setConstraints(stationName, 2, i);
 
-                                row++;
+                                addAll(grid, arrivalTime, departureTime, stationName);
 
 
                             }
-                            TitledPane accordion = new TitledPane(
-                                    transport.intermediateStops().size() + " arrêt(s), " + FormatterFr.formatDuration(transport.duration()),
-                                    grid);
-                            Accordion accordion2 = new Accordion(accordion);
-                            GridPaneUpdate.setConstraints(accordion2, 2, currentRow + 2);
-                            GridPaneUpdate.setColumnSpan(accordion2, 2);
+                            TitledPane a = new TitledPane(
+                                    intStops.size() + " arrêt(s), " + FormatterFr
+                                            .formatDuration(transport.duration()), grid);
+                            Accordion accordion = new Accordion(a);
+                            GridPaneUpdate.setConstraints(accordion, 2, currentRow + 2);
+                            GridPaneUpdate.setColumnSpan(accordion, 2);
 
-
-                            stepsGridPane.getChildren().add(accordion2);
+                            add(stepsGridPane, accordion);
                             GridPaneUpdate.setConstraints(grid, 2, currentRow + 2);
                             GridPaneUpdate.setColumnSpan(grid, 2);
                             grid.getStyleClass().add("intermediate-stops");
-                            stepsGridPane.getChildren().add(grid);
+                            add(stepsGridPane, grid);
 
                             lineCount = 4;
                             grid.setVgap(0);  // No vertical gap between rows
@@ -173,90 +184,94 @@ public record DetailUI(Node rootNode) {
 
                         }
 
-                        // arrive
+                        // arrival
                         Text arrTime = new Text(FormatterFr.formatTime(transport.arrTime()));
                         Circle arrCircle = new Circle(3);
-                        Text arrStation = new Text(transport.arrStop().name());
+                        Stop arrStop = transport.arrStop();
+                        Text arrStation = new Text(arrStop.name());
                         Text arrPlatform;
-                        if (transport.arrStop().platformName().isEmpty()) {
-                            arrPlatform = new Text(transport.arrStop().platformName());
-                        } else arrPlatform = new Text("voie " + transport.arrStop().platformName());
+                        String ap = arrStop.platformName();
+                        if (ap.isEmpty()) arrPlatform = new Text(ap);
+                        else arrPlatform = new Text("voie " + ap);
 
                         GridPaneUpdate.setConstraints(arrTime, 0, currentRow + lineCount - 1);
                         GridPaneUpdate.setConstraints(arrCircle, 1, currentRow + lineCount - 1);
                         GridPaneUpdate.setConstraints(arrStation, 2, currentRow + lineCount - 1);
                         GridPaneUpdate.setConstraints(arrPlatform, 3, currentRow + lineCount - 1);
 
-                        stepsGridPane.getChildren().addAll(arrTime, arrCircle, arrStation, arrPlatform);
+                        addAll(stepsGridPane, arrTime, arrCircle, arrStation, arrPlatform);
 
                         currentRow += lineCount;
 
                         lines.addConnection(depCircle, arrCircle);
-
-
-
-
-
                     }
                 }
-
             }
 
-            Button mapButton = new Button("Carte");
-            mapButton.setOnAction(e -> {
-                //Map
-                String scheme = "https";
-                String authority = "umap.osm.ch";
-                String acces = "/fr/map";
-
-                String request = "data=" + JourneyGeoJsonConverter.toGeoJson(journey);
-                URI map = null;
-                try {
-                    map = new URI(scheme, authority, acces, request, null);
-                    System.out.println(JourneyGeoJsonConverter.toGeoJson(journey));
-                    System.out.println(map);
-                } catch (URISyntaxException ex) {
-                }
-                try {
-                    Desktop.getDesktop().browse(map);
-                } catch (IOException ex) {
-                }
-            });
-            hBox.getChildren().add(mapButton);
-
-            //Calandar
-            Button calendarButton = new Button("Calendrier");
-            calendarButton.setOnAction(e -> {
-                FileChooser fileChooser = new FileChooser();
-                fileChooser.setTitle("iCalendar");
-                fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("iCalendar", "*.ics"));
-                String defaultFileName = "voyage_" + journey.legs().get(0).depTime().toLocalDate() + ".ics";
-                fileChooser.setInitialFileName(defaultFileName);
-
-                File selectedFile = fileChooser.showSaveDialog(null);//stack overflow pour eviter des bugs a d annulation
-                if (selectedFile != null) {
-                    try {
-                        String icalContent = JourneyIcalConverter.toIcalendar(journey);
-                        Files.writeString(selectedFile.toPath(), icalContent);
-
-                    } catch (IOException j) {
-                    }
-                }
-            });
-            hBox.getChildren().add(calendarButton);
-
-
+            add(hBox, mapButton(journey));
+            add(hBox, calendarButton(journey));
         }
 
-
-        // rend visible en fonction de si il y a jounrey ou pas
-        boolean hasJourney = (observable.getValue() != null);
+        // setting the visibility of the "Aucun Voyage" text
         noJourneyVBox.setVisible(!hasJourney);
         stepsStackPane.setVisible(hasJourney);
-        //ajout final
+
         scrollPane.setContent(stackPane);
 
         return new DetailUI(scrollPane);
     }
 
+    private static Button mapButton(Journey journey) {
+        Button mapButton = new Button("Carte");
+
+        mapButton.setOnAction(e -> {
+            try {
+                String scheme = "https";
+                String authority = "umap.osm.ch";
+                String path = "/fr/map";
+                String request = "data=" + JourneyGeoJsonConverter.toGeoJson(journey);
+                Desktop.getDesktop().browse(new URI(scheme, authority, path, request, null));
+
+            } catch (URISyntaxException ex) {
+                System.out.println("URISyntaxException");
+            }
+            catch (IOException ex) {
+                System.out.println("IOException");
+
+            }
+        });
+        return mapButton;
+    }
+
+    private static Button calendarButton(Journey journey){
+        Button calendarButton = new Button("Calendrier");
+        calendarButton.setOnAction(e -> {
+            FileChooser fileChooser = new FileChooser();
+            fileChooser.setTitle("iCalendar");
+            fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("iCalendar", "*.ics"));
+            String defaultFileName = "voyage_" + journey.legs().getFirst().depTime().toLocalDate() + ".ics";
+            fileChooser.setInitialFileName(defaultFileName);
+
+            File selectedFile = fileChooser.showSaveDialog(null);
+            if (selectedFile != null) {
+                try {
+                    String icalContent = JourneyIcalConverter.toIcalendar(journey);
+                    Files.writeString(selectedFile.toPath(), icalContent);
+
+                } catch (IOException j) {
+                    System.out.println("IOException");
+                }
+            }
+        });
+        return calendarButton;
+    }
+
+    private static <E extends Pane> void add(E parent, Node node){
+        parent.getChildren().add(node);
+    }
+
+    private static <E extends Pane> void addAll(E parent, Node... nodes){
+        parent.getChildren().addAll(nodes);
+
+    }
 }

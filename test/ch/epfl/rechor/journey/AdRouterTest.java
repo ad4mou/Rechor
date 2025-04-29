@@ -13,6 +13,7 @@ import java.time.LocalDate;
 import java.time.Month;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.StringJoiner;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -99,15 +100,9 @@ class AdRouterTest {
         try(Writer o = new FileWriter("testProfile");){
             for (int i = 0; i < TT.stations().size(); i++) {
                 ParetoFront front = p.forStation(i);
-
-                front.forEach( l -> {
-                    try {
-                        o.write(Long.toHexString(l));
-                        o.write(",");
-                    } catch (IOException e) {
-                        throw new RuntimeException(e);
-                    }
-                });
+                StringJoiner a = new StringJoiner(",");
+                front.forEach( l -> a.add(Long.toHexString(l)));
+                o.write(a.toString());
                 o.write("\n");
             }
         }
