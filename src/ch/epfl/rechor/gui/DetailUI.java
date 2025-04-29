@@ -102,12 +102,7 @@ public record DetailUI(Node rootNode) {
             for (Journey.Leg leg : journey.legs()) {
                 switch (leg) {
                     case Journey.Leg.Foot foot -> {
-                        Text text = new Text(FormatterFr.formatLeg(foot));
-                        GridPaneUpdate.setColumnIndex(text, 2);
-                        GridPaneUpdate.setRowIndex(text, currentRow);
-                        GridPaneUpdate.setColumnSpan(text, 2);
-                        add(stepsGridPane, text);
-
+                        foot(foot,currentRow,stepsGridPane);
                         currentRow += 1;
                     }
 
@@ -156,23 +151,7 @@ public record DetailUI(Node rootNode) {
                         //  intermediate stops
                         List<Journey.Leg.IntermediateStop> intStops = transport.intermediateStops();
                         if (!intStops.isEmpty()) {
-                            GridPaneUpdate grid = new GridPaneUpdate();
-                            for (int i = 0; i < intStops.size(); i++) {
-
-
-                                Journey.Leg.IntermediateStop intStop = intStops.get(i);
-                                Text arrivalTime = new Text(FormatterFr.formatTime(intStop.arrTime()));
-                                Text departureTime = new Text(FormatterFr.formatTime(intStop.depTime()));
-                                Text stationName = new Text(intStop.stop().name());
-
-                                GridPaneUpdate.setConstraints(arrivalTime, 0, i);
-                                GridPaneUpdate.setConstraints(departureTime, 1, i);
-                                GridPaneUpdate.setConstraints(stationName, 2, i);
-
-                                addAll(grid, arrivalTime, departureTime, stationName);
-
-
-                            }
+                            GridPaneUpdate grid = intStops(intStops);
                             TitledPane a = new TitledPane(
                                     intStops.size() + " arrêt(s), " + FormatterFr
                                             .formatDuration(transport.duration()), grid);
@@ -291,5 +270,33 @@ public record DetailUI(Node rootNode) {
     private static <E extends Pane> void addAll(E parent, Node... nodes){
         parent.getChildren().addAll(nodes);
 
+    }
+
+    private static void foot(Journey.Leg.Foot foot, int row, GridPane grid){
+        Text text = new Text(FormatterFr.formatLeg(foot));
+        GridPaneUpdate.setColumnIndex(text, 2);
+        GridPaneUpdate.setRowIndex(text, row);
+        GridPaneUpdate.setColumnSpan(text, 2);
+        add(grid, text);
+    }
+
+    private static GridPaneUpdate intStops(List<Journey.Leg.IntermediateStop> intStops){
+        GridPaneUpdate grid = new GridPaneUpdate();
+        for (int i = 0; i < intStops.size(); i++) {
+
+
+            Journey.Leg.IntermediateStop intStop = intStops.get(i);
+            Text arrivalTime = new Text(FormatterFr.formatTime(intStop.arrTime()));
+            Text departureTime = new Text(FormatterFr.formatTime(intStop.depTime()));
+            Text stationName = new Text(intStop.stop().name());
+
+            GridPaneUpdate.setConstraints(arrivalTime, 0, i);
+            GridPaneUpdate.setConstraints(departureTime, 1, i);
+            GridPaneUpdate.setConstraints(stationName, 2, i);
+
+            addAll(grid, arrivalTime, departureTime, stationName);
+
+        }
+        return grid;
     }
 }
