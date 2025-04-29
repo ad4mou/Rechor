@@ -9,10 +9,19 @@ import java.util.*;
  *  @author: Sacha Barnave-Gaffney (391280)
  */
 
-
+/**
+ * represents a tool to convert a Journey to a GeoJSON document
+ */
 public class JourneyGeoJsonConverter {
+    /**
+     * private constructor to prevent instanciation
+     */
     private JourneyGeoJsonConverter() {}
 
+    /**
+     * @param journey the journey to convert
+     * @return the journey as a string in format GeoJSON
+     */
     public static String toGeoJson(Journey journey) {
 
         List<Json> coordinates = new ArrayList<>();
@@ -42,6 +51,11 @@ public class JourneyGeoJsonConverter {
 
     }
 
+    /**
+     * useful method to clean the code
+     * @param stop a stop
+     * @return the position of the stop as a JArray containing its latitude and longitude
+     */
     private static Json.JArray position(Stop stop){
 
         Json.JNumber longitude = new Json.JNumber(Math.round(stop.longitude() * 100000.0) / 100000.0);

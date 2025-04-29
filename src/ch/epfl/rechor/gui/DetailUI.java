@@ -32,8 +32,16 @@ import java.util.List;
  *  @author: Sacha Barnave-Gaffney (391280)
  */
 
-
+/**
+ * represents the part of the graphic interface that shows the details of the journey
+ * @param rootNode the node at the root of DetailUI's the scene graph
+ */
 public record DetailUI(Node rootNode) {
+
+    /**
+     * @param observable the journey to show
+     * @return a scene graph of DetailUI showing the given journey
+     */
     public static DetailUI create(ObservableValue<Journey> observable) {
 
         ScrollPane scrollPane = new ScrollPane();
@@ -221,6 +229,10 @@ public record DetailUI(Node rootNode) {
         return new DetailUI(scrollPane);
     }
 
+    /**
+     * @param journey the journey to represent
+     * @return the button that leads to a map representation of the Journey
+     */
     private static Button mapButton(Journey journey) {
         Button mapButton = new Button("Carte");
 
@@ -243,6 +255,10 @@ public record DetailUI(Node rootNode) {
         return mapButton;
     }
 
+    /**
+     * @param journey the journey to save
+     * @return the button to save the journey in iCalendar format
+     */
     private static Button calendarButton(Journey journey){
         Button calendarButton = new Button("Calendrier");
         calendarButton.setOnAction(e -> {
@@ -265,6 +281,8 @@ public record DetailUI(Node rootNode) {
         });
         return calendarButton;
     }
+
+    //useful methods to clean the code
 
     private static <E extends Pane> void add(E parent, Node node){
         parent.getChildren().add(node);

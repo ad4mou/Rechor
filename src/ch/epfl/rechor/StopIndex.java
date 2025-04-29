@@ -11,18 +11,29 @@ import java.util.stream.Stream;
  *  @author: Sacha Barnave-Gaffney (391280)
  */
 
-
+/**
+ * represents an index of stops names on which researches can be done
+ */
 public final class StopIndex {
     private final List<String> stops;
     private final Map<String, String> aliases;
 
-
+    /**
+     * Constructor a StopIndex
+     * @param stops the indexed list of station names
+     * @param aliases a map associating aliases of stops to their main stop name
+     */
     public StopIndex(List<String> stops, Map<String, String> aliases) {
         this.stops = List.copyOf(stops);
         this.aliases = Map.copyOf(aliases);
 
     }
 
+    /**
+     * @param query a query entered to search for a stop
+     * @param max the max number of names to return
+     * @return a list of the stops that match the query, sorted by descending relevance
+     */
     public List<String> stopsMatching(String query, int max) {
         List<String> matchings;
 

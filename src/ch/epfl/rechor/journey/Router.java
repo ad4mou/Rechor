@@ -9,16 +9,23 @@ import java.util.Arrays;
 
 import static ch.epfl.rechor.PackedRange.*;
 import static ch.epfl.rechor.journey.PackedCriteria.*;
-import static ch.epfl.rechor.Bits32_24_8.*;
 
 /*
  *	@author:      Adam Damou (391907)
  *  @author: Sacha Barnave-Gaffney (391280)
  */
 
-
+/**
+ * represents an object that can calculate all the optimal journeys to reach a certain destination
+ * @param TT the timetable containing all the data
+ */
 public record Router(TimeTable TT) {
 
+    /**
+     * @param date the date of all the optimal journeys, i.e. the date of the profile
+     * @param arrStationId the arrival station id
+     * @return the profile of all optimal journeys to reach the given destination at the given date
+     */
     public Profile profile(LocalDate date, int arrStationId) {
 
         Profile.Builder profile = new Profile.Builder(TT, date, arrStationId); //profil vide
