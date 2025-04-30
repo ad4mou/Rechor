@@ -6,6 +6,7 @@ module ReCHor {
     exports ch.epfl.rechor;
     exports ch.epfl.rechor.timetable;
     exports ch.epfl.rechor.gui;
+    exports ch.epfl.gui_debug;
     exports ch.epfl.rechor.journey;
     exports ch.epfl.rechor.timetable.mapped;
 

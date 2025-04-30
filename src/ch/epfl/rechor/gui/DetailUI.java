@@ -61,7 +61,7 @@ public record DetailUI(Node rootNode) {
 
         Text noJourneyText = new Text("Aucun voyage");
         add(noJourneyVBox, noJourneyText);
-        add(mainVBox, noJourneyVBox);
+        add(stackPane, noJourneyVBox);
 
 
 
@@ -72,17 +72,14 @@ public record DetailUI(Node rootNode) {
         add(stepsStackPane, stepsPane);
 
         GridPaneUpdate lines = new GridPaneUpdate();
-        lines.setId("lines");
         add(stepsPane, lines);
         lines.setMouseTransparent(true);
 
-        Pane annotationsPane = new Pane();
-        annotationsPane.setId("annotations");
 
         GridPaneUpdate stepsGridPane = new GridPaneUpdate();
         stepsGridPane.setId("legs");
 
-        addAll(stepsPane, annotationsPane, stepsGridPane);
+        addAll(stepsPane, stepsGridPane);
         add(mainVBox, stepsStackPane);
 
         HBox hBox = new HBox();
@@ -91,6 +88,13 @@ public record DetailUI(Node rootNode) {
 
         mainVBox.setAlignment(Pos.CENTER);
         hBox.setAlignment(Pos.CENTER);
+
+        stepsPane.setMinHeight(Region.USE_PREF_SIZE);
+        //solve le scroll en gros vu que c est resize on peut oas le laisser cf le cours. Il faut
+        // utiliser min height et puis en lisant la docu et stackoverrflow un gars a dit d
+        // utiliser prefsize et engors c est la taille que on lui a donne au depart dcp il doit
+        // le conserverer c ets la taille pref
+
 
         boolean hasJourney = (observable.getValue() != null);
 
@@ -138,6 +142,7 @@ public record DetailUI(Node rootNode) {
                         Text destination = new Text(FormatterFr.formatRouteDestination(transport));
 
                         GridPaneUpdate.setConstraints(vehicleIcon, 0, currentRow + 1);
+                        GridPaneUpdate.setRowSpan(vehicleIcon, 2);
                         GridPaneUpdate.setConstraints(destination, 2, currentRow + 1);
                         GridPaneUpdate.setColumnSpan(destination, 2);
 
