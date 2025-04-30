@@ -45,7 +45,7 @@ public record Router(TimeTable TT) {
             walkTime[transfers.depStationId(i)] = transfers.minutes(i);
         }
 
-        ParetoFront.Builder f = new ParetoFront.Builder();
+
         int arrl;
         int tripl;
         int depl;
@@ -55,8 +55,8 @@ public record Router(TimeTable TT) {
 
         for (int i = 0; i < size; i++) { //Pour chaque liaison l
 
-
-            f.clear();//frontière f vide
+            ParetoFront.Builder f = new ParetoFront.Builder();
+            //f.clear();//frontière f vide
             arrl = TT.stationId(connections.arrStopId(i)); //arrl
             int arrmins = connections.arrMins(i);
             //Option 1
@@ -77,7 +77,6 @@ public record Router(TimeTable TT) {
             stationFront = profile.forStation(arrl);
             int payload = i;
             if (stationFront!= null){
-                int l = i;
                 stationFront.forEach((long criteria) -> { //pour les tuples de p[arr(l)]
                     // h_dep(t) et h arr l
                     if (depMins(criteria) >= arrmins) {
@@ -90,28 +89,36 @@ public record Router(TimeTable TT) {
             if (f.isEmpty()) continue;
             //Mise à jour de la frontière de la course
             if ( triplFront != null) triplFront.addAll(f);
-            else profile.setForTrip(tripl, new ParetoFront.Builder(f));
+            else profile.setForTrip(tripl, f);
 
             //Mise à jour des frontières des gares
             depl = TT.stationId(connections.depStopId(i));
             arrivingAt = transfers.arrivingAt(depl);
+
+
+
+            stationFront = profile.forStation(TT.stationId(connections.depStopId(i)));
+            if ((stationFront != null) && stationFront.fullyDominates(f, connections.depMins(i))) continue;
 
             //  pour tous les changements c arrivant à dep(l):
 
             for (int j = startInclusive(arrivingAt); j < endExclusive(arrivingAt); j++) {
                 int d = connections.depMins(i) - transfers.minutes(j);
                 int depc = transfers.depStationId(j);
-                //pour tous les tuples de f
+
+                if (profile.forStation(depc) == null)
+                    profile.setForStation(depc, new ParetoFront.Builder());
+
                 ParetoFront.Builder depcFront = profile.forStation(depc);
-                stationFront = profile.forStation(TT.stationId(connections.depStopId(i)));
-                if ((stationFront != null) && stationFront.fullyDominates(f, d)) continue;
+                //pour tous les tuples de f
                 int dep = i;
                 f.forEach((long criteria) -> {
-                    int intStops = connections.tripPos(payload(criteria)) - connections.tripPos(dep) ;
+                    int intStops = connections.tripPos(payload(criteria)) - connections.tripPos(dep);
                     int payload2 = Bits32_24_8.pack(dep, intStops);
-                    long newValue = withDepMins(pack(arrMins(criteria), changes(criteria), payload2), d);
-                    if (depcFront != null) depcFront.add(newValue);
-                    else profile.setForStation(depc, new ParetoFront.Builder().add(newValue));
+
+                    depcFront.add(withDepMins(pack(arrMins(criteria), changes(criteria), payload2),
+                                            d));
+
                 });
             }
         }
