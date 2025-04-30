@@ -35,7 +35,7 @@ public final class Submit {
     private static final String TOKEN_2 = "oa8Zoh7o"; //id de Sacha Barnave_gaffney pour rednu fin
     // Noms des éventuels fichiers Java additionnels à inclure (p.ex. "MyClass.java")
     private static final List<String> ADDITIONAL_FILES =
-            List.of();
+            List.of("GridPaneUpdate.java");
     // -------------
 
     private static final String ZIP_ENTRY_NAME_PREFIX = "CS108/";
