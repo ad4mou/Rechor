@@ -1,0 +1,47 @@
+package ch.epfl.rechor.gui;
+
+
+/*
+ *	@author:      Adam Damou (391907)
+ *  @author: Sacha Barnave-Gaffney (391280)
+ */
+
+import ch.epfl.rechor.FormatterFr;
+import ch.epfl.rechor.journey.Journey;
+import ch.epfl.rechor.journey.JourneyIcalConverter;
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.value.ObservableValue;
+import javafx.scene.Node;
+
+import javafx.scene.control.Cell;
+import javafx.scene.control.ListView;
+import javafx.scene.layout.BorderPane;
+
+import java.time.LocalTime;
+import java.util.List;
+
+public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO) {
+
+    public static SummaryUI create(ObservableValue<List<Journey>> journeysO, ObservableValue<LocalTime> time){
+
+        ListView view = new ListView();
+        view.getStylesheets().add("summary.css");
+
+        List<Journey> journeys = journeysO.getValue();
+        for (Journey journey: journeys){
+
+            view.getItems().add(JourneyIcalConverter.toIcalendar(journey));
+            //add the cell
+        }
+
+
+
+
+        return new SummaryUI(view, new SimpleObjectProperty<>(null));
+
+
+
+
+    }
+
+}
