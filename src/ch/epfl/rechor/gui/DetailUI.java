@@ -129,8 +129,9 @@ public record DetailUI(Node rootNode) {
                         if (platform.isEmpty()) depPlatform = new Text(platform);
                         else {
                             depPlatform = new Text("voie " + platform);
-                            depPlatform.setStyle("-fx-font-weight: bold;");
                         }
+                        depPlatform.getStyleClass().add("departure");
+
                         GridPaneUpdate.setConstraints(depPlatform, 3, currentRow);
                         addAll(stepsGridPane, depTime, depCircle, depStation, depPlatform);
 
@@ -157,8 +158,12 @@ public record DetailUI(Node rootNode) {
                         List<Journey.Leg.IntermediateStop> intStops = transport.intermediateStops();
                         if (!intStops.isEmpty()) {
                             GridPaneUpdate grid = intStops(intStops);
-                            TitledPane a = new TitledPane(
-                                    intStops.size() + " arrêt(s), " + FormatterFr
+                            TitledPane a;
+                            if (intStops.size()==1) a = new TitledPane(
+                                    intStops.size() + " arrêt, " + FormatterFr
+                                            .formatDuration(transport.duration()), grid);
+                            else a= new TitledPane(
+                                    intStops.size() + " arrêts, " + FormatterFr
                                             .formatDuration(transport.duration()), grid);
                             Accordion accordion = new Accordion(a);
                             GridPaneUpdate.setConstraints(accordion, 2, currentRow + 2);
@@ -185,6 +190,7 @@ public record DetailUI(Node rootNode) {
                         String ap = arrStop.platformName();
                         if (ap.isEmpty()) arrPlatform = new Text(ap);
                         else arrPlatform = new Text("voie " + ap);
+
 
                         GridPaneUpdate.setConstraints(arrTime, 0, currentRow + lineCount - 1);
                         GridPaneUpdate.setConstraints(arrCircle, 1, currentRow + lineCount - 1);
