@@ -33,6 +33,7 @@ import java.util.Collections;
 import java.util.List;
 
 public class JourneyListCell extends ListCell<Journey> {
+
     private final BorderPane borderPane = new BorderPane();
     private final HBox hBox = new HBox();
     private ImageView imageView = new ImageView();
@@ -45,13 +46,10 @@ public class JourneyListCell extends ListCell<Journey> {
     private final Text duration = new Text();
 
 
-
     public JourneyListCell(){
 
 
         borderPane.getStyleClass().add("journey");
-        //borderPane.setMinHeight(10);
-        //borderPane.setMinWidth(10);
 
         //left
         dep.getStyleClass().add("departure");
@@ -63,16 +61,6 @@ public class JourneyListCell extends ListCell<Journey> {
         imageView.setFitWidth(20);
         hBox.getChildren().addAll(imageView, ligne);
         borderPane.setTop(hBox);
-
-
-        //center
-
-
-
-
-
-
-
 
          //Top
 
@@ -90,15 +78,12 @@ public class JourneyListCell extends ListCell<Journey> {
     public void updateItem(Journey journey, boolean empty){
         super.updateItem(journey, empty);
         if (empty || journey == null){
-
         }
+
         else{
             setGraphic(borderPane);
 
-
             arr.setText(FormatterFr.formatTime(journey.arrTime()));
-
-
 
             //Getting the first Transport Leg
             Journey.Leg.Transport transport;
@@ -112,44 +97,13 @@ public class JourneyListCell extends ListCell<Journey> {
                 case Journey.Leg.Transport t ->{
                     transport = t;
                     dep.setText(FormatterFr.formatTime(journey.depTime()));
-
-
                 }
             }
 
-
-
-
             imageView.setImage(VehicleIcons.iconFor(transport.vehicle()));
             ligne.setText(FormatterFr.formatRouteDestination(transport));
-
             duration.setText("" + FormatterFr.formatDuration(journey.duration()));
 
-            List<Circle> circles = new ArrayList<>();
-            List<Journey.Leg> legs = journey.legs();
-            for (int i = 1; i < legs.size() - 1 ; i++) {
-                Journey.Leg leg = legs.get(i);
-                if (leg instanceof Journey.Leg.Foot){
-
-                    LocalDateTime date = ((Journey.Leg.Foot) leg).depTime();
-
-                    int position = getMinutes(date) - getMinutes(journey.depTime()) ;
-                    double div = position / getMinutes(journey.duration());
-                    Circle circle = new Circle(3);
-                    circle.setUserData(div);
-                    circles.add(circle);
-
-            }
-
-
-
-
-
-
-
-
-
-            }
 
 
 
@@ -158,69 +112,64 @@ public class JourneyListCell extends ListCell<Journey> {
                 @Override
                 protected void layoutChildren(){
                     super.layoutChildren();
-                    getChildren().removeIf(node -> node instanceof Line);
-                    getChildren().removeIf(node -> node instanceof Circle);
+                    getChildren().clear();
 
                     this.setPrefSize(0,0);
 
-
-
                     Line line = new Line(  5, getHeight()/2 ,getWidth()-5,getHeight()/2);
-
                     line.setStrokeWidth(2);
-
-
-                    for (Circle circle : circles ) {
-                        double pos = (double) circle.getUserData();
-
-                        circle.setCenterY(line.getStartY());
-                        circle.setCenterX(pos*(this.getMaxWidth() - 10));
-
-
-                    }
                     getChildren().add(line);
+
+                    List<Circle> circles = new ArrayList<>();
+                    List<Journey.Leg> legs = journey.legs();
+                    for (int i = 1; i < legs.size() - 1 ; i++) {
+                        Journey.Leg leg = legs.get(i);
+                        if (leg instanceof Journey.Leg.Foot){
+                            double position = getMinutes(leg.depTime()) - getMinutes(journey.depTime()) ;
+                            double div = position / getMinutes(journey.duration());
+                            Circle circle = new Circle(3);
+                            circle.setUserData(div);
+                            circles.add(circle);
+                        }
+                    }
+
+                    circles.forEach(c -> {
+                        double factor = (double) c.getUserData();
+                        c.setCenterY(line.getStartY());
+                        c.setCenterX(factor * line.getEndX() + 5);
+                        c.getStyleClass().add("transfer");
+                        //J'arrive pas à load le style css donc je le fais manuellement
+                        c.setStroke(Color.BLACK);
+                        c.setFill(Color.WHITE);
+                        c.setStrokeWidth(1.5);
+
+                    });
+
+
+                    double lineY = line.getStartY();
+                    Circle depCircle = new Circle(line.getStartX(), lineY, 3);
+                    Circle arrCircle = new Circle(line.getEndX(), lineY , 3);
+
+
+
+                    depCircle.getStyleClass().add("dep-arr");
+                    arrCircle.getStyleClass().add("dep-arr");
+
+                    Group group = new Group();
+                    group.getChildren().addAll(circles);
+                    group.getChildren().addAll(depCircle, arrCircle);
+                    getChildren().add(group);
+
 
 
                 }
-
-
             };
-
-            //pane.setMaxWidth(borderPane.getWidth() - 50);
             borderPane.setCenter(pane);
 
-
-            circles.forEach(c -> c.getStyleClass().add("transfer"));
-
-            Group group = new Group();
-
-            Circle dep = new Circle(0, pane.getHeight(), 3);
-            Circle arr = new Circle(pane.getWidth() - 5, pane.getHeight(), 3);
-            dep.getStyleClass().add("dep-arr");
-            arr.getStyleClass().add("dep-arr");
-
-            group.getChildren().addAll(circles);
-            group.getChildren().addAll(dep, arr);
-            pane.getChildren().add(group);
-
-
-
-
-
-
-
-
         }
-
-
-
     }
 
-
-
-
     //useful methods to clean the code
-
     private static <E extends Pane> void add(E parent, Node node){
         parent.getChildren().add(node);
     }
@@ -229,13 +178,13 @@ public class JourneyListCell extends ListCell<Journey> {
         parent.getChildren().addAll(nodes);
 
     }
-    private static int getMinutes(LocalDateTime date ){
+    private static double getMinutes(LocalDateTime date ){
         return date.getHour() * 60 + date.getMinute();
 
     }
 
-    private static int getMinutes(Duration duration){
-        return (int)(duration.toMinutes());
+    private static double getMinutes(Duration duration){
+        return (double) (duration.toMinutes());
     }
 
 }

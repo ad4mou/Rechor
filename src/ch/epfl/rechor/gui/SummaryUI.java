@@ -30,19 +30,13 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
         List<Journey> journeys = journeysO.getValue();
         view.setCellFactory(j -> new JourneyListCell());
         view.getItems().addAll(journeys);
-        for (Journey journey: journeys){
 
-            //view.getItems().add(JourneyIcalConverter.toIcalendar(journey));
+        int selJourneyId = view.getSelectionModel().getSelectedIndex();
+        Journey selectedJourney;
+        if (selJourneyId == -1) selectedJourney = null;
+        else selectedJourney = journeys.get(selJourneyId);
 
-            //add the cell
-        }
-
-
-
-
-
-
-        return new SummaryUI(view, new SimpleObjectProperty<>(null));
+        return new SummaryUI(view, new SimpleObjectProperty<>(selectedJourney));
 
 
 
