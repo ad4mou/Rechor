@@ -41,7 +41,6 @@ public class JourneyListCell extends ListCell<Journey> {
     private final Text arr = new Text();
     private Pane pane = new Pane();
     private final Text ligne = new Text();
-
     private final HBox hBox2 = new HBox();
     private final Text duration = new Text();
 
@@ -50,6 +49,7 @@ public class JourneyListCell extends ListCell<Journey> {
 
 
         borderPane.getStyleClass().add("journey");
+
 
         //left
         dep.getStyleClass().add("departure");
@@ -105,8 +105,6 @@ public class JourneyListCell extends ListCell<Journey> {
             duration.setText("" + FormatterFr.formatDuration(journey.duration()));
 
 
-
-
             pane = new Pane() {
 
                 @Override
@@ -133,17 +131,13 @@ public class JourneyListCell extends ListCell<Journey> {
                         }
                     }
 
-                    circles.forEach(c -> {
+                    for (Circle c : circles) {
                         double factor = (double) c.getUserData();
                         c.setCenterY(line.getStartY());
                         c.setCenterX(factor * line.getEndX() + 5);
                         c.getStyleClass().add("transfer");
-                        //J'arrive pas à load le style css donc je le fais manuellement
-                        c.setStroke(Color.BLACK);
-                        c.setFill(Color.WHITE);
-                        c.setStrokeWidth(1.5);
 
-                    });
+                    }
 
 
                     double lineY = line.getStartY();
@@ -152,19 +146,24 @@ public class JourneyListCell extends ListCell<Journey> {
 
 
 
+
                     depCircle.getStyleClass().add("dep-arr");
                     arrCircle.getStyleClass().add("dep-arr");
+
 
                     Group group = new Group();
                     group.getChildren().addAll(circles);
                     group.getChildren().addAll(depCircle, arrCircle);
                     getChildren().add(group);
+                    group.applyCss();
+
 
 
 
                 }
             };
             borderPane.setCenter(pane);
+
 
         }
     }
