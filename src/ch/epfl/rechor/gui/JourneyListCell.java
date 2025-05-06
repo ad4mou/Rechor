@@ -39,17 +39,17 @@ public class JourneyListCell extends ListCell<Journey> {
     private ImageView imageView = new ImageView();
     private final Text dep = new Text();
     private final Text arr = new Text();
-    private Pane pane = new Pane();
+    private Pane pane;
     private final Text ligne = new Text();
     private final HBox hBox2 = new HBox();
     private final Text duration = new Text();
+    List<Circle> circles = new ArrayList<>();
 
 
     public JourneyListCell(){
 
 
         borderPane.getStyleClass().add("journey");
-
 
         //left
         dep.getStyleClass().add("departure");
@@ -63,13 +63,45 @@ public class JourneyListCell extends ListCell<Journey> {
         borderPane.setTop(hBox);
 
          //Top
-
         hBox2.getStyleClass().add("duration");
         hBox2.getChildren().add(duration);
         borderPane.setBottom(hBox2);
 
         //Right
         borderPane.setRight(arr);
+
+        //Center
+        pane = new Pane() {
+            @Override
+            protected void layoutChildren(){
+                super.layoutChildren();
+                getChildren().clear();
+                this.setPrefSize(0,0);
+
+                Line line = new Line(  5, getHeight()/2 ,getWidth()-5,getHeight()/2);
+                line.setStrokeWidth(2);
+                getChildren().add(line);
+
+                for (Circle c : circles) {
+                    double factor = (double) c.getUserData();
+                    c.setCenterY(line.getStartY());
+                    c.setCenterX(factor * line.getEndX() + 5);
+                    c.getStyleClass().add("transfer");
+                }
+
+                double lineY = line.getStartY();
+                Circle depCircle = new Circle(line.getStartX(), lineY, 3);
+                Circle arrCircle = new Circle(line.getEndX(), lineY , 3);
+                depCircle.getStyleClass().add("dep-arr");
+                arrCircle.getStyleClass().add("dep-arr");
+
+                Group group = new Group();
+                group.getChildren().addAll(circles);
+                group.getChildren().addAll(depCircle, arrCircle);
+                getChildren().add(group);
+            }
+        };
+        borderPane.setCenter(pane);
 
 
     }
@@ -78,11 +110,12 @@ public class JourneyListCell extends ListCell<Journey> {
     public void updateItem(Journey journey, boolean empty){
         super.updateItem(journey, empty);
         if (empty || journey == null){
+            setGraphic(null);
         }
+
 
         else{
             setGraphic(borderPane);
-
             arr.setText(FormatterFr.formatTime(journey.arrTime()));
 
             //Getting the first Transport Leg
@@ -91,8 +124,6 @@ public class JourneyListCell extends ListCell<Journey> {
                 case Journey.Leg.Foot f -> {
                     transport = (Journey.Leg.Transport) journey.legs().get(1);
                     dep.setText(FormatterFr.formatTime(transport.depTime()));
-
-
                 }
                 case Journey.Leg.Transport t ->{
                     transport = t;
@@ -104,67 +135,18 @@ public class JourneyListCell extends ListCell<Journey> {
             ligne.setText(FormatterFr.formatRouteDestination(transport));
             duration.setText("" + FormatterFr.formatDuration(journey.duration()));
 
-
-            pane = new Pane() {
-
-                @Override
-                protected void layoutChildren(){
-                    super.layoutChildren();
-                    getChildren().clear();
-
-                    this.setPrefSize(0,0);
-
-                    Line line = new Line(  5, getHeight()/2 ,getWidth()-5,getHeight()/2);
-                    line.setStrokeWidth(2);
-                    getChildren().add(line);
-
-                    List<Circle> circles = new ArrayList<>();
-                    List<Journey.Leg> legs = journey.legs();
-                    for (int i = 1; i < legs.size() - 1 ; i++) {
-                        Journey.Leg leg = legs.get(i);
-                        if (leg instanceof Journey.Leg.Foot){
-                            double position = getMinutes(leg.depTime()) - getMinutes(journey.depTime()) ;
-                            double div = position / getMinutes(journey.duration());
-                            Circle circle = new Circle(3);
-                            circle.setUserData(div);
-                            circles.add(circle);
-                        }
-                    }
-
-                    for (Circle c : circles) {
-                        double factor = (double) c.getUserData();
-                        c.setCenterY(line.getStartY());
-                        c.setCenterX(factor * line.getEndX() + 5);
-                        c.getStyleClass().add("transfer");
-
-                    }
-
-
-                    double lineY = line.getStartY();
-                    Circle depCircle = new Circle(line.getStartX(), lineY, 3);
-                    Circle arrCircle = new Circle(line.getEndX(), lineY , 3);
-
-
-
-
-                    depCircle.getStyleClass().add("dep-arr");
-                    arrCircle.getStyleClass().add("dep-arr");
-
-
-                    Group group = new Group();
-                    group.getChildren().addAll(circles);
-                    group.getChildren().addAll(depCircle, arrCircle);
-                    getChildren().add(group);
-                    group.applyCss();
-
-
-
-
+            List<Journey.Leg> legs = journey.legs();
+            circles.clear();
+            for (int i = 1; i < legs.size() - 1 ; i++) {
+                Journey.Leg leg = legs.get(i);
+                if (leg instanceof Journey.Leg.Foot){
+                    double position = getMinutes(leg.depTime()) - getMinutes(journey.depTime()) ;
+                    double div = position / getMinutes(journey.duration());
+                    Circle circle = new Circle(3);
+                    circle.setUserData(div);
+                    circles.add(circle);
                 }
-            };
-            borderPane.setCenter(pane);
-
-
+            }
         }
     }
 

@@ -27,6 +27,7 @@ import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.Month;
+import java.util.ArrayList;
 import java.util.List;
 
 public final class SummaryUITest extends Application {
@@ -53,23 +54,25 @@ public final class SummaryUITest extends Application {
         int arrStationId = stationId(stations, "Gruyères");
         Router router = new Router(timeTable);
         Profile profile = router.profile(date, arrStationId);
-        Journey journey = JourneyExtractor
-                .journeys(profile, depStationId)
-                .get(32);
-
         List<Journey> journeys = JourneyExtractor
                 .journeys(profile, depStationId);
 
-        ObservableValue<List<Journey>> journeysO =
-                new SimpleObjectProperty<>(journeys);
+
+        ObservableValue<List<Journey>> journeysO = new SimpleObjectProperty<>(journeys);
+
         ObservableValue<LocalTime> depTimeO =
                 new SimpleObjectProperty<>(LocalTime.of(16, 00));
+
         SummaryUI summaryUI = SummaryUI.create(journeysO, depTimeO);
         Pane root = new BorderPane(summaryUI.rootNode());
+
+
 
         primaryStage.setScene(new Scene(root));
         primaryStage.setMinWidth(400);
         primaryStage.setMinHeight(600);
         primaryStage.show();
+
+
     }
 }

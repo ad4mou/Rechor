@@ -22,23 +22,23 @@ import java.util.List;
 
 public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO) {
 
-    public static SummaryUI create(ObservableValue<List<Journey>> journeysO, ObservableValue<LocalTime> time){
+    public static SummaryUI create(ObservableValue<List<Journey>> journeysO, ObservableValue<LocalTime> time) {
 
         ListView view = new ListView();
         view.getStylesheets().add("summary.css");
 
-        List<Journey> journeys = journeysO.getValue();
         view.setCellFactory(j -> new JourneyListCell());
-        view.getItems().addAll(journeys);
 
-        int selJourneyId = view.getSelectionModel().getSelectedIndex();
-        Journey selectedJourney;
-        if (selJourneyId == -1) selectedJourney = null;
-        else selectedJourney = journeys.get(selJourneyId);
+        SimpleObjectProperty<Journey> selectedJourney = new SimpleObjectProperty(null);
+        journeysO.subscribe((List<Journey> journeys) -> {
+            view.getItems().addAll(journeys);
+            int selJourneyId = view.getSelectionModel().getSelectedIndex();
 
-        return new SummaryUI(view, new SimpleObjectProperty<>(selectedJourney));
+            if (selJourneyId == -1) selectedJourney.set(null);
+            else selectedJourney.set(journeys.get(selJourneyId));
 
-
+        });
+        return new SummaryUI(view, selectedJourney);
 
 
     }

@@ -48,10 +48,14 @@ public final class DetailUITest extends Application {
                 .journeys(profile, depStationId)
                 .get(32);
 
-        ObservableValue<Journey> journeyO =
-                new SimpleObjectProperty<>(journey);
+        var t = new SimpleObjectProperty<>(journey);
+        ObservableValue<Journey> journeyO = t;
+
+
+
         DetailUI detailUI = DetailUI.create(journeyO);
         Pane root = new BorderPane(detailUI.rootNode());
+
 
         primaryStage.setScene(new Scene(root));
         primaryStage.setMinWidth(400);

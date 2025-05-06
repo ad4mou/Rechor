@@ -34,15 +34,17 @@ import java.util.List;
 
 /**
  * represents the part of the graphic interface that shows the details of the journey
+ *
  * @param rootNode the node at the root of DetailUI's the scene graph
  */
 public record DetailUI(Node rootNode) {
 
     /**
-     * @param observable the journey to show
+     * @param journeyO the journey to show
      * @return a scene graph of DetailUI showing the given journey
      */
-    public static DetailUI create(ObservableValue<Journey> observable) {
+    public static DetailUI create(ObservableValue<Journey> journeyO) {
+
 
         ScrollPane scrollPane = new ScrollPane();
         scrollPane.setId("detail");
@@ -62,7 +64,6 @@ public record DetailUI(Node rootNode) {
         Text noJourneyText = new Text("Aucun voyage");
         add(noJourneyVBox, noJourneyText);
         add(stackPane, noJourneyVBox);
-
 
 
         // StackPane for annotations and legs
@@ -90,129 +91,129 @@ public record DetailUI(Node rootNode) {
         hBox.setAlignment(Pos.CENTER);
 
         stepsPane.setMinHeight(Region.USE_PREF_SIZE);
-        //solve le scroll en gros vu que c est resize on peut oas le laisser cf le cours. Il faut
-        // utiliser min height et puis en lisant la docu et stackoverrflow un gars a dit d
-        // utiliser prefsize et engors c est la taille que on lui a donne au depart dcp il doit
-        // le conserverer c ets la taille pref
 
 
-        boolean hasJourney = (observable.getValue() != null);
-
-        //creation des legs
-        if (hasJourney) {
-            Journey journey = observable.getValue();
-            int currentRow = 0;
-
-            for (Journey.Leg leg : journey.legs()) {
-                switch (leg) {
-                    case Journey.Leg.Foot foot -> {
-                        foot(foot,currentRow,stepsGridPane);
-                        currentRow += 1;
-                    }
-
-                    case Journey.Leg.Transport transport -> {
-
-                        //Line 1
-                        Text depTime = new Text(FormatterFr.formatTime(transport.depTime()));
-                        depTime.getStyleClass().add("departure");
-                        GridPaneUpdate.setConstraints(depTime, 0, currentRow);
-
-                        Circle depCircle = new Circle(3);
-                        GridPaneUpdate.setConstraints(depCircle, 1, currentRow);
-
-                        Stop stop = transport.depStop();
-                        Text depStation = new Text(stop.name());
-                        GridPaneUpdate.setConstraints(depStation, 2, currentRow);
-
-                        String platform = stop.platformName();
-                        Text depPlatform;
-                        if (platform.isEmpty()) depPlatform = new Text(platform);
-                        else {
-                            depPlatform = new Text("voie " + platform);
-                        }
-                        depPlatform.getStyleClass().add("departure");
-
-                        GridPaneUpdate.setConstraints(depPlatform, 3, currentRow);
-                        addAll(stepsGridPane, depTime, depCircle, depStation, depPlatform);
-
-                        //Line 2
-                        ImageView vehicleIcon = new ImageView(VehicleIcons.iconFor(transport.vehicle()));
-                        vehicleIcon.setFitWidth(31);
-                        vehicleIcon.setFitHeight(31);
-
-                        Text destination = new Text(FormatterFr.formatRouteDestination(transport));
-
-                        GridPaneUpdate.setConstraints(vehicleIcon, 0, currentRow + 1);
-                        GridPaneUpdate.setRowSpan(vehicleIcon, 2);
-                        GridPaneUpdate.setConstraints(destination, 2, currentRow + 1);
-                        GridPaneUpdate.setColumnSpan(destination, 2);
-
-                        GridPaneUpdate.setValignment(vehicleIcon, VPos.CENTER);
+        journeyO.subscribe(journey -> {
 
 
-                        addAll(stepsGridPane, vehicleIcon, destination);
+            boolean hasJourney = (journey != null);
 
-                        int lineCount = 3;
+            //creation des legs
+            if (hasJourney) {
+                int currentRow = 0;
 
-                        //  intermediate stops
-                        List<Journey.Leg.IntermediateStop> intStops = transport.intermediateStops();
-                        if (!intStops.isEmpty()) {
-                            GridPaneUpdate grid = intStops(intStops);
-                            TitledPane a;
-                            if (intStops.size()==1) a = new TitledPane(
-                                    intStops.size() + " arrêt, " + FormatterFr
-                                            .formatDuration(transport.duration()), grid);
-                            else a= new TitledPane(
-                                    intStops.size() + " arrêts, " + FormatterFr
-                                            .formatDuration(transport.duration()), grid);
-                            Accordion accordion = new Accordion(a);
-                            GridPaneUpdate.setConstraints(accordion, 2, currentRow + 2);
-                            GridPaneUpdate.setColumnSpan(accordion, 2);
-
-                            add(stepsGridPane, accordion);
-                            GridPaneUpdate.setConstraints(grid, 2, currentRow + 2);
-                            GridPaneUpdate.setColumnSpan(grid, 2);
-                            grid.getStyleClass().add("intermediate-stops");
-                            add(stepsGridPane, grid);
-
-                            lineCount = 4;
-                            grid.setVgap(0);  // No vertical gap between rows
-                            grid.setHgap(0);  // No horizontal gap between columns
-
+                for (Journey.Leg leg : journey.legs()) {
+                    switch (leg) {
+                        case Journey.Leg.Foot foot -> {
+                            foot(foot, currentRow, stepsGridPane);
+                            currentRow += 1;
                         }
 
-                        // arrival
-                        Text arrTime = new Text(FormatterFr.formatTime(transport.arrTime()));
-                        Circle arrCircle = new Circle(3);
-                        Stop arrStop = transport.arrStop();
-                        Text arrStation = new Text(arrStop.name());
-                        Text arrPlatform;
-                        String ap = arrStop.platformName();
-                        if (ap.isEmpty()) arrPlatform = new Text(ap);
-                        else arrPlatform = new Text("voie " + ap);
+                        case Journey.Leg.Transport transport -> {
+
+                            //Line 1
+                            Text depTime = new Text(FormatterFr.formatTime(transport.depTime()));
+                            depTime.getStyleClass().add("departure");
+                            GridPaneUpdate.setConstraints(depTime, 0, currentRow);
+
+                            Circle depCircle = new Circle(3);
+                            GridPaneUpdate.setConstraints(depCircle, 1, currentRow);
+
+                            Stop stop = transport.depStop();
+                            Text depStation = new Text(stop.name());
+                            GridPaneUpdate.setConstraints(depStation, 2, currentRow);
+
+                            String platform = stop.platformName();
+                            Text depPlatform;
+                            if (platform.isEmpty()) depPlatform = new Text(platform);
+                            else {
+                                depPlatform = new Text("voie " + platform);
+                            }
+                            depPlatform.getStyleClass().add("departure");
+
+                            GridPaneUpdate.setConstraints(depPlatform, 3, currentRow);
+                            addAll(stepsGridPane, depTime, depCircle, depStation, depPlatform);
+
+                            //Line 2
+                            ImageView vehicleIcon = new ImageView(VehicleIcons.iconFor(transport.vehicle()));
+                            vehicleIcon.setFitWidth(31);
+                            vehicleIcon.setFitHeight(31);
+
+                            Text destination = new Text(FormatterFr.formatRouteDestination(transport));
+
+                            GridPaneUpdate.setConstraints(vehicleIcon, 0, currentRow + 1);
+                            GridPaneUpdate.setRowSpan(vehicleIcon, 2);
+                            GridPaneUpdate.setConstraints(destination, 2, currentRow + 1);
+                            GridPaneUpdate.setColumnSpan(destination, 2);
+
+                            GridPaneUpdate.setValignment(vehicleIcon, VPos.CENTER);
 
 
-                        GridPaneUpdate.setConstraints(arrTime, 0, currentRow + lineCount - 1);
-                        GridPaneUpdate.setConstraints(arrCircle, 1, currentRow + lineCount - 1);
-                        GridPaneUpdate.setConstraints(arrStation, 2, currentRow + lineCount - 1);
-                        GridPaneUpdate.setConstraints(arrPlatform, 3, currentRow + lineCount - 1);
+                            addAll(stepsGridPane, vehicleIcon, destination);
 
-                        addAll(stepsGridPane, arrTime, arrCircle, arrStation, arrPlatform);
+                            int lineCount = 3;
 
-                        currentRow += lineCount;
+                            //  intermediate stops
+                            List<Journey.Leg.IntermediateStop> intStops = transport.intermediateStops();
+                            if (!intStops.isEmpty()) {
+                                GridPaneUpdate grid = intStops(intStops);
+                                TitledPane a;
+                                if (intStops.size() == 1) a = new TitledPane(
+                                        intStops.size() + " arrêt, " + FormatterFr
+                                                .formatDuration(transport.duration()), grid);
+                                else a = new TitledPane(
+                                        intStops.size() + " arrêts, " + FormatterFr
+                                                .formatDuration(transport.duration()), grid);
+                                Accordion accordion = new Accordion(a);
+                                GridPaneUpdate.setConstraints(accordion, 2, currentRow + 2);
+                                GridPaneUpdate.setColumnSpan(accordion, 2);
 
-                        lines.addConnection(depCircle, arrCircle);
+                                add(stepsGridPane, accordion);
+                                GridPaneUpdate.setConstraints(grid, 2, currentRow + 2);
+                                GridPaneUpdate.setColumnSpan(grid, 2);
+                                grid.getStyleClass().add("intermediate-stops");
+                                add(stepsGridPane, grid);
+
+                                lineCount = 4;
+                                grid.setVgap(0);  // No vertical gap between rows
+                                grid.setHgap(0);  // No horizontal gap between columns
+
+                            }
+
+                            // arrival
+                            Text arrTime = new Text(FormatterFr.formatTime(transport.arrTime()));
+                            Circle arrCircle = new Circle(3);
+                            Stop arrStop = transport.arrStop();
+                            Text arrStation = new Text(arrStop.name());
+                            Text arrPlatform;
+                            String ap = arrStop.platformName();
+                            if (ap.isEmpty()) arrPlatform = new Text(ap);
+                            else arrPlatform = new Text("voie " + ap);
+
+
+                            GridPaneUpdate.setConstraints(arrTime, 0, currentRow + lineCount - 1);
+                            GridPaneUpdate.setConstraints(arrCircle, 1, currentRow + lineCount - 1);
+                            GridPaneUpdate.setConstraints(arrStation, 2, currentRow + lineCount - 1);
+                            GridPaneUpdate.setConstraints(arrPlatform, 3, currentRow + lineCount - 1);
+
+                            addAll(stepsGridPane, arrTime, arrCircle, arrStation, arrPlatform);
+
+                            currentRow += lineCount;
+
+                            lines.addConnection(depCircle, arrCircle);
+                        }
                     }
                 }
+
+                add(hBox, mapButton(journey));
+                add(hBox, calendarButton(journey));
             }
 
-            add(hBox, mapButton(journey));
-            add(hBox, calendarButton(journey));
-        }
 
-        // setting the visibility of the "Aucun Voyage" text
-        noJourneyVBox.setVisible(!hasJourney);
-        stepsStackPane.setVisible(hasJourney);
+            // setting the visibility of the "Aucun Voyage" text
+            noJourneyVBox.setVisible(!hasJourney);
+            stepsStackPane.setVisible(hasJourney);
+        });
 
         scrollPane.setContent(stackPane);
 
@@ -236,8 +237,7 @@ public record DetailUI(Node rootNode) {
 
             } catch (URISyntaxException ex) {
                 System.out.println("URISyntaxException");
-            }
-            catch (IOException ex) {
+            } catch (IOException ex) {
                 System.out.println("IOException");
 
             }
@@ -245,11 +245,12 @@ public record DetailUI(Node rootNode) {
         return mapButton;
     }
 
+
     /**
      * @param journey the journey to save
      * @return the button to save the journey in iCalendar format
      */
-    private static Button calendarButton(Journey journey){
+    private static Button calendarButton(Journey journey) {
         Button calendarButton = new Button("Calendrier");
         calendarButton.setOnAction(e -> {
             FileChooser fileChooser = new FileChooser();
@@ -274,16 +275,16 @@ public record DetailUI(Node rootNode) {
 
     //useful methods to clean the code
 
-    private static <E extends Pane> void add(E parent, Node node){
+    private static <E extends Pane> void add(E parent, Node node) {
         parent.getChildren().add(node);
     }
 
-    private static <E extends Pane> void addAll(E parent, Node... nodes){
+    private static <E extends Pane> void addAll(E parent, Node... nodes) {
         parent.getChildren().addAll(nodes);
 
     }
 
-    private static void foot(Journey.Leg.Foot foot, int row, GridPane grid){
+    private static void foot(Journey.Leg.Foot foot, int row, GridPane grid) {
         Text text = new Text(FormatterFr.formatLeg(foot));
         GridPaneUpdate.setColumnIndex(text, 2);
         GridPaneUpdate.setRowIndex(text, row);
@@ -291,7 +292,7 @@ public record DetailUI(Node rootNode) {
         add(grid, text);
     }
 
-    private static GridPaneUpdate intStops(List<Journey.Leg.IntermediateStop> intStops){
+    private static GridPaneUpdate intStops(List<Journey.Leg.IntermediateStop> intStops) {
         GridPaneUpdate grid = new GridPaneUpdate();
         for (int i = 0; i < intStops.size(); i++) {
 
