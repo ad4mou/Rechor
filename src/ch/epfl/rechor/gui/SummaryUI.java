@@ -20,8 +20,23 @@ import javafx.scene.layout.BorderPane;
 import java.time.LocalTime;
 import java.util.List;
 
+/**
+ * It summarises a list of journeys. It displays the journeys in a
+ * ListView using JourneyListCell
+ *
+ * @param rootNode         the root node of the summary UI
+ * @param selectedJourneyO an observable value representing the currently selected journey
+ */
 public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO) {
 
+    /**
+     * Creates a new SummaryUI from an observable list of journeys and a current time.
+     * The list view is styled with the "summary.css" stylesheet.
+     *
+     * @param journeysO an observable value of the list of available journeys
+     * @param time      an observable value representing the current time
+     * @return a new SummaryUI instance with a populated and styled list view
+     */
     public static SummaryUI create(ObservableValue<List<Journey>> journeysO, ObservableValue<LocalTime> time) {
 
         ListView view = new ListView();

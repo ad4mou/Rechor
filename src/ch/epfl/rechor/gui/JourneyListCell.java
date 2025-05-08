@@ -32,6 +32,12 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * A ListCell for displaying journeys objects in a list view.
+ * It has departure and arrival times, vehicle type of the first leg, route, journey duration,
+ * and graphically represents transfers using circles along a horizontal line placed in a way to
+ * show the chronological order
+ */
 public class JourneyListCell extends ListCell<Journey> {
 
     private final BorderPane borderPane = new BorderPane();
@@ -45,7 +51,9 @@ public class JourneyListCell extends ListCell<Journey> {
     private final Text duration = new Text();
     List<Circle> circles = new ArrayList<>();
 
-
+    /**
+     * Constructs a new JourneyListCell and sets up the layout and styling.
+     */
     public JourneyListCell(){
 
 
@@ -106,6 +114,12 @@ public class JourneyListCell extends ListCell<Journey> {
 
     }
 
+    /**
+     * Updates the content of this ListCell.
+     *
+     * @param journey the journey to display
+     * @param empty   whether this cell should be empty
+     */
     @Override
     public void updateItem(Journey journey, boolean empty){
         super.updateItem(journey, empty);
