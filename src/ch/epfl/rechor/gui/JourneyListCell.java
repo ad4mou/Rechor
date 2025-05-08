@@ -8,28 +8,19 @@ package ch.epfl.rechor.gui;
 
 import ch.epfl.rechor.FormatterFr;
 import ch.epfl.rechor.journey.Journey;
-import ch.epfl.rechor.journey.Vehicle;
-import javafx.geometry.Point2D;
-import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.Node;
 import javafx.scene.control.ListCell;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
-import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Circle;
-
 import javafx.scene.text.Text;
-
 import javafx.scene.image.ImageView;
-
 import java.time.Duration;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 /**
@@ -42,14 +33,14 @@ public class JourneyListCell extends ListCell<Journey> {
 
     private final BorderPane borderPane = new BorderPane();
     private final HBox hBox = new HBox();
-    private ImageView imageView = new ImageView();
+    private final ImageView imageView = new ImageView();
     private final Text dep = new Text();
     private final Text arr = new Text();
-    private Pane pane;
+    private final Pane pane;
     private final Text ligne = new Text();
     private final HBox hBox2 = new HBox();
     private final Text duration = new Text();
-    List<Circle> circles = new ArrayList<>();
+    private final List<Circle> circles = new ArrayList<>();
 
     /**
      * Constructs a new JourneyListCell and sets up the layout and styling.

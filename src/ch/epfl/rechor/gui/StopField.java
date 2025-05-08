@@ -24,7 +24,7 @@ public record StopField(TextField textfield, ObservableValue<String> stopO) {
         Popup popup = new Popup();
         TextField textfield = new TextField();
 
-        EventHandler e = new EventHandler();
+//        EventHandler e = new EventHandler();
         popup.setHideOnEscape(false);
 
         ListView<String> list = new ListView<>();
@@ -36,7 +36,7 @@ public record StopField(TextField textfield, ObservableValue<String> stopO) {
 
 
 
-
+        return null; 
     }
 
     public void setTo(String stop){
