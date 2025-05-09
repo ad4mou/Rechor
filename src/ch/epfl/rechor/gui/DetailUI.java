@@ -101,9 +101,12 @@ public record DetailUI(Node rootNode) {
 
             //creation des legs
             if (hasJourney) {
+                System.out.println(journey.legs().size());
                 int currentRow = 0;
-
+                int i = 0;
                 for (Journey.Leg leg : journey.legs()) {
+                    i++;
+                    System.out.println(i);
                     switch (leg) {
                         case Journey.Leg.Foot foot -> {
                             foot(foot, currentRow, stepsGridPane);
@@ -197,6 +200,7 @@ public record DetailUI(Node rootNode) {
                             GridPaneUpdate.setConstraints(arrStation, 2, currentRow + lineCount - 1);
                             GridPaneUpdate.setConstraints(arrPlatform, 3, currentRow + lineCount - 1);
 
+//                            System.out.println(currentRow);
                             addAll(stepsGridPane, arrTime, arrCircle, arrStation, arrPlatform);
 
                             currentRow += lineCount;
@@ -204,6 +208,7 @@ public record DetailUI(Node rootNode) {
                             lines.addConnection(depCircle, arrCircle);
                         }
                     }
+                    System.out.println(i);
                 }
 
                 add(hBox, mapButton(journey));

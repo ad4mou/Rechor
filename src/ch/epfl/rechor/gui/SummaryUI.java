@@ -17,6 +17,7 @@ import javafx.scene.control.Cell;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.BorderPane;
 
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
 
@@ -48,8 +49,31 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
             view.getItems().addAll(journeys);
         });
 
+        time.subscribe( t -> {
+            if (!(t == null)){
+                List<Journey> journeys = journeysO.getValue();
+                for (int i = 0; i < journeys.size(); i++) {
+                    if ( getMinutes(journeys.get(i).depTime().toLocalTime())  >= getMinutes(t)) {
+                        view.scrollTo(i);
+                        view.getSelectionModel().select(i);
+                        break;
+                    }
+                }
+            }
+        });
+
+
+
+
+
         return new SummaryUI(view, view.getSelectionModel().selectedItemProperty());
 
+
+    }
+
+    private static double getMinutes(LocalTime date ){
+
+        return date.getHour() * 60 + date.getMinute();
 
     }
 
