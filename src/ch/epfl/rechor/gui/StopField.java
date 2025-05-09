@@ -26,7 +26,6 @@ public record StopField(TextField textfield, ObservableValue<String> stopO) {
 
         SimpleObjectProperty<String> stopO = new SimpleObjectProperty<>("");
 
-
         Popup popup = new Popup();
         TextField textfield = new TextField();
 
@@ -39,12 +38,14 @@ public record StopField(TextField textfield, ObservableValue<String> stopO) {
         // do research
         SimpleObjectProperty<String> query = new SimpleObjectProperty<>("");
 
-        textfield.disabledProperty().subscribe(d -> {
-            if (d) {
-                stopO.set(query.get());
-                textfield.setText(query.get());
-            }
-            else {
+
+        textfield.focusedProperty().subscribe(f -> {
+            if (f) {
+                popup.show(textfield.getScene().getWindow());
+                textfield.boundsInLocalProperty().subscribe(b -> {
+                    popup.setAnchorX(textfield.localToScreen(b).getMinX());
+                    popup.setAnchorY(textfield.localToScreen(b).getMinY()); //because y coordinates go from up to down
+                } );
                 textfield.textProperty().subscribe(t ->{
                     List<String> result = stopIndex.stopsMatching(t, 30);
                     list.getItems().addAll(result);
@@ -56,31 +57,25 @@ public record StopField(TextField textfield, ObservableValue<String> stopO) {
 
                     }
                 });
-
+            }
+            else {
+                popup.hide();
+                stopO.set(query.get());
+                textfield.setText(query.get());
             }
         });
 
         textfield.addEventHandler(KeyEvent.KEY_PRESSED, event -> {
             if (event.getCode() == KeyCode.UP){
-
+                list.getSelectionModel().selectPrevious();
             }
             else if (event.getCode() == KeyCode.DOWN){
-                
+                list.getSelectionModel().selectNext();
             }
-
-
-
             event.consume();
         });
-
-
-
-
         //add results of query
         popup.getContent().add(list);
-
-
-
         return new StopField(textfield, stopO);
 }
 

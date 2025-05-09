@@ -39,12 +39,12 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
      */
     public static SummaryUI create(ObservableValue<List<Journey>> journeysO, ObservableValue<LocalTime> time) {
 
-        ListView view = new ListView();
+        ListView<Journey> view = new ListView<>();
         view.getStylesheets().add("summary.css");
 
         view.setCellFactory(j -> new JourneyListCell());
 
-        SimpleObjectProperty<Journey> selectedJourney = new SimpleObjectProperty(null);
+        SimpleObjectProperty<Journey> selectedJourney = new SimpleObjectProperty<>(null);
         journeysO.subscribe((List<Journey> journeys) -> {
             view.getItems().addAll(journeys);
             int selJourneyId = view.getSelectionModel().getSelectedIndex();
