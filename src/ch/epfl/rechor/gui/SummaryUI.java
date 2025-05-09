@@ -44,16 +44,11 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
 
         view.setCellFactory(j -> new JourneyListCell());
 
-        SimpleObjectProperty<Journey> selectedJourney = new SimpleObjectProperty<>(null);
         journeysO.subscribe((List<Journey> journeys) -> {
             view.getItems().addAll(journeys);
-            int selJourneyId = view.getSelectionModel().getSelectedIndex();
-
-            if (selJourneyId == -1) selectedJourney.set(null);
-            else selectedJourney.set(journeys.get(selJourneyId));
-
         });
-        return new SummaryUI(view, selectedJourney);
+
+        return new SummaryUI(view, view.getSelectionModel().selectedItemProperty());
 
 
     }

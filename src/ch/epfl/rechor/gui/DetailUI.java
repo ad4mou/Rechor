@@ -94,7 +94,8 @@ public record DetailUI(Node rootNode) {
 
 
         journeyO.subscribe(journey -> {
-
+            stepsGridPane.getChildren().clear();
+            hBox.getChildren().clear();
 
             boolean hasJourney = (journey != null);
 
@@ -208,7 +209,6 @@ public record DetailUI(Node rootNode) {
                 add(hBox, mapButton(journey));
                 add(hBox, calendarButton(journey));
             }
-
 
             // setting the visibility of the "Aucun Voyage" text
             noJourneyVBox.setVisible(!hasJourney);

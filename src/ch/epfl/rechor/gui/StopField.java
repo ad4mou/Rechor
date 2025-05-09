@@ -44,14 +44,15 @@ public record StopField(TextField textfield, ObservableValue<String> stopO) {
                 popup.show(textfield.getScene().getWindow());
                 textfield.boundsInLocalProperty().subscribe(b -> {
                     popup.setAnchorX(textfield.localToScreen(b).getMinX());
-                    popup.setAnchorY(textfield.localToScreen(b).getMinY()); //because y coordinates go from up to down
+                    popup.setAnchorY(textfield.localToScreen(b).getMaxY()); //because y coordinates go from up to down
                 } );
                 textfield.textProperty().subscribe(t ->{
                     List<String> result = stopIndex.stopsMatching(t, 30);
-                    list.getItems().addAll(result);
+                    list.getItems().setAll(result);
                     if (result.isEmpty()) query.set("");
                     else {
                         String selected = list.getSelectionModel().getSelectedItem();
+
                         if (selected == null) query.set(result.getFirst());
                         else query.set(selected);
 
@@ -66,13 +67,16 @@ public record StopField(TextField textfield, ObservableValue<String> stopO) {
         });
 
         textfield.addEventHandler(KeyEvent.KEY_PRESSED, event -> {
+
             if (event.getCode() == KeyCode.UP){
                 list.getSelectionModel().selectPrevious();
+                event.consume();
             }
             else if (event.getCode() == KeyCode.DOWN){
                 list.getSelectionModel().selectNext();
+                event.consume();
             }
-            event.consume();
+
         });
         //add results of query
         popup.getContent().add(list);

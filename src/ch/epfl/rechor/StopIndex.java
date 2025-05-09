@@ -35,6 +35,7 @@ public final class StopIndex {
      * @return a list of the stops that match the query, sorted by descending relevance
      */
     public List<String> stopsMatching(String query, int max) {
+        if (query == null) query = "";
         List<String> matchings;
 
         List<String> subqueries = Arrays.asList(query.split(" "));
