@@ -44,7 +44,7 @@ public record QueryUI(Node rootNode, ObservableValue<String> depStopO,
         StopField arrStop = StopField.create(stopIndex);
         arrStop.textfield().setPromptText("Nom de l'arrêt d'arrivée");
 
-        Button swap = new Button("<->");
+        Button swap = new Button("↔");
         swap.setOnAction(e -> {
             String s1 = depStop.textfield().getText();
             String s2 = arrStop.textfield().getText();

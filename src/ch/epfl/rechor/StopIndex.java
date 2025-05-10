@@ -35,7 +35,9 @@ public final class StopIndex {
      * @return a list of the stops that match the query, sorted by descending relevance
      */
     public List<String> stopsMatching(String query, int max) {
-        if (query == null) query = "";
+        if (query == null) throw new NullPointerException("Query is null");
+        if (query.isEmpty()) return stops.stream().limit(max).toList();
+
         List<String> matchings;
 
         List<String> subqueries = Arrays.asList(query.split(" "));
@@ -93,7 +95,6 @@ public final class StopIndex {
                 .map(s -> aliases.getOrDefault(s, s))
                 .distinct()
                 .toList();
-
 
         return matchings;
     }

@@ -16,9 +16,12 @@ import javafx.scene.Node;
 import javafx.scene.control.Cell;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.shape.Circle;
+import javafx.util.Pair;
 
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -46,7 +49,7 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
         view.setCellFactory(j -> new JourneyListCell());
 
         journeysO.subscribe((List<Journey> journeys) -> {
-            view.getItems().addAll(journeys);
+            view.getItems().setAll(journeys);
         });
 
         time.subscribe( t -> {
@@ -61,10 +64,6 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
                 }
             }
         });
-
-
-
-
 
         return new SummaryUI(view, view.getSelectionModel().selectedItemProperty());
 

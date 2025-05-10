@@ -56,6 +56,7 @@ public final class Main extends Application {
             stationNames.add(stations.name(i));
         }
         Collections.sort(stationNames);
+
         IntStream.range(0, aliases.size()).forEach(i -> map.put(aliases.alias(i), aliases.stationName(i)));
         StopIndex stopIndex = new StopIndex(stationNames, map);
 

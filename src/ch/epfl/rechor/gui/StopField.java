@@ -49,13 +49,11 @@ public record StopField(TextField textfield, ObservableValue<String> stopO) {
                 textfield.textProperty().subscribe(t ->{
                     List<String> result = stopIndex.stopsMatching(t, 30);
                     list.getItems().setAll(result);
+                    list.getSelectionModel().selectFirst();
                     if (result.isEmpty()) query.set("");
                     else {
-                        String selected = list.getSelectionModel().getSelectedItem();
-
-                        if (selected == null) query.set(result.getFirst());
-                        else query.set(selected);
-
+                        list.getSelectionModel().selectedItemProperty()
+                                .subscribe( s -> query.set(s));
                     }
                 });
             }

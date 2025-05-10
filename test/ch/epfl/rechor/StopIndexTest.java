@@ -1,9 +1,13 @@
 package ch.epfl.rechor;
 
+import ch.epfl.rechor.timetable.CachedTimeTable;
+import ch.epfl.rechor.timetable.Stations;
+import ch.epfl.rechor.timetable.TimeTable;
+import ch.epfl.rechor.timetable.mapped.FileTimeTable;
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
-import java.util.Map;
+import java.nio.file.Path;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -26,6 +30,21 @@ class StopIndexTest {
 
         List<String> results = index.stopsMatching("losanna", 10);
         assertEquals(List.of("Lausanne"), results);
+    }
+
+    @Test
+    void withEmpty() throws Exception{
+        TimeTable TT = new CachedTimeTable(FileTimeTable.in(Path.of("timetable-19")));
+        Stations stations = TT.stations();
+        List<String> stationNames = new ArrayList<>();
+        for (int i = 0; i < stations.size(); i++) {
+            stationNames.add(stations.name(i));
+        }
+        Collections.sort(stationNames);
+        StopIndex stopIndex = new StopIndex(stationNames, new HashMap<>());
+
+        System.out.println(stopIndex.stopsMatching("", 30));
+
     }
 
     @Test
@@ -61,6 +80,7 @@ class StopIndexTest {
         results = index.stopsMatching("lôzane", 10);
         assertEquals(List.of("Lausanne"), results);
     }
+
 
     @Test
     void testNoMatchReturnsEmpty() {
