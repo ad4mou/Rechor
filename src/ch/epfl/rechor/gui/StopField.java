@@ -20,8 +20,24 @@ import java.security.Key;
 import java.util.List;
 
 
+/**
+ * A UI component that combines a TextField with a dynamic popup list of station suggestions.
+ * As the user types, this field queries a StopIndex to display matching stop names, allowing
+ * quick selection via keyboard or mouse.
+ *
+ * @param textfield the text field where the user enters the stop name
+ * @param stopO     an observable value representing the selected or confirmed stop name
+ */
 public record StopField(TextField textfield, ObservableValue<String> stopO) {
 
+    /**
+     * Creates a new StopField using the given stop index to provide auto-completion suggestions.
+     * A popup appears showing a list of up to 30 matching stops. The user can navigate the list
+     * with the up and down arrow keys, and the final selection is stored in stopO.
+     *
+     * @param stopIndex the @link StopIndex used to retrieve matching stop names
+     * @return a StopField with a bound popup suggestion list and observable stop value
+     */
     public static StopField create(StopIndex stopIndex) {
 
         SimpleObjectProperty<String> stopO = new SimpleObjectProperty<>("");
@@ -81,6 +97,11 @@ public record StopField(TextField textfield, ObservableValue<String> stopO) {
         return new StopField(textfield, stopO);
 }
 
+    /**
+     * Sets the stop field's text and updates the observable stop value.
+     *
+     * @param stop the stop name to set in the text field and observable
+     */
 public void setTo(String stop) {
     textfield.setText(stop);
     if (stopO instanceof SimpleObjectProperty<String> stopObs) stopObs.set(stop);

@@ -33,14 +33,31 @@ public final class Main extends Application {
     private ObservableValue<List<Journey>> journeysO;
     private Profile profile;
 
+    /**
+     * Launches the javafx application.
+     * @param args
+     */
     public static void main(String[] args) {
         launch(args);
     }
 
+    /**
+     * Constructs a new Main instance.
+     *
+     * @throws Exception if an error occurs during construction
+     */
     public Main() throws Exception {
     }
 
 
+    /**
+     * Starts the JavaFX application by setting up the user interface and data.
+     * This method initializes the timetable, router, and UI components. These results are then
+     * displayed in summary and detail views.
+     *
+     * @param primaryStage the main window of the application
+     * @throws Exception if an error occurs during initialization
+     */
     @Override
     public void start(Stage primaryStage) throws Exception {
         TimeTable TT = new CachedTimeTable(FileTimeTable.in(Path.of("timetable-19"))); //nom à changer

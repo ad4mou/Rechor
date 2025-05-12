@@ -21,10 +21,31 @@ import java.time.temporal.ChronoField;
  *	@author:      Adam Damou (391907)
  *  @author: Sacha Barnave-Gaffney (391280)
  */
+
+/**
+ * A record representing the user interface component for querying journeys.
+ * This UI allows users to input departure and arrival stops, select a date,
+ * and enter a time.
+ *
+ * @param rootNode the root Node of the query UI
+ * @param depStopO the observable value for the departure stop
+ * @param arrStopO the observable value for the arrival stop
+ * @param dateO    the observable value for the selected date
+ * @param timeO    the observable value for the selected time
+ */
 public record QueryUI(Node rootNode, ObservableValue<String> depStopO,
                       ObservableValue<String> arrStopO, ObservableValue<LocalDate> dateO,
                       ObservableValue<LocalTime> timeO) {
 
+/**
+ * Creates a new QueryUI based on the given stop index.
+ * This method sets up the graphical components including stop fields, date picker,
+ * and time input, and arranges them in a vertical layout. It also defines the behavior
+ * of the swap button used to exchange departure and arrival stops.
+ *
+ * @param stopIndex the StopIndex used to validate and complete stop names
+ * @return a new QueryUI instance containing the constructed UI and observable values
+ */
     public static QueryUI create(StopIndex stopIndex){
         VBox vBox = new VBox();
         vBox.getStylesheets().add("query.css");
