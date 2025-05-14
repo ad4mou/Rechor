@@ -40,7 +40,7 @@ public final class StopIndex {
 
         List<String> matchings;
 
-        List<String> subqueries = Arrays.asList(query.split(" "));
+        List<String> subqueries = Arrays.asList(query.split("\s+"));
 
         boolean containsUppercase = query.chars().anyMatch(Character::isUpperCase);
         int flags = Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE;

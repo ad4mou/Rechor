@@ -69,8 +69,9 @@ public record QueryUI(Node rootNode, ObservableValue<String> depStopO,
         swap.setOnAction(e -> {
             String s1 = depStop.textfield().getText();
             String s2 = arrStop.textfield().getText();
-            depStop.textfield().setText(s2);
-            arrStop.textfield().setText(s1);
+            depStop.setTo(s2);
+            arrStop.setTo(s1);
+
         });
 
         addAll(hBox1, dep, depStop.textfield(), swap, arr, arrStop.textfield());
@@ -107,10 +108,6 @@ public record QueryUI(Node rootNode, ObservableValue<String> depStopO,
     private static <E extends Pane> void addAll(E parent, Node... nodes) {
         parent.getChildren().addAll(nodes);
 
-    }
-
-    private static <E extends Pane> void add(E parent, Node node) {
-        parent.getChildren().add(node);
     }
 
 }

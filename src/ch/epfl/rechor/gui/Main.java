@@ -43,7 +43,6 @@ public final class Main extends Application {
 
     /**
      * Constructs a new Main instance.
-     *
      * @throws Exception if an error occurs during construction
      */
     public Main() throws Exception {
@@ -121,16 +120,6 @@ public final class Main extends Application {
                 scene.lookup("#depStop").requestFocus());
 
 
-    }
-
-    //useful methods to clean the cod
-    private static <E extends Pane> void addAll(E parent, Node... nodes) {
-        parent.getChildren().addAll(nodes);
-
-    }
-
-    private static <E extends Pane> void add(E parent, Node node) {
-        parent.getChildren().add(node);
     }
 
     static int stationId(Stations stations, String stationName) {
