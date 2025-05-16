@@ -27,6 +27,8 @@ public record Router(TimeTable TT) {
      * @return the profile of all optimal journeys to reach the given destination at the given date
      */
     public Profile profile(LocalDate date, int arrStationId) {
+        System.out.println("date = " + date);
+        System.out.println("arrStationId = " + TT.stations().name(arrStationId));
 
         Profile.Builder profile = new Profile.Builder(TT, date, arrStationId); //profil vide
         Connections connections = TT.connectionsFor(date);

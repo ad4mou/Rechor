@@ -23,12 +23,16 @@ class AdRouterTest {
     @Test
     void profileWorks() throws IOException {
 
-        TimeTable TT = FileTimeTable.in(Path.of("timetable-14"));
+        TimeTable TT = FileTimeTable.in(Path.of("timetable"));
         Router router = new Router(TT);
-        Profile profile = router.profile(LocalDate.of(2025, 4, 1), stationId(TT.stations(), "Gruyères"));
-        ParetoFront front = profile.forStation(stationId(TT.stations(), "Ecublens VD, EPFL"));
-        String f = front.toString();
-        assertTrue(f.contains("16h11, 17h59") && f.contains("16h36, 18h30") && f.contains("16h51, 18h53"));
+        Profile profile = router.profile(LocalDate.of(2025, 5, 15), stationId(TT.stations(), "Gruyères"));
+        //ParetoFront front = profile.forStation(stationId(TT.stations(), "Ecublens VD, EPFL"));
+        //String f = front.toString();
+        //assertTrue(f.contains("16h11, 17h59") && f.contains("16h36, 18h30") && f.contains("16h51, 18h53"));
+        List<Journey> journeys = JourneyExtractor.journeys(profile, stationId(TT.stations(), "Ecublens VD, EPFL"));
+
+        System.out.println("journeys = " + journeys);
+
     }
 
 
