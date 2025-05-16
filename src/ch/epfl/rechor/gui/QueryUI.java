@@ -37,6 +37,14 @@ public record QueryUI(Node rootNode, ObservableValue<String> depStopO,
                       ObservableValue<String> arrStopO, ObservableValue<LocalDate> dateO,
                       ObservableValue<LocalTime> timeO) {
 
+    private static final TextFormatter<LocalTime> timeFormatter = new TextFormatter<>(
+            new LocalTimeStringConverter(new DateTimeFormatterBuilder()
+                    .appendValue(ChronoField.HOUR_OF_DAY, 2)
+                    .appendLiteral(":")
+                    .appendValue(ChronoField.MINUTE_OF_HOUR, 2)
+                    .toFormatter(),
+                    DateTimeFormatter.ofPattern("H:mm")));
+
 /**
  * Creates a new QueryUI based on the given stop index.
  * This method sets up the graphical components including stop fields, date picker,
@@ -83,16 +91,8 @@ public record QueryUI(Node rootNode, ObservableValue<String> depStopO,
         Label hour = new Label("Heure\u202f:");
         TextField time = new TextField();
 
-        DateTimeFormatter hourToStr = new DateTimeFormatterBuilder()
-                .appendValue(ChronoField.HOUR_OF_DAY, 2)
-                .appendLiteral(":")
-                .appendValue(ChronoField.MINUTE_OF_HOUR, 2)
-                .toFormatter();
 
-        DateTimeFormatter strToDate = DateTimeFormatter.ofPattern("H:mm");
 
-        LocalTimeStringConverter sc = new LocalTimeStringConverter(hourToStr, strToDate);
-        TextFormatter<LocalTime> timeFormatter = new TextFormatter<>(sc);
         time.setTextFormatter(timeFormatter);
         time.setId("time");
 
