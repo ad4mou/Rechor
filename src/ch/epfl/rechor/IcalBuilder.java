@@ -19,6 +19,15 @@ import java.util.List;
 public final class IcalBuilder {
     private final StringBuilder event;
     private final List<Component> components;
+    private static final DateTimeFormatter formatter = new DateTimeFormatterBuilder()
+            .appendValue(ChronoField.YEAR_OF_ERA, 4)
+            .appendValue(ChronoField.MONTH_OF_YEAR, 2)
+            .appendValue(ChronoField.DAY_OF_MONTH, 2)
+            .appendLiteral("T")
+            .appendValue(ChronoField.HOUR_OF_DAY, 2)
+            .appendValue(ChronoField.MINUTE_OF_HOUR, 2)
+            .appendValue(ChronoField.SECOND_OF_MINUTE, 2)
+            .toFormatter();
 
     /**
      * Constructor for IcalBuilder
@@ -26,6 +35,7 @@ public final class IcalBuilder {
     public IcalBuilder() {
         event = new StringBuilder();
         components = new ArrayList<>();
+
     }
 
     /**
@@ -63,16 +73,6 @@ public final class IcalBuilder {
      * @return the event with this attribute added to it
      */
     public IcalBuilder add(Name name, LocalDateTime dateTime) {
-        DateTimeFormatter formatter = new DateTimeFormatterBuilder()
-                .appendValue(ChronoField.YEAR_OF_ERA, 4)
-                .appendValue(ChronoField.MONTH_OF_YEAR, 2)
-                .appendValue(ChronoField.DAY_OF_MONTH, 2)
-                .appendLiteral("T")
-                .appendValue(ChronoField.HOUR_OF_DAY, 2)
-                .appendValue(ChronoField.MINUTE_OF_HOUR, 2)
-                .appendValue(ChronoField.SECOND_OF_MINUTE, 2)
-                .toFormatter();
-
         event.append(name)
                 .append(":")
                 .append(formatter.format(dateTime))

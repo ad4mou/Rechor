@@ -18,6 +18,11 @@ import java.time.temporal.ChronoField;
  * This class contains all the methods to format the data(durations, dates, Destination, etc...)
  */
 public final class FormatterFr {
+    private static final DateTimeFormatter fmt = new DateTimeFormatterBuilder()
+            .appendValue(ChronoField.HOUR_OF_DAY)
+            .appendLiteral('h')
+            .appendValue(ChronoField.MINUTE_OF_HOUR, 2)
+            .toFormatter();
 
     /**
      * private constructor to make it impossible to instantiate this class
@@ -43,12 +48,6 @@ public final class FormatterFr {
      * @return the date with just hours and minutes in format "16h30"
      */
     public static String formatTime(LocalDateTime dateTime) {
-        DateTimeFormatter fmt = new DateTimeFormatterBuilder()
-                .appendValue(ChronoField.HOUR_OF_DAY)
-                .appendLiteral('h')
-                .appendValue(ChronoField.MINUTE_OF_HOUR, 2)
-                .toFormatter();
-
         return fmt.format(dateTime);
     }
 

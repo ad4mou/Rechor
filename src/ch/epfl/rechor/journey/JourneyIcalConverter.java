@@ -30,16 +30,6 @@ public final class JourneyIcalConverter {
      * @return A string in iCalendar format representing the event
      */
     public static String toIcalendar(Journey journey) {
-        IcalBuilder trip = new IcalBuilder();
-        trip.begin(VCALENDAR);
-        trip.add(VERSION, "2.0");
-        trip.add(PRODID, "ReCHor");
-        trip.begin(VEVENT);
-        trip.add(UID, UUID.randomUUID().toString());
-        trip.add(DTSTAMP, LocalDateTime.now());
-        trip.add(DTSTART, journey.depTime());
-        trip.add(DTEND, journey.arrTime());
-        trip.add(SUMMARY, journey.depStop().name() + " → " + journey.arrStop().name());
 
         StringJoiner legs = new StringJoiner("\\n");
         for (Journey.Leg leg : journey.legs()) {
@@ -48,11 +38,19 @@ public final class JourneyIcalConverter {
                 case Journey.Leg.Transport t -> legs.add(formatLeg(t));
             }
         }
-
-        trip.add(IcalBuilder.Name.DESCRIPTION, legs.toString());
-        trip.end();
-        trip.end();
-
-        return trip.build();
+        return new IcalBuilder()
+            .begin(VCALENDAR)
+            .add(VERSION, "2.0")
+                .add(PRODID, "ReCHor")
+            .begin(VEVENT)
+            .add(UID, UUID.randomUUID().toString())
+            .add(DTSTAMP, LocalDateTime.now())
+            .add(DTSTART, journey.depTime())
+            .add(DTEND, journey.arrTime())
+            .add(SUMMARY, journey.depStop().name() + " → " + journey.arrStop().name())
+            .add(IcalBuilder.Name.DESCRIPTION, legs.toString())
+            .end()
+            .end()
+            .build();
     }
 }

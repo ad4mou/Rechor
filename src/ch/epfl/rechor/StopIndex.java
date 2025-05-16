@@ -89,11 +89,10 @@ public final class StopIndex {
         matchings = scores.entrySet().stream()
                 .sorted(Map.Entry.<String, Integer>comparingByValue().reversed())
                 .filter( entry -> entry.getValue() > 0)
-                .distinct()
-                .limit(max)
                 .map(Map.Entry::getKey)
                 .map(s -> aliases.getOrDefault(s, s))
                 .distinct()
+                .limit(max)
                 .toList();
 
         return matchings;
