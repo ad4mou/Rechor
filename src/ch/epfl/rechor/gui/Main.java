@@ -59,7 +59,7 @@ public final class Main extends Application {
      */
     @Override
     public void start(Stage primaryStage) throws Exception {
-        TimeTable TT = new CachedTimeTable(FileTimeTable.in(Path.of("timetable-19"))); //nom à changer
+        TimeTable TT = new CachedTimeTable(FileTimeTable.in(Path.of("timetable"))); //nom à changer
         Router router = new Router(TT);
 
         //Creation des listes de stations
@@ -90,17 +90,34 @@ public final class Main extends Application {
 
         journeysO = Bindings.createObjectBinding(
                 () -> {
-
-                    arr.subscribe(a -> {
-                        if (a.isEmpty() || date.getValue() == null) profile = null;
-                        else profile = router.profile(date.getValue(), stationId(stations, a));
+                    /*arr.subscribe(a -> {
+                        LocalDate dateValue = date.getValue();
+                        int id = stationId(stations, a);
+                        if (a.isEmpty() || dateValue == null) profile = null;
+                        else if (profile == null || id != profile.arrStationId()) {
+                            System.out.println(id);
+                            profile = router.profile(dateValue, id);
+                        }
                     });
                     date.subscribe(d -> {
-                        if (d == null || arr.getValue().isEmpty()) profile = null;
-                        else profile = router.profile(d, stationId(stations, arr.getValue()));
-                    });
+                        String arrStop = arr.getValue();
+                        if (d == null || arrStop.isEmpty()) profile = null;
+                        else if (profile == null || !d.equals(profile.date()))
+                            profile = router.profile(d, stationId(stations, arrStop));
+                    });*/
+                    String arrStop = arr.getValue();
+                    LocalDate dateValue = date.getValue();
+                    System.out.println(dateValue.toString());
+                    String depStop = dep.getValue();
+                    int id = stationId(stations, arrStop);
+
+                    if (arrStop.isEmpty() || depStop.isEmpty() || dateValue == null) profile = null;
+                    else if (profile == null || !dateValue.equals(profile.date()) || id != profile.arrStationId()){
+                        profile = router.profile(dateValue, id);
+                    }
+
                     if (profile == null ) return new ArrayList<>();
-                    else return JourneyExtractor.journeys(profile, stationId(stations, dep.getValue()));
+                    else return JourneyExtractor.journeys(profile, stationId(stations, depStop));
                 }, dep, arr, date
         );
 

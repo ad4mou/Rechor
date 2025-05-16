@@ -87,6 +87,7 @@ public record QueryUI(Node rootNode, ObservableValue<String> depStopO,
         Label date = new Label("Date\u202f:");
         DatePicker datePicker = new DatePicker();
         datePicker.setId("date");
+        datePicker.setValue(LocalDate.now());
 
         Label hour = new Label("Heure\u202f:");
         TextField time = new TextField();
@@ -95,6 +96,7 @@ public record QueryUI(Node rootNode, ObservableValue<String> depStopO,
 
         time.setTextFormatter(timeFormatter);
         time.setId("time");
+        time.setText(LocalTime.now().format(DateTimeFormatter.ofPattern("H:mm")));
 
 
         addAll(hBox2, date, datePicker, hour, time);

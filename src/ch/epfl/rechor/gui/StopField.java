@@ -84,10 +84,20 @@ public record StopField(TextField textfield, ObservableValue<String> stopO) {
 
             if (event.getCode() == KeyCode.UP){
                 list.getSelectionModel().selectPrevious();
+                int index = list.getSelectionModel().getSelectedIndex() - 1;
+                if (index >= 0){
+                    list.getSelectionModel().selectPrevious();
+                    list.scrollTo(index);
+                }
                 event.consume();
             }
             else if (event.getCode() == KeyCode.DOWN){
-                list.getSelectionModel().selectNext();
+                int index = list.getSelectionModel().getSelectedIndex() + 1;
+                if (index < list.getItems().size()){
+                    list.getSelectionModel().selectNext();
+                    list.scrollTo(index);
+                }
+
                 event.consume();
             }
 

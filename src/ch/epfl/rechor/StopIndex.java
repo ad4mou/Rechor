@@ -42,6 +42,7 @@ public final class StopIndex {
 
         List<String> subqueries = Arrays.asList(query.split("\s+"));
 
+
         boolean containsUppercase = query.chars().anyMatch(Character::isUpperCase);
         int flags = Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE;
         Pattern RE = containsUppercase ? Pattern.compile("[aceiou]") : Pattern.compile("[aceiou]", flags);
@@ -60,7 +61,10 @@ public final class StopIndex {
                         .collect(Collectors.joining()))
                 .toList();
 
-        List<Pattern> patterns = subqueries.stream().map(p -> Pattern.compile(p, flags)).toList();
+        List<Pattern> patterns = subqueries.stream().map(p -> {
+            if (p.equals(p.toLowerCase()))  return Pattern.compile(p, flags);
+            else return Pattern.compile(p);
+        }).toList();
 
 
         matchings = Stream.concat(stops.stream(), aliases.keySet().stream())
