@@ -7,8 +7,6 @@ import java.time.LocalDate;
  *  @author: Sacha Barnave-Gaffney (391280)
  */
 
-
-
 /**
  * Represents a timetable that caches data to avoid redundant loading
  */
@@ -81,17 +79,12 @@ public final class CachedTimeTable implements TimeTable{
      */
     @Override
     public Trips tripsFor(LocalDate d) {
-        if (trips == null) {
-            date = d;
+        if (!d.equals(date)){
+            this.date= d;
+            connections= underlyingTimeTable.connectionsFor(date);
             trips = underlyingTimeTable.tripsFor(date);
-            return trips;
-        }else if (date.equals(d)) {
-            return trips;
-        }else {
-            date = d;
-            trips= underlyingTimeTable.tripsFor(date);
-            return trips;
         }
+        return trips;
     }
 
     /**
@@ -100,19 +93,11 @@ public final class CachedTimeTable implements TimeTable{
      */
     @Override
     public Connections connectionsFor(LocalDate d) {
-        if (connections == null) {
+        if (!d.equals(date)){
             this.date= d;
             connections= underlyingTimeTable.connectionsFor(date);
-            return connections;
+            trips = underlyingTimeTable.tripsFor(date);
         }
-        else if (date.equals(d)) {
-            return connections;
-        }
-
-        else {
-            date = d;
-            connections = underlyingTimeTable.connectionsFor(date);
-            return connections;
-        }
+        return connections;
     }
 }
