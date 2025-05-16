@@ -1,6 +1,5 @@
 package ch.epfl.rechor;
 
-import java.awt.event.PaintEvent;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -43,8 +42,6 @@ public final class StopIndex {
 
         List<String> subqueries = Arrays.asList(query.split("\s+"));
 
-
-        boolean containsUppercase = query.chars().anyMatch(Character::isUpperCase);
         Pattern RE = Pattern.compile("[aceiou]");
 
 
@@ -85,23 +82,19 @@ public final class StopIndex {
                     score *= 4;
                 else if (end == s.length() - 1 || !Character.isLetter(s.charAt(s.length() - 1)))
                     score *= 2;
-                scores.merge(s, score, Integer::sum);
+                scores.merge(aliases.getOrDefault(s, s), score, Integer::sum);
             }
         }));
 
         matchings = stops.stream()
-                .filter(scores::containsKey)
-                .filter( s -> scores.get(s)> 0)
-                .sorted((s1, s2) -> scores.get(s1).compareTo(scores.get(s2)))
-                //.sorted(Map.Entry.<String, Integer>comparingByValue().reversed())
                 .map(s -> aliases.getOrDefault(s, s))
                 .distinct()
+                .filter(scores::containsKey)
+                .filter( s -> scores.get(s)> 0)
+                .sorted((s1, s2) -> Integer.compare(scores.get(s2), scores.get(s1)))
                 .limit(max)
                 .toList();
 
         return matchings;
     }
-
-    record score(String stop, int score){}
-
 }

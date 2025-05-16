@@ -1,7 +1,6 @@
 package ch.epfl.rechor.journey;
 
 import ch.epfl.rechor.Bits32_24_8;
-import ch.epfl.rechor.PackedRange;
 import ch.epfl.rechor.timetable.*;
 
 import java.time.LocalDate;

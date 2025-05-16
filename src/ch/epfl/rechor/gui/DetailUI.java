@@ -7,7 +7,6 @@ import ch.epfl.rechor.journey.JourneyIcalConverter;
 import ch.epfl.rechor.journey.Stop;
 import javafx.beans.value.ObservableValue;
 import javafx.geometry.Bounds;
-import javafx.geometry.Point2D;
 import javafx.geometry.Pos;
 import javafx.geometry.VPos;
 import javafx.scene.Node;

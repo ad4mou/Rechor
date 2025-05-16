@@ -15,6 +15,9 @@ import static ch.epfl.rechor.Preconditions.checkArgument;
 public class PackedCriteria {
     private static final int MIN_CONSTANT = 240;
     private static final int MASK_12BITS = 4095;
+    private static final int MASK_7BITS = 127;
+    private static final long MASK_DEPMINS = 0x8007FFFFFFFFFFFFL;
+    private static final long MASK_CRITERIA = 0xFFFFFFFF00000000L;
 
 
     private PackedCriteria() {
@@ -58,7 +61,7 @@ public class PackedCriteria {
         checkArgument(hasDepMins(criteria));
 
         criteria = criteria >>> 51;
-        criteria = criteria & 0xFFF;
+        criteria = criteria & MASK_12BITS;
 
         return MASK_12BITS - (int) criteria - MIN_CONSTANT;
     }
@@ -80,7 +83,7 @@ public class PackedCriteria {
      */
     public static int changes(long criteria) {
         criteria = criteria >>> 32;
-        criteria = criteria & 127;
+        criteria = criteria & MASK_7BITS;
 
         return (int) criteria;
     }
@@ -117,7 +120,7 @@ public class PackedCriteria {
      * @return The packed criteria with the departure minutes removed
      */
     public static long withoutDepMins(long criteria) {
-        return criteria & 0x8007FFFFFFFFFFFFL;
+        return criteria & MASK_DEPMINS;
     }
 
     /**
@@ -149,6 +152,6 @@ public class PackedCriteria {
      * @return The packed criteria with the updated payload
      */
     public static long withPayload(long criteria, int payload1) {
-        return (criteria & 0xFFFFFFFF00000000L) | Integer.toUnsignedLong(payload1);
+        return (criteria & MASK_CRITERIA) | Integer.toUnsignedLong(payload1);
     }
 }
