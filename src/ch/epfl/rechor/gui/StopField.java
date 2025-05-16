@@ -14,10 +14,13 @@ import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.stage.Popup;
+import javafx.util.Subscription;
 
 import java.beans.EventHandler;
 import java.security.Key;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Flow;
 
 
 /**
@@ -29,6 +32,8 @@ import java.util.List;
  * @param stopO     an observable value representing the selected or confirmed stop name
  */
 public record StopField(TextField textfield, ObservableValue<String> stopO) {
+
+
 
     /**
      * Creates a new StopField using the given stop index to provide auto-completion suggestions.
@@ -54,15 +59,17 @@ public record StopField(TextField textfield, ObservableValue<String> stopO) {
         // do research
         SimpleObjectProperty<String> query = new SimpleObjectProperty<>("");
 
+        List<Subscription> subscriptions = new ArrayList<>();
 
         textfield.focusedProperty().subscribe(f -> {
             if (f) {
                 popup.show(textfield.getScene().getWindow());
-                textfield.boundsInLocalProperty().subscribe(b -> {
+                subscriptions.add(textfield.boundsInLocalProperty().subscribe(b -> {
                     popup.setAnchorX(textfield.localToScreen(b).getMinX());
                     popup.setAnchorY(textfield.localToScreen(b).getMaxY()); //because y coordinates go from up to down
-                } );
-                textfield.textProperty().subscribe(t ->{
+                } ));
+
+                subscriptions.add(textfield.textProperty().subscribe(t ->{
                     List<String> result = stopIndex.stopsMatching(t, 30);
                     list.getItems().setAll(result);
                     list.getSelectionModel().selectFirst();
@@ -71,9 +78,10 @@ public record StopField(TextField textfield, ObservableValue<String> stopO) {
                         list.getSelectionModel().selectedItemProperty()
                                 .subscribe( s -> query.set(s));
                     }
-                });
+                }));
             }
             else {
+                subscriptions.clear();
                 popup.hide();
                 stopO.set(query.get());
                 textfield.setText(query.get());

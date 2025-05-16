@@ -41,13 +41,13 @@ public class JourneyExtractor {
             final int changes = changes(criteria);
 
             // getting all the useful indexed data from the profile's timetable
-            TimeTable TT = profile.timeTable();
-            Stations stations = TT.stations();
-            Connections connections = TT.connectionsFor(profile.date());
+            TimeTable timetable = profile.timeTable();
+            Stations stations = timetable.stations();
+            Connections connections = timetable.connectionsFor(profile.date());
             LocalDateTime midnight = profile.date().atTime(0, 0);
-            Routes routes = TT.routes();
-            Trips trips = TT.tripsFor(profile.date());
-            Transfers transfers = TT.transfers();
+            Routes routes = timetable.routes();
+            Trips trips = timetable.tripsFor(profile.date());
+            Transfers transfers = timetable.transfers();
 
             List<Leg> legs = new ArrayList<>(changes * 2 + 1);
             int arrId = 0;
@@ -75,36 +75,36 @@ public class JourneyExtractor {
                 }
 
                 int depStopId = connections.depStopId(connectionId);
-                int depId = TT.stationId(depStopId);
-                Stop depStop = stop(depId, depStopId, TT, stations);
+                int depId = timetable.stationId(depStopId);
+                Stop depStop = stop(depId, depStopId, timetable, stations);
 
                 // if necessary, add a Foot leg to the journey before the first Transport leg
                 if ((i == 0) && (depStationId != depId)) {
                     legs.add(foot(depStationId, depStationId, depId,
                                 connections.depStopId(connectionId), depMins(criteria),
-                                TT, stations, transfers, midnight));
+                                timetable, stations, transfers, midnight));
                 }
 
                 //Add a Foot Leg for the transfer between transports
                 else if (i > 0) {
                     legs.add(foot(arrId, arrStopId, depId,
                             connections.depStopId(connectionId),
-                            connections.arrMins(arrConnectionId), TT, stations, transfers,
+                            connections.arrMins(arrConnectionId), timetable, stations, transfers,
                             midnight));
                 }
 
                 arrConnectionId = nextc[intStopNumber];
                 arrStopId = connections.arrStopId(nextc[intStopNumber]);
-                arrId = TT.stationId(arrStopId);
+                arrId = timetable.stationId(arrStopId);
 
-                Stop arrStop = stop(arrId, arrStopId, TT, stations);
+                Stop arrStop = stop(arrId, arrStopId, timetable, stations);
 
                 //creating the intermediate stops of the Transport Leg
                 List<Leg.IntermediateStop> intStops = new ArrayList<>();
                 int j = 1;
                 while (j <= intStopNumber) {
-                    int intStationID = TT.stationId(connections.depStopId(nextc[j]));
-                    intStops.add(intStop(intStationID, nextc[j - 1], nextc[j], TT, stations,
+                    int intStationID = timetable.stationId(connections.depStopId(nextc[j]));
+                    intStops.add(intStop(intStationID, nextc[j - 1], nextc[j], timetable, stations,
                             connections, midnight));
                     j++;
                 }
@@ -116,7 +116,7 @@ public class JourneyExtractor {
                 if ((i == changes) && (arrId != finalArrStationId)) {
                     legs.add(foot(arrId, arrStopId,
                             finalArrStationId, finalArrStationId,
-                            connections.arrMins(arrConnectionId), TT, stations, transfers,
+                            connections.arrMins(arrConnectionId), timetable, stations, transfers,
                             midnight));
                 }
             }
@@ -130,9 +130,9 @@ public class JourneyExtractor {
 
 
     //Methods to make the code more readable
-    private static Stop stop(int stationId, int stopId, TimeTable TT, Stations stations) {
+    private static Stop stop(int stationId, int stopId, TimeTable timetable, Stations stations) {
         String station = stations.name(stationId);
-        String platform = TT.platformName(stopId);
+        String platform = timetable.platformName(stopId);
         double longitude = stations.longitude(stationId);
         double latitude = stations.latitude(stationId);
         return new Stop(station, platform, longitude, latitude);
@@ -153,11 +153,11 @@ public class JourneyExtractor {
     }
 
     private static Leg.Foot foot(int depId, int depStopId, int arrId, int arrStopId,
-                                 int depMins, TimeTable TT, Stations stations,
+                                 int depMins, TimeTable timetable, Stations stations,
                                  Transfers transfers, LocalDateTime midnight) {
-        Stop depStop = stop(depId, depStopId, TT, stations);
+        Stop depStop = stop(depId, depStopId, timetable, stations);
         LocalDateTime depTime = midnight.plusMinutes(depMins);
-        Stop arrStop = stop(arrId, arrStopId, TT, stations);
+        Stop arrStop = stop(arrId, arrStopId, timetable, stations);
         LocalDateTime arrTime = midnight.plusMinutes(depMins +
                     transfers.minutesBetween(depId, arrId));
 
@@ -166,10 +166,10 @@ public class JourneyExtractor {
     }
 
     private static Leg.IntermediateStop intStop(int intStationID, int arrivingConnection,
-                                                int departingConnection, TimeTable TT,
+                                                int departingConnection, TimeTable timetable,
                                                 Stations stations, Connections connections,
                                                 LocalDateTime midnight) {
-        Stop intStop = stop(intStationID, connections.depStopId(departingConnection), TT, stations);
+        Stop intStop = stop(intStationID, connections.depStopId(departingConnection), timetable, stations);
         LocalDateTime arrTime = midnight.plusMinutes(connections.arrMins(arrivingConnection)) ;
         LocalDateTime depTime = midnight.plusMinutes(connections.depMins(departingConnection));
 

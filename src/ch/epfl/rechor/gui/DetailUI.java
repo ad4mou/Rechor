@@ -144,7 +144,7 @@ public record DetailUI(Node rootNode) {
 
                             String platform = stop.platformName();
                             Text depPlatform = new Text();
-                            if (!platform.isEmpty()) depPlatform.setText("voie " + platform);
+                            if (platform != null) depPlatform.setText("voie " + platform);
                             depPlatform.getStyleClass().add("departure");
 
                             GridPane.setConstraints(depPlatform, 3, currentRow);
@@ -196,7 +196,7 @@ public record DetailUI(Node rootNode) {
                             Text arrStation = new Text(arrStop.name());
                             Text arrPlatform = new Text();
                             String ap = arrStop.platformName();
-                            if (!ap.isEmpty()) arrPlatform.setText("voie " + ap);
+                            if (ap != null) arrPlatform.setText("voie " + ap);
 
                             currentRow++;
                             GridPane.setConstraints(arrTime, 0, currentRow);

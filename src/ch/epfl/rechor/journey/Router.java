@@ -17,9 +17,9 @@ import static ch.epfl.rechor.journey.PackedCriteria.*;
 
 /**
  * represents an object that can calculate all the optimal journeys to reach a certain destination
- * @param TT the timetable containing all the data
+ * @param timetable the timetable containing all the data
  */
-public record Router(TimeTable TT) {
+public record Router(TimeTable timetable) {
 
     /**
      * @param date the date of all the optimal journeys, i.e. the date of the profile
@@ -27,15 +27,15 @@ public record Router(TimeTable TT) {
      * @return the profile of all optimal journeys to reach the given destination at the given date
      */
     public Profile profile(LocalDate date, int arrStationId) {
-//        System.out.println("connections size " + TT.connectionsFor(date).size());
+//        System.out.println("connections size " + timetable.connectionsFor(date).size());
 
-        Profile.Builder profile = new Profile.Builder(TT, date, arrStationId); //profil vide
-        Connections connections = TT.connectionsFor(date);
-        Transfers transfers = TT.transfers();
+        Profile.Builder profile = new Profile.Builder(timetable, date, arrStationId); //profil vide
+        Connections connections = timetable.connectionsFor(date);
+        Transfers transfers = timetable.transfers();
 
-        final int size = TT.connectionsFor(date).size();
+        final int size = timetable.connectionsFor(date).size();
 
-        int[] walkTime = new int[TT.stations().size()];
+        int[] walkTime = new int[timetable.stations().size()];
 
         Arrays.fill(walkTime, -1);
 
@@ -58,7 +58,7 @@ public record Router(TimeTable TT) {
 
             ParetoFront.Builder f = new ParetoFront.Builder();
             //f.clear();//frontière f vide
-            arrl = TT.stationId(connections.arrStopId(i)); //arrl
+            arrl = timetable.stationId(connections.arrStopId(i)); //arrl
             int arrmins = connections.arrMins(i);
             //Option 1
             if (walkTime[arrl] != -1) { //s'il existe un changement
@@ -93,12 +93,12 @@ public record Router(TimeTable TT) {
             else profile.setForTrip(tripl, f);
 
             //Mise à jour des frontières des gares
-            depl = TT.stationId(connections.depStopId(i));
+            depl = timetable.stationId(connections.depStopId(i));
             arrivingAt = transfers.arrivingAt(depl);
 
 
 
-            stationFront = profile.forStation(TT.stationId(connections.depStopId(i)));
+            stationFront = profile.forStation(timetable.stationId(connections.depStopId(i)));
             if ((stationFront != null) && stationFront.fullyDominates(f, connections.depMins(i))) continue;
 
             //  pour tous les changements c arrivant à dep(l):

@@ -66,7 +66,8 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
             if (!(t == null)){
                 List<Journey> journeys = journeysO.getValue();
                 for (int i = 0; i < journeys.size(); i++) {
-                    if ( getMinutes(journeys.get(i).depTime().toLocalTime())  >= getMinutes(t)) {
+
+                    if (!journeys.get(i).depTime().toLocalTime().isBefore(t)) {
                         view.scrollTo(i);
                         view.getSelectionModel().select(i);
                         break;
@@ -199,8 +200,11 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
                 for (int i = 1; i < legs.size() - 1 ; i++) {
                     Journey.Leg leg = legs.get(i);
                     if (leg instanceof Journey.Leg.Foot){
-                        double position = getMinutes(leg.depTime()) - getMinutes(journey.depTime()) ;
-                        double div = position / getMinutes(journey.duration());
+                        Duration factor = Duration.between(journey.depTime(), leg.depTime());
+
+
+                        double div = (double) factor.toMinutes()/ journey.duration().toMinutes();
+
                         Circle circle = new Circle(3);
                         circle.setUserData(div);
                         circles.add(circle);
@@ -210,28 +214,4 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
         }
 
     }
-    //useful methods to clean the code
-    private static <E extends Pane> void add(E parent, Node node){
-        parent.getChildren().add(node);
-    }
-
-    private static <E extends Pane> void addAll(E parent, Node... nodes){
-        parent.getChildren().addAll(nodes);
-
-    }
-    private static double getMinutes(LocalDateTime date ){
-        return date.getHour() * 60 + date.getMinute();
-
-    }
-
-    private static double getMinutes(Duration duration){
-        return (double) (duration.toMinutes());
-    }
-
-
-    private static double getMinutes(LocalTime date ){
-        return date.getHour() * 60 + date.getMinute();
-
-    }
-
 }

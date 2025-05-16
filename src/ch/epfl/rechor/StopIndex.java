@@ -1,5 +1,6 @@
 package ch.epfl.rechor;
 
+import java.awt.event.PaintEvent;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -44,26 +45,24 @@ public final class StopIndex {
 
 
         boolean containsUppercase = query.chars().anyMatch(Character::isUpperCase);
-        int flags = Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE;
-        Pattern RE = containsUppercase ? Pattern.compile("[aceiou]") : Pattern.compile("[aceiou]", flags);
+        Pattern RE = Pattern.compile("[aceiou]");
 
-        subqueries = subqueries.stream()
-                .map(s -> Arrays.stream(RE.splitWithDelimiters(s, 10))
-                        .map(x -> switch (x) {
-                            case "a" -> "[aáàâä]";
-                            case "c" -> "[cç]";
-                            case "e" -> "[eéèêë]";
-                            case "i" -> "[iíìîï]";
-                            case "o" -> "[oóòôö]";
-                            case "u" -> "[uúùûü]";
-                            default -> Pattern.quote(x);
-                        })
-                        .collect(Collectors.joining()))
-                .toList();
+
 
         List<Pattern> patterns = subqueries.stream().map(p -> {
-            if (p.equals(p.toLowerCase()))  return Pattern.compile(p, flags);
-            else return Pattern.compile(p);
+            String regex = Arrays.stream(RE.splitWithDelimiters(p, 0))
+                    .map(x -> switch (x) {
+                        case "a" -> "[aáàâä]";
+                        case "c" -> "[cç]";
+                        case "e" -> "[eéèêë]";
+                        case "i" -> "[iíìîï]";
+                        case "o" -> "[oóòôö]";
+                        case "u" -> "[uúùûü]";
+                        default -> Pattern.quote(x);
+                    })
+                    .collect(Collectors.joining());
+            int flags = p.equals(p.toLowerCase()) ? Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE : 0;
+            return  Pattern.compile(regex, flags);
         }).toList();
 
 
@@ -73,7 +72,7 @@ public final class StopIndex {
 
 
 
-        Map<String, Integer> scores = new HashMap<>();
+        Map<String, Integer> scores = new TreeMap<>();
 
         matchings.forEach(s -> patterns.forEach(p -> {
             int score = 0;
@@ -90,10 +89,11 @@ public final class StopIndex {
             }
         }));
 
-        matchings = scores.entrySet().stream()
-                .sorted(Map.Entry.<String, Integer>comparingByValue().reversed())
-                .filter( entry -> entry.getValue() > 0)
-                .map(Map.Entry::getKey)
+        matchings = stops.stream()
+                .filter(scores::containsKey)
+                .filter( s -> scores.get(s)> 0)
+                .sorted((s1, s2) -> scores.get(s1).compareTo(scores.get(s2)))
+                //.sorted(Map.Entry.<String, Integer>comparingByValue().reversed())
                 .map(s -> aliases.getOrDefault(s, s))
                 .distinct()
                 .limit(max)
@@ -101,5 +101,7 @@ public final class StopIndex {
 
         return matchings;
     }
+
+    record score(String stop, int score){}
 
 }

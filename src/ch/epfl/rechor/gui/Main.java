@@ -32,8 +32,6 @@ import java.util.stream.IntStream;
 public final class Main extends Application {
     private ObservableValue<List<Journey>> journeysO;
     private Profile profile;
-    private LocalDate cachedDate = LocalDate.now();
-    private int cachedArrId = -1;
 
     /**
      * Launches the javafx application.
@@ -54,13 +52,13 @@ public final class Main extends Application {
      */
     @Override
     public void start(Stage primaryStage) throws Exception {
-        TimeTable TT = FileTimeTable.in(Path.of("timetable")); //nom à changer
-        Router router = new Router(TT);
+        TimeTable timetable = FileTimeTable.in(Path.of("timetable")); //nom à changer
+        Router router = new Router(timetable);
 
         //Creation des listes de stations
-        Stations stations = TT.stations();
+        Stations stations = timetable.stations();
         List<String> stationNames = new ArrayList<>();
-        StationAliases aliases = TT.stationAliases();
+        StationAliases aliases = timetable.stationAliases();
         Map<String, String> map = new HashMap<>();
 
         for (int i = 0; i < stations.size(); i++) {
@@ -83,41 +81,22 @@ public final class Main extends Application {
         ObservableValue<LocalDate> date = query.dateO();
 
 
+
         journeysO = Bindings.createObjectBinding(
                 () -> {
                     LocalDate dateValue = date.getValue();
                     int arrId = stationId(stations, arr.getValue());
                     int depId = stationId(stations, dep.getValue());
-
                     if (arrId == -1 || dateValue == null) profile = null;
                     else if (profile == null || !dateValue.equals(profile.date()) || arrId != profile.arrStationId()) {
-
                         profile = router.profile(dateValue, arrId);
                     }
-
                     if (profile == null || depId == -1) return List.of();
                     else {
                         return JourneyExtractor.journeys(profile, depId);
                     }
                 }, dep, arr, date
         );
-
-        /*ObservableValue<List<Journey>> journeysO = Bindings.createObjectBinding(
-                () -> {
-                    arr.subscribe(a -> {
-                        if (a.isEmpty() || date.getValue() == null) profile = null;
-                        else profile = router.profile(date.getValue(), stationId(stations, a));
-                    });
-                    date.subscribe(d -> {
-                        if (d == null || arr.getValue().isEmpty()) profile = null;
-                        else profile = router.profile(d, stationId(stations, arr.getValue()));
-                    });
-                    if (profile == null ) return new ArrayList<>();
-                    else return JourneyExtractor.journeys(profile, stationId(stations, dep.getValue()));
-                }, dep, arr, date
-        );*/
-
-
 
         SummaryUI summary = SummaryUI.create(journeysO, query.timeO());
         DetailUI detail = DetailUI.create(summary.selectedJourneyO());
