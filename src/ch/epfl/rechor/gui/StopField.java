@@ -73,8 +73,18 @@ public record StopField(TextField textfield, ObservableValue<String> stopO) {
                     if (result.isEmpty()) query.set("");
                     else {
                         list.getSelectionModel().selectedItemProperty()
-                                .subscribe( s -> query.set(s));
+                                .subscribe(query::set);
+                        list.setOnMouseClicked(s -> {
+                            if (list.getSelectionModel().getSelectedItem() != null) {
+                                query.set(list.getSelectionModel().getSelectedItem());
+                                stopO.set(list.getSelectionModel().getSelectedItem());
+                                textfield.setText(list.getSelectionModel().getSelectedItem());
+                                popup.hide();
+                            }
+                        });
+
                     }
+
                 }));
             }
             else {

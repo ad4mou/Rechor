@@ -22,15 +22,13 @@ import javafx.stage.Stage;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.*;
-import java.util.stream.IntStream;
 
 public final class Main extends Application {
-    private ObservableValue<List<Journey>> journeysO;
     private Profile profile;
 
     /**
      * Launches the javafx application.
-     * @param args
+     * @param args launches the application
      */
     public static void main(String[] args) {
         launch(args);
@@ -47,7 +45,7 @@ public final class Main extends Application {
      */
     @Override
     public void start(Stage primaryStage) throws Exception {
-        TimeTable timetable = FileTimeTable.in(Path.of("timetable-19")); //nom à changer
+        TimeTable timetable = FileTimeTable.in(Path.of("timetable-20")); //nom à changer
         Router router = new Router(timetable);
 
         //Creation des listes de stations
@@ -80,8 +78,7 @@ public final class Main extends Application {
         ObservableValue<LocalDate> date = query.dateO();
 
 
-
-        journeysO = Bindings.createObjectBinding(
+        ObservableValue<List<Journey>> journeysO = Bindings.createObjectBinding(
                 () -> {
                     LocalDate dateValue = date.getValue();
                     int arrId = stationId(stations, arr.getValue());

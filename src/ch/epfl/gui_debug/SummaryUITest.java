@@ -27,7 +27,6 @@ import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.Month;
-import java.util.ArrayList;
 import java.util.List;
 
 public final class SummaryUITest extends Application {
@@ -61,7 +60,7 @@ public final class SummaryUITest extends Application {
         ObservableValue<List<Journey>> journeysO = new SimpleObjectProperty<>(journeys);
 
         ObservableValue<LocalTime> depTimeO =
-                new SimpleObjectProperty<>(LocalTime.of(16, 00));
+                new SimpleObjectProperty<>(LocalTime.of(16, 0));
 
         SummaryUI summaryUI = SummaryUI.create(journeysO, depTimeO);
         Pane root = new BorderPane(summaryUI.rootNode());

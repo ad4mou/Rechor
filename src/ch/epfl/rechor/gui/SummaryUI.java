@@ -198,7 +198,7 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
 
                 imageView.setImage(VehicleIcons.iconFor(transport.vehicle()));
                 ligne.setText(FormatterFr.formatRouteDestination(transport));
-                duration.setText("" + FormatterFr.formatDuration(journey.duration()));
+                duration.setText(FormatterFr.formatDuration(journey.duration()));
 
                 List<Journey.Leg> legs = journey.legs();
                 circles.clear();

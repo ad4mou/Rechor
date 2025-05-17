@@ -48,12 +48,8 @@ public final class DetailUITest extends Application {
                 .journeys(profile, depStationId)
                 .get(32);
 
-        var t = new SimpleObjectProperty<>(journey);
-        ObservableValue<Journey> journeyO = t;
 
-
-
-        DetailUI detailUI = DetailUI.create(journeyO);
+        DetailUI detailUI = DetailUI.create(new SimpleObjectProperty<Journey>(journey));
         Pane root = new BorderPane(detailUI.rootNode());
 
 

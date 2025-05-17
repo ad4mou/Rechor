@@ -4,7 +4,6 @@ import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 /*
  *	@author:      Adam Damou (391907)
@@ -69,7 +68,7 @@ public final class StopIndex {
         aliases.keySet().forEach(s -> scores.add(score(s, patterns)));
 
         scores = scores.stream()
-                .filter(score -> score != null)
+                .filter(Objects::nonNull)
                 .map( score -> new Score(aliases.getOrDefault(score.stop, score.stop), score.score) )
                 .sorted((s1, s2) -> Integer.compare(s2.score, s1.score))
                 .distinct()
@@ -77,7 +76,7 @@ public final class StopIndex {
                 .toList();
 
         return scores.stream()
-                .filter(score -> score != null)
+                .filter(Objects::nonNull)
                 .map( score -> new Score(aliases.getOrDefault(score.stop, score.stop), score.score))
                 .sorted((s1, s2) -> Integer.compare(s2.score, s1.score))
                 .map( score -> score.stop)
@@ -95,7 +94,7 @@ public final class StopIndex {
             if (matcher.find()) {
                 int start = matcher.start();
                 int end = matcher.end();
-                score +=  100.0 *  (end - start) / stop.length();
+                score += (int) (100.0 *  (end - start) / stop.length());
 
                 if (start == 0 || !Character.isLetter(stop.charAt(start - 1)))
                     score *= 4;
@@ -106,7 +105,6 @@ public final class StopIndex {
         }
         return new Score(stop, score);
 }
-public List<Score> getScores(){ return scores;}
 record Score(String stop, int score) {
 }
 
