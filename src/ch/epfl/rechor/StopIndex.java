@@ -78,10 +78,10 @@ public final class StopIndex {
 
         return scores.stream()
                 .filter(score -> score != null)
-                .map( score -> new Score(aliases.getOrDefault(score.stop, score.stop), score.score) )
+                .map( score -> new Score(aliases.getOrDefault(score.stop, score.stop), score.score))
                 .sorted((s1, s2) -> Integer.compare(s2.score, s1.score))
-                .distinct()
                 .map( score -> score.stop)
+                .distinct()
                 .limit(max)
                 .toList();
 
@@ -99,7 +99,7 @@ public final class StopIndex {
 
                 if (start == 0 || !Character.isLetter(stop.charAt(start - 1)))
                     score *= 4;
-                else if (end == stop.length() || !Character.isLetter(stop.charAt(end)))
+                if (end == stop.length() || !Character.isLetter(stop.charAt(end)))
                     score *= 2;
             }
             else return null;

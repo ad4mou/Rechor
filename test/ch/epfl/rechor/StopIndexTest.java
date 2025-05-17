@@ -11,6 +11,7 @@ import java.nio.file.Path;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -53,13 +54,57 @@ class StopIndexTest {
             map.put(aliases.alias(i), aliases.stationName(i));
         }
 
+        String query = "bern";
+        List<String> subqueries = Arrays.asList(query.split("\s+"));
+
+        Pattern RE = Pattern.compile("[aceiou]");
+
+        List<Pattern> patterns = subqueries.stream().map(p -> {
+            String s = Arrays.stream(RE.splitWithDelimiters(p, 0))
+                    .map(x -> switch (x) {
+                        case "a" -> "[aáàâä]";
+                        case "c" -> "[cç]";
+                        case "e" -> "[eéèêë]";
+                        case "i" -> "[iíìîï]";
+                        case "o" -> "[oóòôö]";
+                        case "u" -> "[uúùûü]";
+                        default -> Pattern.quote(x);
+                    })
+                    .collect(Collectors.joining());
+            int flags = p.equals(p.toLowerCase()) ? Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE : 0;
+            return Pattern.compile(s, flags);
+        }).toList();
+
 
         StopIndex stopIndex = new StopIndex(stationNames, map);
 
-        String stop = "anet";
+        String stop = "Bern Matte";
+        String stop2 = "Bern, Zent";
+        System.out.println(stop.length());
+        System.out.println(stop2.length());
 
-        System.out.println(stopIndex.stopsMatching(stop, 30));
-        System.out.println("scores = " + stopIndex.getScores().stream().limit(30).toList());
+        int score = 0;
+        for (Pattern pattern : patterns) {
+            Matcher matcher = pattern.matcher(stop);
+            if (matcher.find()) {
+                int start = matcher.start();
+                int end = matcher.end();
+                score +=  100.0 *  (end - start) / stop.length();
+                System.out.println(score);
+
+
+                if (start == 0 || !Character.isLetter(stop.charAt(start - 1))) {
+                    score *= 4;
+                }
+                if (end == stop.length() || !Character.isLetter(stop.charAt(end))) {
+                    score *= 2;
+                }
+            }
+        }
+
+
+//        System.out.println(stopIndex.stopsMatching(query, 30));
+//        System.out.println("scores = " + stopIndex.getScores().stream().limit(30).toList());
 
 
     }

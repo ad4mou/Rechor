@@ -29,6 +29,7 @@ import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.nio.file.Files;
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -141,9 +142,8 @@ public record DetailUI(Node rootNode) {
                             Text depStation = new Text(stop.name());
                             GridPane.setConstraints(depStation, 2, currentRow);
 
-                            String platform = stop.platformName();
-                            Text depPlatform = new Text();
-                            if (platform != null) depPlatform.setText("voie " + platform);
+                            Text depPlatform = new Text(FormatterFr.formatPlatformName(stop));
+
                             depPlatform.getStyleClass().add("departure");
 
                             GridPane.setConstraints(depPlatform, 3, currentRow);
@@ -193,9 +193,7 @@ public record DetailUI(Node rootNode) {
                             Circle arrCircle = new Circle(3);
                             Stop arrStop = transport.arrStop();
                             Text arrStation = new Text(arrStop.name());
-                            Text arrPlatform = new Text();
-                            String ap = arrStop.platformName();
-                            if (ap != null) arrPlatform.setText("voie " + ap);
+                            Text arrPlatform = new Text(FormatterFr.formatPlatformName(arrStop));
 
                             currentRow++;
                             GridPane.setConstraints(arrTime, 0, currentRow);

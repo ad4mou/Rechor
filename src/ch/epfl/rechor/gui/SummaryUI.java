@@ -55,6 +55,16 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
 
         journeysO.subscribe((List<Journey> journeys) -> {
             view.getItems().setAll(journeys);
+            if (time.getValue() != null) {
+                for (int i = 0; i < journeys.size(); i++) {
+                    if (!journeys.get(i).depTime().toLocalTime().isBefore(time.getValue())) {
+                        view.scrollTo(i);
+                        view.getSelectionModel().select(i);
+                        break;
+                    }
+
+                }
+            }
         });
 
         time.subscribe( t -> {
