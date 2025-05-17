@@ -47,21 +47,25 @@ public final class Main extends Application {
      */
     @Override
     public void start(Stage primaryStage) throws Exception {
-        TimeTable timetable = FileTimeTable.in(Path.of("timetable")); //nom à changer
+        TimeTable timetable = FileTimeTable.in(Path.of("timetable-19")); //nom à changer
         Router router = new Router(timetable);
 
         //Creation des listes de stations
         Stations stations = timetable.stations();
         List<String> stationNames = new ArrayList<>();
         StationAliases aliases = timetable.stationAliases();
-        Map<String, String> map = new HashMap<>();
+        Map<String, String> map = new TreeMap<>();
 
         for (int i = 0; i < stations.size(); i++) {
             stationNames.add(stations.name(i));
         }
         Collections.sort(stationNames);
 
-        IntStream.range(0, aliases.size()).forEach(i -> map.put(aliases.alias(i), aliases.stationName(i)));
+        for (int i = 0; i < aliases.size(); i++) {
+            map.put(aliases.alias(i), aliases.stationName(i));
+        }
+
+
         StopIndex stopIndex = new StopIndex(stationNames, map);
 
         BorderPane borderPane = new BorderPane();

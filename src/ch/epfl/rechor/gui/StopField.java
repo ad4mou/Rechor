@@ -88,7 +88,6 @@ public record StopField(TextField textfield, ObservableValue<String> stopO) {
         textfield.addEventHandler(KeyEvent.KEY_PRESSED, event -> {
 
             if (event.getCode() == KeyCode.UP){
-                list.getSelectionModel().selectPrevious();
                 int index = list.getSelectionModel().getSelectedIndex() - 1;
                 if (index >= 0){
                     list.getSelectionModel().selectPrevious();

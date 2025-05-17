@@ -1,6 +1,7 @@
 package ch.epfl.rechor;
 
 import ch.epfl.rechor.timetable.CachedTimeTable;
+import ch.epfl.rechor.timetable.StationAliases;
 import ch.epfl.rechor.timetable.Stations;
 import ch.epfl.rechor.timetable.TimeTable;
 import ch.epfl.rechor.timetable.mapped.FileTimeTable;
@@ -8,6 +9,8 @@ import org.junit.jupiter.api.Test;
 
 import java.nio.file.Path;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -34,16 +37,30 @@ class StopIndexTest {
 
     @Test
     void withEmpty() throws Exception{
-        TimeTable TT = new CachedTimeTable(FileTimeTable.in(Path.of("timetable-19")));
-        Stations stations = TT.stations();
+        TimeTable timetable = new CachedTimeTable(FileTimeTable.in(Path.of("timetable-19")));
+
+        Stations stations = timetable.stations();
         List<String> stationNames = new ArrayList<>();
+        StationAliases aliases = timetable.stationAliases();
+        Map<String, String> map = new TreeMap<>();
+
         for (int i = 0; i < stations.size(); i++) {
             stationNames.add(stations.name(i));
         }
         Collections.sort(stationNames);
-        StopIndex stopIndex = new StopIndex(stationNames, new HashMap<>());
 
-        System.out.println(stopIndex.stopsMatching("", 30));
+        for (int i = 0; i < aliases.size(); i++) {
+            map.put(aliases.alias(i), aliases.stationName(i));
+        }
+
+
+        StopIndex stopIndex = new StopIndex(stationNames, map);
+
+        String stop = "anet";
+
+        System.out.println(stopIndex.stopsMatching(stop, 30));
+        System.out.println("scores = " + stopIndex.getScores().stream().limit(30).toList());
+
 
     }
 
