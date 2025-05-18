@@ -5,6 +5,9 @@ package ch.epfl.rechor.gui;
 
 import ch.epfl.rechor.FormatterFr;
 import ch.epfl.rechor.journey.Journey;
+import ch.epfl.rechor.journey.Journey.Leg;
+import ch.epfl.rechor.journey.Journey.Leg.*;
+
 import javafx.beans.value.ObservableValue;
 import javafx.scene.Group;
 import javafx.scene.Node;
@@ -37,7 +40,6 @@ import java.util.List;
  * @param selectedJourneyO an observable value representing the currently selected journey
  */
 public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO) {
-
     /**
      * Creates a new SummaryUI from an observable array of journeys and a current time.
      * The array view is styled with the "summary.css" stylesheet.
@@ -177,38 +179,27 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
             if (empty || journey == null){
                 setGraphic(null);
             }
-
-
             else{
                 setGraphic(borderPane);
                 dep.setText(FormatterFr.formatTime(journey.depTime()));
                 arr.setText(FormatterFr.formatTime(journey.arrTime()));
 
                 //Getting the first Transport Leg
-                Journey.Leg.Transport transport;
-                switch (journey.legs().getFirst()){
-                    case Journey.Leg.Foot f -> {
-                        transport = (Journey.Leg.Transport) journey.legs().get(1);
-                    }
-                    case Journey.Leg.Transport t ->{
-                        transport = t;
-                    }
-                }
+                List<Journey.Leg> legs = journey.legs();
+                Transport transport = legs.getFirst() instanceof Foot
+                        ? (Transport) legs.get(1)
+                        : (Transport) legs.getFirst();
 
                 imageView.setImage(VehicleIcons.iconFor(transport.vehicle()));
                 ligne.setText(FormatterFr.formatRouteDestination(transport));
                 duration.setText(FormatterFr.formatDuration(journey.duration()));
 
-                List<Journey.Leg> legs = journey.legs();
                 circles.clear();
                 for (int i = 1; i < legs.size() - 1 ; i++) {
-                    Journey.Leg leg = legs.get(i);
-                    if (leg instanceof Journey.Leg.Foot){
+                    Leg leg = legs.get(i);
+                    if (leg instanceof Foot){
                         Duration factor = Duration.between(journey.depTime(), leg.depTime());
-
-
                         double div = (double) factor.toMinutes()/ journey.duration().toMinutes();
-
                         Circle circle = new Circle(3);
                         circle.setUserData(div);
                         circles.add(circle);

@@ -2,9 +2,16 @@ package ch.epfl.rechor.gui;
 
 import ch.epfl.rechor.FormatterFr;
 import ch.epfl.rechor.journey.Journey;
+import ch.epfl.rechor.journey.Journey.Leg;
+import ch.epfl.rechor.journey.Journey.Leg.*;
 import ch.epfl.rechor.journey.JourneyGeoJsonConverter;
 import ch.epfl.rechor.journey.JourneyIcalConverter;
 import ch.epfl.rechor.journey.Stop;
+import javafx.beans.binding.Bindings;
+import javafx.beans.binding.ObjectBinding;
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleBooleanProperty;
+import javafx.beans.value.ObservableBooleanValue;
 import javafx.beans.value.ObservableValue;
 import javafx.geometry.Bounds;
 import javafx.geometry.Pos;
@@ -68,6 +75,7 @@ public record DetailUI(Node rootNode) {
         add(noJourneyVBox, noJourneyText);
         add(stackPane, noJourneyVBox);
 
+
         // StackPane for annotations and legs
         StackPane stepsStackPane = new StackPane();
         Pane pane = new Pane();
@@ -107,25 +115,30 @@ public record DetailUI(Node rootNode) {
         mainVBox.setAlignment(Pos.CENTER);
         hBox.setAlignment(Pos.CENTER);
 
+        ObservableValue<Boolean> hasJourney = Bindings.createBooleanBinding(
+                ()  -> journeyO.getValue() != null, journeyO);
+        hasJourney.subscribe(b -> {
+            noJourneyVBox.setVisible(!b);
+            stepsStackPane.setVisible(b);
+        });
+
         journeyO.subscribe(journey -> {
             stepsGridPane.getChildren().clear();
             hBox.getChildren().clear();
             connections.clear();
 
-            boolean hasJourney = (journey != null);
-
             //creation des legs
-            if (hasJourney) {
+            if (hasJourney.getValue()) {
                 int currentRow = 0;
 
-                for (Journey.Leg leg : journey.legs()) {
+                for (Leg leg : journey.legs()) {
                     switch (leg) {
-                        case Journey.Leg.Foot foot -> {
+                        case Foot foot -> {
                             foot(foot, currentRow, stepsGridPane);
                             currentRow += 1;
                         }
 
-                        case Journey.Leg.Transport transport -> {
+                        case Transport transport -> {
 
                             //Line 1
                             Text depTime = new Text(FormatterFr.formatTime(transport.depTime()));
@@ -212,9 +225,6 @@ public record DetailUI(Node rootNode) {
                 add(hBox, calendarButton(journey));
             }
 
-            // setting the visibility of the "Aucun Voyage" text
-            noJourneyVBox.setVisible(!hasJourney);
-            stepsStackPane.setVisible(hasJourney);
         });
 
         scrollPane.setContent(stackPane);
@@ -256,8 +266,7 @@ public record DetailUI(Node rootNode) {
             fileChooser.setTitle("iCalendar");
             fileChooser.getExtensionFilters().add(
                     new FileChooser.ExtensionFilter("iCalendar", "*.ics"));
-            String defaultFileName = "voyage_" + //TODO
-                    journey.legs().getFirst().depTime().toLocalDate() + ".ics";
+            String defaultFileName = "voyage_" + journey.depTime().toLocalDate() + ".ics";
             fileChooser.setInitialFileName(defaultFileName);
 
             File selectedFile = fileChooser.showSaveDialog(null);
@@ -265,9 +274,8 @@ public record DetailUI(Node rootNode) {
                 try {
                     String icalContent = JourneyIcalConverter.toIcalendar(journey);
                     Files.writeString(selectedFile.toPath(), icalContent);
-
-                } catch (IOException j) {
-                    System.out.println("IOException");
+                } catch (IOException ex) {
+                    throw new RuntimeException(ex);
                 }
             }
         });
