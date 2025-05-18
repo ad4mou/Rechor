@@ -1,11 +1,5 @@
 package ch.epfl.rechor.gui;
 
-
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
 import ch.epfl.rechor.StopIndex;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.value.ObservableValue;
@@ -19,6 +13,10 @@ import javafx.util.Subscription;
 import java.util.ArrayList;
 import java.util.List;
 
+/*
+ *	@author:      Adam Damou (391907)
+ *  @author: Sacha Barnave-Gaffney (391280)
+ */
 
 /**
  * A UI component that combines a TextField with a dynamic popup array of station suggestions.
@@ -29,8 +27,6 @@ import java.util.List;
  * @param stopO     an observable value representing the selected or confirmed stop name
  */
 public record StopField(TextField textfield, ObservableValue<String> stopO) {
-
-
 
     /**
      * Creates a new StopField using the given stop index to provide auto-completion suggestions.
@@ -53,9 +49,7 @@ public record StopField(TextField textfield, ObservableValue<String> stopO) {
         list.setMaxHeight(240);
         list.setFocusTraversable(false);
 
-        // do research
         SimpleObjectProperty<String> query = new SimpleObjectProperty<>("");
-
         List<Subscription> subscriptions = new ArrayList<>();
 
         textfield.focusedProperty().subscribe(f -> {
@@ -63,18 +57,14 @@ public record StopField(TextField textfield, ObservableValue<String> stopO) {
                 popup.show(textfield.getScene().getWindow());
                 subscriptions.add(textfield.boundsInLocalProperty().subscribe(b -> {
                     popup.setAnchorX(textfield.localToScreen(b).getMinX());
-                    popup.setAnchorY(textfield.localToScreen(b).getMaxY()); //because y coordinates go from up to down
+                    popup.setAnchorY(textfield.localToScreen(b).getMaxY());
                 } ));
-
                 subscriptions.add(textfield.textProperty().subscribe(t ->{
                     List<String> result = stopIndex.stopsMatching(t, 30);
                     list.getItems().setAll(result);
                     list.getSelectionModel().selectFirst();
                     if (result.isEmpty()) query.set("");
-                    else {
-                        list.getSelectionModel().selectedItemProperty()
-                                .subscribe(query::set);
-                    }
+                    else list.getSelectionModel().selectedItemProperty().subscribe(query::set);
                 }));
             }
             else {
@@ -86,7 +76,6 @@ public record StopField(TextField textfield, ObservableValue<String> stopO) {
         });
 
         textfield.addEventHandler(KeyEvent.KEY_PRESSED, event -> {
-
             if (event.getCode() == KeyCode.UP){
                 int index = list.getSelectionModel().getSelectedIndex() - 1;
                 if (index >= 0){
@@ -101,7 +90,6 @@ public record StopField(TextField textfield, ObservableValue<String> stopO) {
                     list.getSelectionModel().selectNext();
                     list.scrollTo(index);
                 }
-
                 event.consume();
             }
 

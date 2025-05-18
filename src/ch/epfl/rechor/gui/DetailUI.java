@@ -36,6 +36,8 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 
+import static ch.epfl.rechor.gui.JavaFXUtils.*;
+
 /*
  *	@author:      Adam Damou (391907)
  *  @author: Sacha Barnave-Gaffney (391280)
@@ -43,6 +45,7 @@ import java.util.List;
 
 /**
  * represents the part of the graphic interface that shows the details of the journey
+ *
  * @param rootNode the node at the root of DetailUI's the scene graph
  */
 public record DetailUI(Node rootNode) {
@@ -56,10 +59,7 @@ public record DetailUI(Node rootNode) {
     public static DetailUI create(ObservableValue<Journey> journeyO) {
 
         //Creation of JavaFX layout
-        ScrollPane scrollPane = new ScrollPane();
-        scrollPane.setId("detail");
-        scrollPane.getStylesheets().add("detail.css");
-
+        ScrollPane scrollPane = withSheetsAndId(new ScrollPane(), "detail.css", "detail");
         StackPane stackPane = new StackPane();
         scrollPane.setContent(stackPane);
 
@@ -67,20 +67,17 @@ public record DetailUI(Node rootNode) {
         add(stackPane, mainVBox);
 
         // if there is no journey
-        VBox noJourneyVBox = new VBox();
-        noJourneyVBox.setId("no-journey");
+        VBox noJourneyVBox = withId(new VBox(), "no-journey");
 
         Text noJourneyText = new Text("Aucun voyage");
+
         add(noJourneyVBox, noJourneyText);
         add(stackPane, noJourneyVBox);
 
-
         // StackPane for annotations and legs
         StackPane stepsStackPane = new StackPane();
-        Pane pane = new Pane();
-        pane.setId("annotations");
+        Pane pane = withId(new Pane(), "annotations");
         add(stepsStackPane, pane);
-
 
         List<Pair<Circle, Circle>> connections = new ArrayList<>();
 
@@ -89,11 +86,10 @@ public record DetailUI(Node rootNode) {
         addAll(stepsStackPane, stepsGridPane);
         add(mainVBox, stepsStackPane);
 
-        HBox hBox = new HBox();
-        hBox.setId("buttons");
+        HBox hBox = withId(new HBox(), "buttons");
         add(mainVBox, hBox);
 
-        mainVBox.setAlignment(Pos.CENTER);
+//        mainVBox.setAlignment(Pos.CENTER);
         hBox.setAlignment(Pos.CENTER);
         scrollPane.setContent(stackPane);
 
@@ -105,28 +101,27 @@ public record DetailUI(Node rootNode) {
     }
 
 
-
     //useful methods to clean the code
     private static GridPane getGridPane(Pane pane, List<Pair<Circle, Circle>> connections) {
-        GridPane stepsGridPane = new GridPane() {
-            @Override
-            protected void layoutChildren() {
-                super.layoutChildren();
-                pane.getChildren().clear();
+        GridPane stepsGridPane = withId(
+                new GridPane() {
+                    @Override
+                    protected void layoutChildren() {
+                        super.layoutChildren();
+                        pane.getChildren().clear();
 
-                for (Pair<Circle, Circle> connection : connections) {
-                    Bounds startBound = connection.getKey().getBoundsInParent();
-                    Bounds endBound = connection.getValue().getBoundsInParent();
-                    Line line = new Line(startBound.getCenterX(), startBound.getCenterY(),
-                                            endBound.getCenterX(), endBound.getCenterY());
-                    line.setStroke(Color.RED);
-                    line.setStrokeWidth(2);
-                    pane.getChildren().add(line);
-                }
-            }
-        };
-
-        stepsGridPane.setId("legs");
+                        for (Pair<Circle, Circle> connection : connections) {
+                            Bounds startBound = connection.getKey().getBoundsInParent();
+                            Bounds endBound = connection.getValue().getBoundsInParent();
+                            Line line = new Line(startBound.getCenterX(), startBound.getCenterY(),
+                                    endBound.getCenterX(), endBound.getCenterY());
+                            line.setStroke(Color.RED);
+                            line.setStrokeWidth(2);
+                            pane.getChildren().add(line);
+                        }
+                    }
+                },
+                "legs");
         return stepsGridPane;
     }
 
@@ -134,7 +129,7 @@ public record DetailUI(Node rootNode) {
      * @param journey the journey to represent
      * @return the button that leads to a map representation of the Journey
      */
-    private static Button mapButton(Journey journey){
+    private static Button mapButton(Journey journey) {
         Button mapButton = new Button("Carte");
         mapButton.setOnAction(e -> {
             try {
@@ -143,7 +138,7 @@ public record DetailUI(Node rootNode) {
                 String path = "/fr/map";
                 String request = "data=" + JourneyGeoJsonConverter.toGeoJson(journey);
                 Desktop.getDesktop().browse(
-                                new URI(scheme, authority, path, request, null));
+                        new URI(scheme, authority, path, request, null));
             } catch (IOException | URISyntaxException ex) {
                 throw new RuntimeException(ex);
             }
@@ -178,14 +173,6 @@ public record DetailUI(Node rootNode) {
         return calendarButton;
     }
 
-    private static <E extends Pane> void add(E parent, Node node) {
-        parent.getChildren().add(node);
-    }
-
-    private static <E extends Pane> void addAll(E parent, Node... nodes) {
-        parent.getChildren().addAll(nodes);
-
-    }
 
     private static void foot(Journey.Leg.Foot foot, int row, GridPane grid) {
         Text text = new Text(FormatterFr.formatLeg(foot));
@@ -215,8 +202,8 @@ public record DetailUI(Node rootNode) {
     }
 
     private static void journeyVisibility(ObservableValue<Journey> journeyO,
-                                              VBox noJourneyVBox,
-                                              StackPane stepsStackPane) {
+                                          VBox noJourneyVBox,
+                                          StackPane stepsStackPane) {
         ObservableValue<Boolean> hasJourney = Bindings.createBooleanBinding(
                 () -> journeyO.getValue() != null, journeyO);
         hasJourney.subscribe(b -> {
@@ -226,9 +213,9 @@ public record DetailUI(Node rootNode) {
     }
 
     private static void setupJourney(ObservableValue<Journey> journeyO,
-                                             GridPane stepsGridPane,
-                                             HBox hBox,
-                                             List<Pair<Circle, Circle>> connections) {
+                                     GridPane stepsGridPane,
+                                     HBox hBox,
+                                     List<Pair<Circle, Circle>> connections) {
         journeyO.subscribe(journey -> {
             stepsGridPane.getChildren().clear();
             hBox.getChildren().clear();
@@ -256,8 +243,8 @@ public record DetailUI(Node rootNode) {
 
     private static int createTransportLeg(Journey.Leg.Transport transport, int currentRow,
                                           GridPane stepsGridPane, List<Pair<Circle, Circle>> connections) {
-        Text depTime = new Text(FormatterFr.formatTime(transport.depTime()));
-        depTime.getStyleClass().add("departure");
+        Text depTime = withClass(new Text(FormatterFr.formatTime(transport.depTime())),
+                                                                    "departure") ;
         GridPane.setConstraints(depTime, 0, currentRow);
 
         Circle depCircle = new Circle(CIRCLE_RADIUS);
@@ -267,9 +254,8 @@ public record DetailUI(Node rootNode) {
         Text depStation = new Text(stop.name());
         GridPane.setConstraints(depStation, 2, currentRow);
 
-        Text depPlatform = new Text(FormatterFr.formatPlatformName(stop));
-
-        depPlatform.getStyleClass().add("departure");
+        Text depPlatform = withClass(new Text(FormatterFr.formatPlatformName(stop)),
+                                                                        "departure");
 
         GridPane.setConstraints(depPlatform, 3, currentRow);
         addAll(stepsGridPane, depTime, depCircle, depStation, depPlatform);
@@ -296,14 +282,13 @@ public record DetailUI(Node rootNode) {
         if (!intStops.isEmpty()) {
             GridPane.setRowSpan(vehicleIcon, 2);
 
-            GridPane grid = intStops(intStops);
-            grid.getStyleClass().add("intermediate-stops");
+            GridPane grid = withClass(intStops(intStops),"intermediate-stops") ;
             grid.setVgap(0);  // No vertical gap between rows
             grid.setHgap(0);  // No horizontal gap between columns
 
             String stops = intStops.size() == 1 ? " arrêt, " : " arrêts, ";
             TitledPane a = new TitledPane(intStops.size() + stops +
-                    FormatterFr.formatDuration(transport.duration()), grid);
+                                FormatterFr.formatDuration(transport.duration()), grid);
 
             currentRow++;
             Accordion accordion = new Accordion(a);

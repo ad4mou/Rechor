@@ -1,11 +1,5 @@
 package ch.epfl.rechor.gui;
 
-
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
 import ch.epfl.rechor.StopIndex;
 import ch.epfl.rechor.journey.*;
 import ch.epfl.rechor.timetable.*;
@@ -23,6 +17,14 @@ import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.*;
 
+/*
+ *	@author:      Adam Damou (391907)
+ *  @author: Sacha Barnave-Gaffney (391280)
+ */
+
+/**
+ * java doc a faire
+ */
 public final class Main extends Application {
     private Profile profile;
 
@@ -45,7 +47,7 @@ public final class Main extends Application {
      */
     @Override
     public void start(Stage primaryStage) throws Exception {
-        TimeTable timetable = FileTimeTable.in(Path.of("timetable-20")); //nom à changer
+        TimeTable timetable = FileTimeTable.in(Path.of("timetable")); //nom à changer
         Router router = new Router(timetable);
 
         //Creation des listes de stations
@@ -60,42 +62,36 @@ public final class Main extends Application {
         for (int i = 0; i < aliases.size(); i++) {
             map.put(aliases.alias(i), aliases.stationName(i));
         }
-
-
         StopIndex stopIndex = new StopIndex(stationNames, map);
-
         BorderPane borderPane = new BorderPane();
         QueryUI query = QueryUI.create(stopIndex);
         borderPane.setTop(query.rootNode());
 
         SplitPane splitPane = new SplitPane();
-        borderPane.setCenter(splitPane);
+
 
         ObservableValue<String> dep = query.depStopO();
         ObservableValue<String> arr = query.arrStopO();
         ObservableValue<LocalDate> date = query.dateO();
 
-
         ObservableValue<List<Journey>> journeysO = Bindings.createObjectBinding(
                 () -> {
                     LocalDate dateValue = date.getValue();
-                    int arrId = stationId(stations, arr.getValue());
-                    int depId = stationId(stations, dep.getValue());
+                    int arrId = stationNames.indexOf(arr.getValue());
+                    int depId = stationNames.indexOf(dep.getValue());
                     if (arrId == -1 || dateValue == null) profile = null;
-                    else if (profile == null || !dateValue.equals(profile.date()) || arrId != profile.arrStationId()) {
+                    else if (profile == null || !dateValue.equals(profile.date())
+                            || arrId != profile.arrStationId())
                         profile = router.profile(dateValue, arrId);
-                    }
                     if (profile == null || depId == -1) return List.of();
-                    else {
-                        return JourneyExtractor.journeys(profile, depId);
-                    }
+                    else return JourneyExtractor.journeys(profile, depId);
                 }, dep, arr, date
         );
 
         SummaryUI summary = SummaryUI.create(journeysO, query.timeO());
         DetailUI detail = DetailUI.create(summary.selectedJourneyO());
         splitPane.getItems().addAll(summary.rootNode(), detail.rootNode());
-
+        borderPane.setCenter(splitPane);
 
         Scene scene = new Scene(borderPane);
         primaryStage.setScene(scene);
@@ -106,10 +102,9 @@ public final class Main extends Application {
 
         Platform.runLater(() ->
                 scene.lookup("#depStop").requestFocus());
-
-
     }
 
+    //try with indexOf instead, if it works, to remove :
     static int stationId(Stations stations, String stationName) {
         for (int i = 0; i < stations.size(); i++) {
             if (stations.name(i).equals(stationName)) return i;

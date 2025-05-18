@@ -1,8 +1,6 @@
 package ch.epfl.rechor.gui;
 
 
-
-
 import ch.epfl.rechor.FormatterFr;
 import ch.epfl.rechor.journey.Journey;
 import ch.epfl.rechor.journey.Journey.Leg;
@@ -26,6 +24,7 @@ import java.time.Duration;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
+import static ch.epfl.rechor.gui.JavaFXUtils.*;
 
 /*
  *	@author:      Adam Damou (391907)
@@ -33,7 +32,7 @@ import java.util.List;
  */
 
 /**
- * It summarises a array of journeys. It displays the journeys in a
+ * It summarizes a array of journeys. It displays the journeys in a
  * ListView using JourneyListCell
  *
  * @param rootNode         the root node of the summary UI
@@ -42,7 +41,7 @@ import java.util.List;
 public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO) {
     /**
      * Creates a new SummaryUI from an observable array of journeys and a current time.
-     * The array view is styled with the "summary.css" stylesheet.
+     * The array view is styled with the "summary.css" stylesheet
      *
      * @param journeysO an observable value of the array of available journeys
      * @param time      an observable value representing the current time
@@ -50,38 +49,14 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
      */
     public static SummaryUI create(ObservableValue<List<Journey>> journeysO, ObservableValue<LocalTime> time) {
 
-        ListView<Journey> view = new ListView<>();
-        view.getStylesheets().add("summary.css");
-
+        ListView<Journey> view = withSheets(new ListView<>(), "summary.css");
         view.setCellFactory(j -> new JourneyListCell());
 
         journeysO.subscribe((List<Journey> journeys) -> {
             view.getItems().setAll(journeys);
-            if (time.getValue() != null) {
-                for (int i = 0; i < journeys.size(); i++) {
-                    if (!journeys.get(i).depTime().toLocalTime().isBefore(time.getValue())) {
-                        view.scrollTo(i);
-                        view.getSelectionModel().select(i);
-                        break;
-                    }
-
-                }
-            }
+            selectForTime(time.getValue(), journeys, view);
         });
-
-        time.subscribe( t -> {
-            if (!(t == null)){
-                List<Journey> journeys = journeysO.getValue();
-                for (int i = 0; i < journeys.size(); i++) {
-
-                    if (!journeys.get(i).depTime().toLocalTime().isBefore(t)) {
-                        view.scrollTo(i);
-                        view.getSelectionModel().select(i);
-                        break;
-                    }
-                }
-            }
-        });
+        time.subscribe( t -> selectForTime(t, journeysO.getValue(), view));
 
         return new SummaryUI(view, view.getSelectionModel().selectedItemProperty());
 
@@ -93,14 +68,11 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
      * show the chronological order
      */
     private static final class JourneyListCell extends ListCell<Journey> {
-        private final BorderPane borderPane = new BorderPane();
-        private final HBox hBox = new HBox();
+        private final BorderPane borderPane = withClass(new BorderPane(), "journey");
         private final ImageView imageView = new ImageView();
-        private final Text dep = new Text();
+        private final Text dep = withClass(new Text(), "departure");
         private final Text arr = new Text();
-        private final Pane pane;
-        private final Text ligne = new Text();
-        private final HBox hBox2 = new HBox();
+        private final Text direction = new Text();
         private final Text duration = new Text();
         private final List<Circle> circles = new ArrayList<>();
 
@@ -108,68 +80,57 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
          * Constructs a new JourneyListCell and sets up the layout and styling.
          */
         public JourneyListCell(){
-
-
-            borderPane.getStyleClass().add("journey");
-
             //left
-            dep.getStyleClass().add("departure");
             borderPane.setLeft(dep);
 
             //top
-            hBox.getStyleClass().add("route");
             imageView.setFitHeight(20);
             imageView.setFitWidth(20);
-            hBox.getChildren().addAll(imageView, ligne);
-            borderPane.setTop(hBox);
+            HBox routeHbox = withClass(new HBox(), "route");
+            addAll(routeHbox, imageView, direction);
+            borderPane.setTop(routeHbox);
 
             //Top
-            hBox2.getStyleClass().add("duration");
-            hBox2.getChildren().add(duration);
-            borderPane.setBottom(hBox2);
+            HBox durationHbox = withClass(new HBox(), "duration");
+            add(durationHbox, duration);
+            borderPane.setBottom(durationHbox);
 
             //Right
             borderPane.setRight(arr);
 
             //Center
-            pane = new Pane() {
+            Pane pane = new Pane() {
                 @Override
-                protected void layoutChildren(){
+                protected void layoutChildren() {
                     super.layoutChildren();
                     getChildren().clear();
-                    this.setPrefSize(0,0);
+                    this.setPrefSize(0, 0);
 
-                    Line line = new Line(  5, getHeight()/2 ,getWidth()-5,getHeight()/2);
+                    Line line = new Line(5, getHeight() / 2,
+                            getWidth() - 5, getHeight() / 2);
                     line.setStrokeWidth(2);
-                    getChildren().add(line);
-
                     for (Circle c : circles) {
                         double factor = (double) c.getUserData();
                         c.setCenterY(line.getStartY());
                         c.setCenterX(factor * line.getEndX() + 5);
-                        c.getStyleClass().add("transfer");
                     }
 
                     double lineY = line.getStartY();
-                    Circle depCircle = new Circle(line.getStartX(), lineY, 3);
-                    Circle arrCircle = new Circle(line.getEndX(), lineY , 3);
-                    depCircle.getStyleClass().add("dep-arr");
-                    arrCircle.getStyleClass().add("dep-arr");
-
+                    Circle depCircle = withClass(new Circle(line.getStartX(), lineY, 3),
+                            "dep-arr");
+                    Circle arrCircle = withClass(new Circle(line.getEndX(), lineY, 3),
+                            "dep-arr");
                     Group group = new Group();
                     group.getChildren().addAll(circles);
                     group.getChildren().addAll(depCircle, arrCircle);
-                    getChildren().add(group);
+                    addAll(this, line, group);
                 }
             };
             borderPane.setCenter(pane);
-
-
         }
 
         /**
-         * Updates the content of this ListCell.
-         *
+         * Updates the content of this ListCell
          * @param journey the journey to display
          * @param empty   whether this cell should be empty
          */
@@ -191,7 +152,7 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
                         : (Transport) legs.getFirst();
 
                 imageView.setImage(VehicleIcons.iconFor(transport.vehicle()));
-                ligne.setText(FormatterFr.formatRouteDestination(transport));
+                direction.setText(FormatterFr.formatRouteDestination(transport));
                 duration.setText(FormatterFr.formatDuration(journey.duration()));
 
                 circles.clear();
@@ -200,13 +161,25 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
                     if (leg instanceof Foot){
                         Duration factor = Duration.between(journey.depTime(), leg.depTime());
                         double div = (double) factor.toMinutes()/ journey.duration().toMinutes();
-                        Circle circle = new Circle(3);
+                        Circle circle = withClass(new Circle(3), "transfer");
                         circle.setUserData(div);
                         circles.add(circle);
                     }
                 }
             }
         }
+    }
 
+    private static void selectForTime(LocalTime time, List<Journey> journeys,
+                                      ListView<Journey> view){
+        if (time != null) {
+            for (int i = 0; i < journeys.size(); i++) {
+                if (!journeys.get(i).depTime().toLocalTime().isBefore(time)) {
+                    view.scrollTo(i);
+                    view.getSelectionModel().select(i);
+                    return;
+                }
+            }
+        }
     }
 }
