@@ -30,7 +30,7 @@ import java.util.List;
  */
 
 /**
- * It summarises a list of journeys. It displays the journeys in a
+ * It summarises a array of journeys. It displays the journeys in a
  * ListView using JourneyListCell
  *
  * @param rootNode         the root node of the summary UI
@@ -39,12 +39,12 @@ import java.util.List;
 public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO) {
 
     /**
-     * Creates a new SummaryUI from an observable list of journeys and a current time.
-     * The list view is styled with the "summary.css" stylesheet.
+     * Creates a new SummaryUI from an observable array of journeys and a current time.
+     * The array view is styled with the "summary.css" stylesheet.
      *
-     * @param journeysO an observable value of the list of available journeys
+     * @param journeysO an observable value of the array of available journeys
      * @param time      an observable value representing the current time
-     * @return a new SummaryUI instance with a populated and styled list view
+     * @return a new SummaryUI instance with a populated and styled array view
      */
     public static SummaryUI create(ObservableValue<List<Journey>> journeysO, ObservableValue<LocalTime> time) {
 
@@ -85,7 +85,7 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
 
     }
     /**
-     * A ListCell for displaying journeys objects in a list view.
+     * A ListCell for displaying journeys objects in a array view.
      * It has departure and arrival times, vehicle type of the first leg, route, journey duration,
      * and graphically represents transfers using circles along a horizontal line placed in a way to
      * show the chronological order
@@ -181,6 +181,7 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
 
             else{
                 setGraphic(borderPane);
+                dep.setText(FormatterFr.formatTime(journey.depTime()));
                 arr.setText(FormatterFr.formatTime(journey.arrTime()));
 
                 //Getting the first Transport Leg
@@ -188,11 +189,9 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
                 switch (journey.legs().getFirst()){
                     case Journey.Leg.Foot f -> {
                         transport = (Journey.Leg.Transport) journey.legs().get(1);
-                        dep.setText(FormatterFr.formatTime(transport.depTime()));
                     }
                     case Journey.Leg.Transport t ->{
                         transport = t;
-                        dep.setText(FormatterFr.formatTime(journey.depTime()));
                     }
                 }
 

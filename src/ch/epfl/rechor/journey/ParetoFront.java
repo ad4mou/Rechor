@@ -23,7 +23,7 @@ public final class ParetoFront {
 
     /**
      * Constructor of ParetoFront
-     * @param front list of criteria
+     * @param front array of criteria
      */
     private ParetoFront(long[] front) {
         this.front = front;

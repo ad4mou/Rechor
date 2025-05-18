@@ -15,7 +15,7 @@ import java.util.Map;
  * represents the images associated with the Vehicle types
  */
 public final class VehicleIcons {
-    private static final Map<Vehicle, Image> myMap = new EnumMap<>(Vehicle.class);
+    private static final Map<Vehicle, Image> map = new EnumMap<>(Vehicle.class);
 
     /**
      * a private constructor to prevent instanciation
@@ -27,6 +27,6 @@ public final class VehicleIcons {
      * @return the image representing this vehicle
      */
     public static Image iconFor(Vehicle vehicle) {
-        return myMap.computeIfAbsent(vehicle, v -> new Image(v.name() + ".png"));
+        return map.computeIfAbsent(vehicle, v -> new Image(v.name() + ".png"));
     }
 }

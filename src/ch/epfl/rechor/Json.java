@@ -9,7 +9,6 @@ import java.util.StringJoiner;
  *  @author: Sacha Barnave-Gaffney (391280)
  */
 
-
 /**
  * represents a JSON document
  */
@@ -17,27 +16,27 @@ public sealed interface Json {
 
     /**
      * represents a JSON array
-     * @param list the array of JSON data to convert
+     * @param array the array of JSON data to convert
      */
-    record JArray(List<Json> list) implements Json{
+    record JArray(List<Json> array) implements Json{
         @Override
         public String toString() {
-            StringJoiner sj = new StringJoiner(",","[","]");
-            for (Json json : list) sj.add(json.toString());
-            return sj.toString();
+            StringJoiner stringJoiner = new StringJoiner(",","[","]");
+            for (Json json : array) stringJoiner.add(json.toString());
+            return stringJoiner.toString();
         }
     }
 
     /**
      * represents a JSON object
-     * @param map the map associating JSON Data to String to convert to JSON
+     * @param map the map associating JSON Data with String to convert to JSON
      */
     record JObject(Map<Json, String> map) implements Json{
         @Override
         public String toString() {
-            StringJoiner sj = new StringJoiner(",","{","}");
-            map.forEach(( k, v) -> sj.add(k.toString() + ":"+ v));
-            return sj.toString();
+            StringJoiner stringJoiner = new StringJoiner(",","{","}");
+            map.forEach(( key, value) -> stringJoiner.add(key.toString() + ":"+ value));
+            return stringJoiner.toString();
         }
     }
 

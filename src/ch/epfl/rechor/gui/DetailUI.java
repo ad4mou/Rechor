@@ -39,7 +39,6 @@ import java.util.List;
 
 /**
  * represents the part of the graphic interface that shows the details of the journey
- *
  * @param rootNode the node at the root of DetailUI's the scene graph
  */
 public record DetailUI(Node rootNode) {
@@ -60,7 +59,6 @@ public record DetailUI(Node rootNode) {
 
         VBox mainVBox = new VBox();
         add(stackPane, mainVBox);
-
 
         // if there is no journey
         VBox noJourneyVBox = new VBox();
@@ -228,27 +226,24 @@ public record DetailUI(Node rootNode) {
      * @param journey the journey to represent
      * @return the button that leads to a map representation of the Journey
      */
-    private static Button mapButton(Journey journey) {
+    private static Button mapButton(Journey journey){
         Button mapButton = new Button("Carte");
-
         mapButton.setOnAction(e -> {
             try {
                 String scheme = "https";
                 String authority = "umap.osm.ch";
                 String path = "/fr/map";
                 String request = "data=" + JourneyGeoJsonConverter.toGeoJson(journey);
-                Desktop.getDesktop().browse(new URI(scheme, authority, path, request, null));
-
-            } catch (URISyntaxException ex) {
-                System.out.println("URISyntaxException");
+                Desktop.getDesktop().browse(
+                                new URI(scheme, authority, path, request, null));
             } catch (IOException ex) {
-                System.out.println("IOException");
-
+                throw new RuntimeException(ex);
+            } catch (URISyntaxException ex) {
+                throw new RuntimeException(ex);
             }
         });
         return mapButton;
     }
-
 
     /**
      * @param journey the journey to save
@@ -259,8 +254,10 @@ public record DetailUI(Node rootNode) {
         calendarButton.setOnAction(e -> {
             FileChooser fileChooser = new FileChooser();
             fileChooser.setTitle("iCalendar");
-            fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("iCalendar", "*.ics"));
-            String defaultFileName = "voyage_" + journey.legs().getFirst().depTime().toLocalDate() + ".ics";
+            fileChooser.getExtensionFilters().add(
+                    new FileChooser.ExtensionFilter("iCalendar", "*.ics"));
+            String defaultFileName = "voyage_" + //TODO
+                    journey.legs().getFirst().depTime().toLocalDate() + ".ics";
             fileChooser.setInitialFileName(defaultFileName);
 
             File selectedFile = fileChooser.showSaveDialog(null);

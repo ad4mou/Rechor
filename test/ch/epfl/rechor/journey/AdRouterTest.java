@@ -1,5 +1,6 @@
 package ch.epfl.rechor.journey;
 
+import ch.epfl.rechor.FormatterFr;
 import ch.epfl.rechor.timetable.CachedTimeTable;
 import ch.epfl.rechor.timetable.Stations;
 import ch.epfl.rechor.timetable.TimeTable;
@@ -31,7 +32,10 @@ class AdRouterTest {
         //assertTrue(f.contains("16h11, 17h59") && f.contains("16h36, 18h30") && f.contains("16h51, 18h53"));
         List<Journey> journeys = JourneyExtractor.journeys(profile, stationId(TT.stations(), "Ecublens VD, EPFL"));
 
-        System.out.println("journeys = " + journeys);
+
+
+
+
 
     }
 

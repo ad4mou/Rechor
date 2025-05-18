@@ -21,7 +21,7 @@ public final class CachedTimeTable implements TimeTable{
      * @param underlyingTimeTable the underlying timetable to cache data from
      */
     public CachedTimeTable(TimeTable underlyingTimeTable){
-        this.underlyingTimeTable=underlyingTimeTable;
+        this.underlyingTimeTable = underlyingTimeTable;
     }
 
     /**
@@ -58,7 +58,7 @@ public final class CachedTimeTable implements TimeTable{
     }
 
     /**
-     * @return the indexed routes  at the given time
+     * @return the indexed routes at the given time
      */
     @Override
     public Routes routes() {
@@ -74,13 +74,13 @@ public final class CachedTimeTable implements TimeTable{
     }
 
     /**
-     * @param d the date for which active trips are requested.
+     * @param newDate the date for which active trips are requested.
      * @return the active trips on the given date.
      */
     @Override
-    public Trips tripsFor(LocalDate d) {
-        if (!d.equals(date)){
-            this.date= d;
+    public Trips tripsFor(LocalDate newDate) {
+        if (!newDate.equals(date)){
+            this.date= newDate;
             connections= underlyingTimeTable.connectionsFor(date);
             trips = underlyingTimeTable.tripsFor(date);
         }
@@ -88,13 +88,13 @@ public final class CachedTimeTable implements TimeTable{
     }
 
     /**
-     * @param d the date for which active connections are requested.
+     * @param newDate the date for which active connections are requested.
      * @return the active connections on the given date
      */
     @Override
-    public Connections connectionsFor(LocalDate d) {
-        if (!d.equals(date)){
-            this.date= d;
+    public Connections connectionsFor(LocalDate newDate) {
+        if (!newDate.equals(date)){
+            this.date= newDate;
             connections= underlyingTimeTable.connectionsFor(date);
             trips = underlyingTimeTable.tripsFor(date);
         }

@@ -21,7 +21,7 @@ import java.util.List;
 
 
 /**
- * A UI component that combines a TextField with a dynamic popup list of station suggestions.
+ * A UI component that combines a TextField with a dynamic popup array of station suggestions.
  * As the user types, this field queries a StopIndex to display matching stop names, allowing
  * quick selection via keyboard or mouse.
  *
@@ -34,11 +34,11 @@ public record StopField(TextField textfield, ObservableValue<String> stopO) {
 
     /**
      * Creates a new StopField using the given stop index to provide auto-completion suggestions.
-     * A popup appears showing a list of up to 30 matching stops. The user can navigate the list
+     * A popup appears showing a array of up to 30 matching stops. The user can navigate the array
      * with the up and down arrow keys, and the final selection is stored in stopO.
      *
      * @param stopIndex the @link StopIndex used to retrieve matching stop names
-     * @return a StopField with a bound popup suggestion list and observable stop value
+     * @return a StopField with a bound popup suggestion array and observable stop value
      */
     public static StopField create(StopIndex stopIndex) {
 
@@ -74,17 +74,7 @@ public record StopField(TextField textfield, ObservableValue<String> stopO) {
                     else {
                         list.getSelectionModel().selectedItemProperty()
                                 .subscribe(query::set);
-                        list.setOnMouseClicked(s -> {
-                            if (list.getSelectionModel().getSelectedItem() != null) {
-                                query.set(list.getSelectionModel().getSelectedItem());
-                                stopO.set(list.getSelectionModel().getSelectedItem());
-                                textfield.setText(list.getSelectionModel().getSelectedItem());
-                                popup.hide();
-                            }
-                        });
-
                     }
-
                 }));
             }
             else {

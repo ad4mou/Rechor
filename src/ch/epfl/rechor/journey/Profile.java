@@ -18,7 +18,7 @@ import java.util.List;
  * @param timeTable    The timetable containing all the data
  * @param date         The date of the profile
  * @param arrStationId The ID of the arrival station
- * @param stationFront A list of Pareto fronts for each station to know the most optimal journeys
+ * @param stationFront A array of Pareto fronts for each station to know the most optimal journeys
  */
 public record Profile(TimeTable timeTable, LocalDate date, int arrStationId,
                       List<ParetoFront> stationFront) {

@@ -385,23 +385,23 @@ public class LouJourneyExtractorTest {
 //        Path path = Path.of("timetable");
 //        List<String> stringTable = List.copyOf(Files.readAllLines(path.resolve("strings.txt"), StandardCharsets.ISO_8859_1));
 //
-//        //----Return a "list" of all station under consideration----//
+//        //----Return a "array" of all station under consideration----//
 //        byte[] bytesS = hexFormat.parseHex("5D 63 04 b6 ca 14 21 14 1f a1");//23907
 //        Stations stations = new BufferedStations(stringTable, ByteBuffer.wrap(bytesS));
 //
-//        //----Return a "list" of all station aliases under consideration----//
+//        //----Return a "array" of all station aliases under consideration----//
 //        byte[] bytesSA = hexFormat.parseHex("5D 6F 5D 6E");
 //        StationAliases stationAliases = new BufferedStationAliases(stringTable,ByteBuffer.wrap(bytesSA) );
 //
-//        //----Return a "list" of all platforms----//
+//        //----Return a "array" of all platforms----//
 //        byte[] bytesP = hexFormat.parseHex("A2 3D 5D 70");
 //        Platforms platforms = new BufferedPlatforms(stringTable, ByteBuffer.wrap(bytesP));
 //
-//        //----Return a "list" of all routes----//
+//        //----Return a "array" of all routes----//
 //        byte[] bytesR = hexFormat.parseHex("5E 08 00");
 //        Routes routes = new BufferedRoutes(stringTable, ByteBuffer.wrap(bytesR));
 //
-//        //----Return a "list" of all transfers, a transfer is a "Foot Leg"----//
+//        //----Return a "array" of all transfers, a transfer is a "Foot Leg"----//
 //        byte[] bytesT = hexFormat.parseHex("8C DB A2 3D 10");
 //        Transfers transfers = new BufferedTransfers(ByteBuffer.wrap(bytesT));
 //

@@ -17,35 +17,25 @@ public final class StopIndex {
     private final List<String> stops;
     private final Map<String, String> aliases;
 
-
-    private List<Score> scores;
-
     /**
-     * Constructor a StopIndex
-     *
-     * @param stops   the indexed list of station names
+     * Constructor of a StopIndex
+     * @param stops   the indexed array of station names
      * @param aliases a map associating aliases of stops to their main stop name
      */
     public StopIndex(List<String> stops, Map<String, String> aliases) {
         this.stops = List.copyOf(stops);
         this.aliases = Map.copyOf(aliases);
-
     }
 
     /**
      * @param query a query entered to search for a stop
      * @param max   the max number of names to return
-     * @return a list of the stops that match the query, sorted by descending relevance
+     * @return an array of the stops that match the query, sorted by descending relevance
      */
     public List<String> stopsMatching(String query, int max) {
-        //if (query == null) throw new NullPointerException("Query is null");
-//        if (query.isEmpty()) return stops.stream().limit(max).toList();
 
-
-        List<String> subqueries = Arrays.asList(query.split("\s+"));
-
+        List<String> subqueries = Arrays.asList(query.split("\\s+"));
         Pattern RE = Pattern.compile("[aceiou]");
-
         List<Pattern> patterns = subqueries.stream().map(p -> {
             String s = Arrays.stream(RE.splitWithDelimiters(p, 0))
                     .map(x -> switch (x) {
@@ -63,49 +53,34 @@ public final class StopIndex {
         }).toList();
 
 
-        scores = new ArrayList<>();
-        stops.forEach(s -> scores.add(score(s, patterns)));
-        aliases.keySet().forEach(s -> scores.add(score(s, patterns)));
-
-        scores = scores.stream()
-                .filter(Objects::nonNull)
-                .map( score -> new Score(aliases.getOrDefault(score.stop, score.stop), score.score) )
-                .sorted((s1, s2) -> Integer.compare(s2.score, s1.score))
-                .distinct()
-                .limit(max)
-                .toList();
+        List<Score> scores = new ArrayList<>();
+        stops.forEach(stop -> scores.add(score(stop, patterns)));
+        aliases.keySet().forEach(alias -> scores.add(score(alias, patterns)));
 
         return scores.stream()
                 .filter(Objects::nonNull)
-                .map( score -> new Score(aliases.getOrDefault(score.stop, score.stop), score.score))
+                .map(score -> new Score(aliases.getOrDefault(score.stop, score.stop), score.score))
                 .sorted((s1, s2) -> Integer.compare(s2.score, s1.score))
-                .map( score -> score.stop)
+                .map(score -> score.stop)
                 .distinct()
                 .limit(max)
                 .toList();
-
     }
 
     private Score score(String stop, List<Pattern> patterns) {
-
         int score = 0;
         for (Pattern pattern : patterns) {
             Matcher matcher = pattern.matcher(stop);
-            if (matcher.find()) {
-                int start = matcher.start();
-                int end = matcher.end();
-                score += (int) (100.0 *  (end - start) / stop.length());
+            if (!matcher.find()) return null;
+            int start = matcher.start();
+            int end = matcher.end();
+            score += (int) (100.0 * (end - start) / stop.length());
 
-                if (start == 0 || !Character.isLetter(stop.charAt(start - 1)))
-                    score *= 4;
-                if (end == stop.length() || !Character.isLetter(stop.charAt(end)))
-                    score *= 2;
-            }
-            else return null;
+            if (start == 0 || !Character.isLetter(stop.charAt(start - 1)))  score *= 4;
+            if (end == stop.length() || !Character.isLetter(stop.charAt(end)))  score *= 2;
         }
         return new Score(stop, score);
-}
-record Score(String stop, int score) {
-}
+    }
+    private record Score(String stop, int score) {}
 
 }

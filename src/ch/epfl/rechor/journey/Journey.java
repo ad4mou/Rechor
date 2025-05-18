@@ -189,7 +189,7 @@ public record Journey(List<Leg> legs) {
             }
 
             /**
-             * @return an empty list because a Foot Leg never has intermediate stops
+             * @return an empty array because a Foot Leg never has intermediate stops
              */
             @Override
             public List<IntermediateStop> intermediateStops() {

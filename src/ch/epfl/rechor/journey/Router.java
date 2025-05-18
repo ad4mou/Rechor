@@ -26,98 +26,81 @@ public record Router(TimeTable timetable) {
      * @return the profile of all optimal journeys to reach the given destination at the given date
      */
     public Profile profile(LocalDate date, int arrStationId) {
-//        System.out.println("connections size " + timetable.connectionsFor(date).size());
 
-        Profile.Builder profile = new Profile.Builder(timetable, date, arrStationId); //profil vide
+        Profile.Builder profile = new Profile.Builder(timetable, date, arrStationId);
         Connections connections = timetable.connectionsFor(date);
         Transfers transfers = timetable.transfers();
 
         final int size = timetable.connectionsFor(date).size();
-
         int[] walkTime = new int[timetable.stations().size()];
-
         Arrays.fill(walkTime, -1);
-
         int arrivingAt = transfers.arrivingAt(arrStationId);
 
-        for (int i = startInclusive(arrivingAt); i < endExclusive(arrivingAt); i++) {
-
+        for (int i = startInclusive(arrivingAt); i < endExclusive(arrivingAt); i++)
             walkTime[transfers.depStationId(i)] = transfers.minutes(i);
-        }
 
-
-        int arrl;
-        int tripl;
-        int depl;
-
+        //declaring the variables to avoid creating too many instances
+        int arrId;
+        int tripId;
+        int depId;
         ParetoFront.Builder stationFront;
-        ParetoFront.Builder triplFront;
+        ParetoFront.Builder tripFront;
 
-        for (int i = 0; i < size; i++) { //Pour chaque liaison l
+        for (int i = 0; i < size; i++) {
+            int connection = i; //so that it can be used in the lambdas
+            ParetoFront.Builder front = new ParetoFront.Builder();
 
-            ParetoFront.Builder f = new ParetoFront.Builder();
-            //f.clear();//frontière f vide
-            arrl = timetable.stationId(connections.arrStopId(i)); //arrl
-            int arrmins = connections.arrMins(i);
+            arrId = timetable.stationId(connections.arrStopId(connection));
+            int arrMins = connections.arrMins(connection);
+
             //Option 1
-            if (walkTime[arrl] != -1) { //s'il existe un changement
-                f.add(arrmins + walkTime[arrl], 0, i);//ajout du tuple à f
+            if (walkTime[arrId] != -1)
+                front.add(arrMins + walkTime[arrId], 0, connection);
 
-            }
-
-            //Option 2:
-            tripl = connections.tripId(i); //trip(l)
-            triplFront = profile.forTrip(tripl); //tripl front
-
-             //ajout à f de tous les tuples de p[trpl]
-            if (triplFront != null)  f.addAll(triplFront);
+            //Option 2
+            tripId = connections.tripId(connection);
+            tripFront = profile.forTrip(tripId);
+            if (tripFront != null)  front.addAll(tripFront);
 
 
             //Option 3
-            stationFront = profile.forStation(arrl);
-            int payload = i;
+            stationFront = profile.forStation(arrId);
             if (stationFront!= null){
-                stationFront.forEach((long criteria) -> { //pour les tuples de p[arr(l)]
-                    // h_dep(t) et h arr l
-                    if (depMins(criteria) >= arrmins) {
-                        f.add(arrMins(criteria), changes(criteria) + 1, payload);
-                    }
+                stationFront.forEach((long criteria) -> {
+                    if (depMins(criteria) >= arrMins)
+                        front.add(arrMins(criteria), changes(criteria) + 1, connection);
+
                 });
             }
-            //
+            if (front.isEmpty()) continue;
 
-            if (f.isEmpty()) continue;
-            //Mise à jour de la frontière de la course
-            if ( triplFront != null) triplFront.addAll(f);
-            else profile.setForTrip(tripl, f);
+            //Updating the Trips' Pareto Front
+            if (tripFront != null) tripFront.addAll(front);
+            else profile.setForTrip(tripId, front);
 
-            //Mise à jour des frontières des gares
-            depl = timetable.stationId(connections.depStopId(i));
-            arrivingAt = transfers.arrivingAt(depl);
+            depId = timetable.stationId(connections.depStopId(connection));
+            stationFront = profile.forStation(depId);
+            if ((stationFront != null)
+                    && stationFront.fullyDominates(front, connections.depMins(connection))) continue;
 
-
-
-            stationFront = profile.forStation(timetable.stationId(connections.depStopId(i)));
-            if ((stationFront != null) && stationFront.fullyDominates(f, connections.depMins(i))) continue;
-
-            //  pour tous les changements c arrivant à dep(l):
-
+            //Updating the stations' Pareto Fronts
+            arrivingAt = transfers.arrivingAt(depId);
             for (int j = startInclusive(arrivingAt); j < endExclusive(arrivingAt); j++) {
-                int d = connections.depMins(i) - transfers.minutes(j);
-                int depc = transfers.depStationId(j);
+                int d = connections.depMins(connection) - transfers.minutes(j);
+                depId = transfers.depStationId(j);
 
-                if (profile.forStation(depc) == null)
-                    profile.setForStation(depc, new ParetoFront.Builder());
+                if (profile.forStation(depId) == null)
+                    profile.setForStation(depId, new ParetoFront.Builder());
 
-                ParetoFront.Builder depcFront = profile.forStation(depc);
-                //pour tous les tuples de f
-                int dep = i;
-                f.forEach((long criteria) -> {
-                    int intStops = connections.tripPos(payload(criteria)) - connections.tripPos(dep);
-                    int payload2 = Bits32_24_8.pack(dep, intStops);
+                ParetoFront.Builder depTransferFront = profile.forStation(depId);
 
-                    depcFront.add(withDepMins(pack(arrMins(criteria), changes(criteria), payload2),
-                                            d));
+                front.forEach((long criteria) -> {
+                    int intStops = connections.tripPos(payload(criteria))
+                                                - connections.tripPos(connection);
+                    int payload = Bits32_24_8.pack(connection, intStops);
+
+                    depTransferFront.add(withDepMins(pack(arrMins(criteria),
+                                            changes(criteria), payload), d));
 
                 });
             }

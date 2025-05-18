@@ -1,6 +1,7 @@
 package ch.epfl.rechor.journey;
 
 import ch.epfl.rechor.Json;
+import ch.epfl.rechor.Json.*;
 
 import java.util.*;
 
@@ -12,11 +13,13 @@ import java.util.*;
 /**
  * represents a tool to convert a Journey to a GeoJSON document
  */
-public class JourneyGeoJsonConverter {
+public final class JourneyGeoJsonConverter {
+
     /**
      * private constructor to prevent instanciation
      */
-    private JourneyGeoJsonConverter() {}
+    private JourneyGeoJsonConverter() {
+    }
 
     /**
      * @param journey the journey to convert
@@ -24,45 +27,39 @@ public class JourneyGeoJsonConverter {
      */
     public static String toGeoJson(Journey journey) {
 
-        List<Json> coordinates = new ArrayList<>();
 
-        journey.legs().forEach((l) -> {
-            coordinates.add(position(l.depStop()));
-
-            if (l instanceof Journey.Leg.Transport)
-                l.intermediateStops().forEach( i -> coordinates.add(position(i.stop())));
-
-            coordinates.add(position(l.arrStop()));
-        });
-
-        Json.JArray array = new Json.JArray(coordinates.stream().distinct().toList());
+        List<Json> coordinates = journey.legs().stream().flatMap(leg -> {
+                    List<Json> legCoordinates = new ArrayList<>();
+                    legCoordinates.add(position(leg.depStop()));
+                    if (leg instanceof Journey.Leg.Transport)
+                        leg.intermediateStops().forEach(i ->
+                                legCoordinates.add(position(i.stop())));
+                    legCoordinates.add(position(leg.arrStop()));
+                    return legCoordinates.stream();
+                })
+                .distinct()
+                .toList();
+        JArray array = new JArray(coordinates);
 
         Map<Json, String> map = new HashMap<>();
-        Json type = new Json.JString("type");
-        Json line = new Json.JString("LineString");
+        Json type = new JString("type");
+        Json line = new JString("LineString");
         map.put(type, line.toString());
 
-        Json coords = new Json.JString("coordinates");
+        Json coords = new JString("coordinates");
         map.put(coords, array.toString());
-
-        Json.JObject object = new Json.JObject(map);
+        JObject object = new JObject(map);
 
         return object.toString().replaceAll("\\s+", "");
-
     }
 
     /**
-     * useful method to clean the code
      * @param stop a stop
      * @return the position of the stop as a JArray containing its latitude and longitude
      */
-    private static Json.JArray position(Stop stop){
-
-        Json.JNumber longitude = new Json.JNumber(Math.round(stop.longitude() * 100000.0) / 100000.0);
-        Json.JNumber latitude = new Json.JNumber(Math.round(stop.latitude() * 100000.0) / 100000.0);
-        return new Json.JArray(List.of(longitude, latitude));
+    private static JArray position(Stop stop) {
+        JNumber longitude = new JNumber(Math.round(stop.longitude() * 100000.0) / 100000.0);
+        JNumber latitude = new JNumber(Math.round(stop.latitude() * 100000.0) / 100000.0);
+        return new JArray(List.of(longitude, latitude));
     }
-
-
-
 }

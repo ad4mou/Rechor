@@ -24,11 +24,11 @@ public class JourneyExtractor {
     private JourneyExtractor() {}
 
     /**
-     * Extracts a list of journeys from the given profile starting at the specified departure
+     * Extracts a array of journeys from the given profile starting at the specified departure
      * stations
      * @param profile      The profile containing the timetable and pareto fronts
      * @param depStationId The ID of the departure stations
-     * @return A sorted list of journeys starting from the given stations
+     * @return A sorted array of journeys starting from the given stations
      */
     public static List<Journey> journeys(Profile profile, int depStationId) {
 
