@@ -45,7 +45,7 @@ public final class Main extends Application {
      */
     @Override
     public void start(Stage primaryStage) throws Exception {
-        TimeTable timetable = FileTimeTable.in(Path.of("timetable")); //nom à changer
+        TimeTable timetable = FileTimeTable.in(Path.of("timetable-20")); //nom à changer
         Router router = new Router(timetable);
 
         //Creation des listes de stations
