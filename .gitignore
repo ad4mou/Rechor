@@ -2,7 +2,7 @@
 /.idea/
 /.idea/workspace.xml
 /out/
-/timetable/
+/timetable-old/
 /timetable-12/
 /timetable-13/
 /timetable-14/
@@ -11,7 +11,7 @@
 /timetable-17/
 /timetable-18/
 /timetable-19/
-/timetable-20/
+/timetable/
 /**/.DS_Store
 /testProfile
 /.DS_Store

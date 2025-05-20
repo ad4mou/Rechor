@@ -135,22 +135,31 @@ public record DetailUI(Node rootNode) {
                         currentRow += 1;
                     }
                     case Transport transport -> {
-                        Text depTime = withClass(new Text(FormatterFr.formatTime(transport.depTime())),
-                                "departure") ;
-                        GridPane.setConstraints(depTime, 0, currentRow);
+//                        Text depTime = withClass(new Text(FormatterFr.formatTime(transport.depTime())),
+//                                "departure") ;
+//                        GridPane.setConstraints(depTime, 0, currentRow);
+//
+//                        Circle depCircle = new Circle(CIRCLE_RADIUS);
+//                        GridPane.setConstraints(depCircle, 1, currentRow);
+//
+//                        Stop stop = transport.depStop();
+//                        Text depStation = new Text(stop.name());
+//                        GridPane.setConstraints(depStation, 2, currentRow);
+//
+//                        Text depPlatform = withClass(new Text(FormatterFr.formatPlatformName(stop)),
+//                                "departure");
+//
+//                        GridPane.setConstraints(depPlatform, 3, currentRow);
+//                        addAll(stepsGridPane, depTime, depCircle, depStation, depPlatform);
 
+                        //Line 1
+                        Text depTime = withClass(new Text(FormatterFr.formatTime(transport.depTime())), "departure");
                         Circle depCircle = new Circle(CIRCLE_RADIUS);
-                        GridPane.setConstraints(depCircle, 1, currentRow);
-
                         Stop stop = transport.depStop();
                         Text depStation = new Text(stop.name());
-                        GridPane.setConstraints(depStation, 2, currentRow);
+                        Text depPlatform = withClass(new Text(FormatterFr.formatPlatformName(stop)), "departure");
 
-                        Text depPlatform = withClass(new Text(FormatterFr.formatPlatformName(stop)),
-                                "departure");
-
-                        GridPane.setConstraints(depPlatform, 3, currentRow);
-                        addAll(stepsGridPane, depTime, depCircle, depStation, depPlatform);
+                        stepsGridPane.addRow(currentRow++, depTime, depCircle, depStation, depPlatform);
 
                         //Line 2
                         currentRow++;
