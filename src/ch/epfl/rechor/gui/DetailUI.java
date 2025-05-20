@@ -5,7 +5,6 @@ import ch.epfl.rechor.journey.Journey.Leg;
 import ch.epfl.rechor.journey.Journey.Leg.*;
 import ch.epfl.rechor.journey.Stop;
 
-import javafx.beans.binding.Bindings;
 import javafx.beans.value.ObservableValue;
 import javafx.geometry.Bounds;
 import javafx.geometry.Pos;
@@ -102,11 +101,10 @@ public record DetailUI(Node rootNode) {
         hBox.setAlignment(Pos.CENTER);
         scrollPane.setContent(stackPane);
 
-        ObservableValue<Boolean> hasJourney = Bindings.createBooleanBinding(
-                () -> journeyO.getValue() != null, journeyO);
-        hasJourney.subscribe(b -> {
-            noJourneyVBox.setVisible(!b);
-            stepsStackPane.setVisible(b);
+        journeyO.addListener((obs, oldJourney, newJourney) -> {
+            boolean hasNoJourney = newJourney == null;
+            noJourneyVBox.setVisible(hasNoJourney);
+            stepsStackPane.setVisible(!hasNoJourney);
         });
         journeyO.subscribe(journey -> {
             stepsGridPane.getChildren().clear();
@@ -135,16 +133,14 @@ public record DetailUI(Node rootNode) {
                                                                                     depPlatform);
 
                         //Line 2
-                        currentRow++;
                         ImageView vehicleIcon = new ImageView(VehicleIcons.iconFor(transport.vehicle()));
                         vehicleIcon.setFitWidth(ICON_SIZE);
                         vehicleIcon.setFitHeight(ICON_SIZE);
 
                         Text destination = new Text(formatRouteDestination(transport));
-                        stepsGridPane.addRow(currentRow++, vehicleIcon, destination);
-                        GridPane.setConstraints(destination, 2, currentRow, 2, 1);
-                        //really necessary that ? TODO
-                        GridPane.setValignment(vehicleIcon, VPos.CENTER);
+                        stepsGridPane.add(vehicleIcon, 0, currentRow);
+                        GridPane.setValignment(vehicleIcon, VPos.CENTER); // optional, for alignment
+                        stepsGridPane.add(destination, 2, currentRow++, 2, 1);
 
                         //  intermediate stops
                         List<IntermediateStop> intStops = transport.intermediateStops();
@@ -171,6 +167,7 @@ public record DetailUI(Node rootNode) {
                             stepsGridPane.add(accordion, 2, currentRow++,
                                                                         2, 1);
                         }
+
 
                         // arrival
                         Text arrTime = new Text(formatTime(transport.arrTime()));

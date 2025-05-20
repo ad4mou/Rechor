@@ -25,6 +25,7 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import static ch.epfl.rechor.gui.JavaFXUtils.*;
+import static ch.epfl.rechor.FormatterFr.*;
 
 /**
  * It summarizes an array of journeys. It displays the journeys in a
@@ -141,8 +142,8 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
             }
             else{
                 setGraphic(borderPane);
-                dep.setText(FormatterFr.formatTime(journey.depTime()));
-                arr.setText(FormatterFr.formatTime(journey.arrTime()));
+                dep.setText(formatTime(journey.depTime()));
+                arr.setText(formatTime(journey.arrTime()));
 
                 //Getting the first Transport Leg
                 List<Journey.Leg> legs = journey.legs();
@@ -151,8 +152,8 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
                         : (Transport) legs.getFirst();
 
                 imageView.setImage(VehicleIcons.iconFor(transport.vehicle()));
-                direction.setText(FormatterFr.formatRouteDestination(transport));
-                duration.setText(FormatterFr.formatDuration(journey.duration()));
+                direction.setText(formatRouteDestination(transport));
+                duration.setText(formatDuration(journey.duration()));
 
                 circles.clear();
                 for (int i = 1; i < legs.size() - 1 ; i++) {
