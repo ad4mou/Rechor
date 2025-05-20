@@ -13,6 +13,7 @@ import java.time.LocalDate;
 public interface TimeTable {
 
     /**
+     * return the Stations indexed at the given time.
      * @return the Stations indexed at the given time.
      */
     Stations stations();

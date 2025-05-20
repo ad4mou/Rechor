@@ -62,6 +62,7 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
 
     }
     /**
+     * @see ListCell
      * A ListCell for displaying journeys objects in a array view.
      * It has departure and arrival times, vehicle type of the first leg, route, journey duration,
      * and graphically represents transfers using circles along a horizontal line placed in a way to

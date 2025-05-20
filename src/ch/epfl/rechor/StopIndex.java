@@ -70,14 +70,16 @@ public final class StopIndex {
     private Score score(String stop, List<Pattern> patterns) {
         int score = 0;
         for (Pattern pattern : patterns) {
+            int subScore = 0;
             Matcher matcher = pattern.matcher(stop);
             if (!matcher.find()) return null;
             int start = matcher.start();
             int end = matcher.end();
-            score += (int) (100.0 * (end - start) / stop.length());
+            subScore += (int) (100.0 * (end - start) / stop.length());
 
-            if (start == 0 || !Character.isLetter(stop.charAt(start - 1)))  score *= 4;
-            if (end == stop.length() || !Character.isLetter(stop.charAt(end)))  score *= 2;
+            if (start == 0 || !Character.isLetter(stop.charAt(start - 1)))  subScore *= 4;
+            if (end == stop.length() || !Character.isLetter(stop.charAt(end)))  subScore *= 2;
+            score+=subScore;
         }
         return new Score(stop, score);
     }

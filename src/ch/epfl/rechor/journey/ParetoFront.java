@@ -8,13 +8,10 @@ import java.util.function.LongConsumer;
 
 import static ch.epfl.rechor.journey.PackedCriteria.*;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
 /**
  * Represents a Pareto Front of optimization criteria
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public final class ParetoFront {
     public static final ParetoFront EMPTY = new ParetoFront(new long[0]);
