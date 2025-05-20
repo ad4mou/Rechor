@@ -38,15 +38,14 @@ import java.util.List;
 
 import static ch.epfl.rechor.gui.JavaFXUtils.*;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
 
 /**
  * represents the part of the graphic interface that shows the details of the journey
  *
  * @param rootNode the node at the root of DetailUI's the scene graph
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public record DetailUI(Node rootNode) {
     private static final double ICON_SIZE = 31;

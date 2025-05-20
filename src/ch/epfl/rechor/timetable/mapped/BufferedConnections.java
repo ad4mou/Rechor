@@ -10,14 +10,12 @@ import static ch.epfl.rechor.timetable.mapped.Structure.FieldType.S32;
 import static ch.epfl.rechor.timetable.mapped.Structure.FieldType.U16;
 import static ch.epfl.rechor.timetable.mapped.Structure.field;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
 
 /**
  * represents a flattened connections table
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public final class BufferedConnections implements Connections {
     private static final int DEP_STOP_ID = 0;

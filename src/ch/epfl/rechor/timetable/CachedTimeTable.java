@@ -2,13 +2,11 @@ package ch.epfl.rechor.timetable;
 
 import java.time.LocalDate;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
 /**
  * Represents a timetable that caches data to avoid redundant loading
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public final class CachedTimeTable implements TimeTable{
     private final TimeTable underlyingTimeTable;

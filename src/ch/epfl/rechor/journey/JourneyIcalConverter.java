@@ -10,13 +10,12 @@ import static ch.epfl.rechor.FormatterFr.formatLeg;
 import static ch.epfl.rechor.IcalBuilder.Component.*;
 import static ch.epfl.rechor.IcalBuilder.Name.*;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
 
 /**
  * represents a converter of a Journey to an Icalendar event
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public final class JourneyIcalConverter {
 

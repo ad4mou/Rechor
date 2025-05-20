@@ -11,14 +11,11 @@ import static ch.epfl.rechor.timetable.mapped.Structure.FieldType.U16;
 import static ch.epfl.rechor.timetable.mapped.Structure.FieldType.U8;
 import static ch.epfl.rechor.timetable.mapped.Structure.field;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
-
 /**
  * represents flattened transfers table
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public final class BufferedTransfers implements Transfers {
     private static final int DEP_STATION_ID = 0;

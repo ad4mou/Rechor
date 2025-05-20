@@ -2,15 +2,12 @@ package ch.epfl.rechor.journey;
 
 import static ch.epfl.rechor.Preconditions.checkArgument;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
-
 
 /**
  * contains tools to manipulate packed optimization criteria
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public class PackedCriteria {
     private static final int MIN_CONSTANT = 240;

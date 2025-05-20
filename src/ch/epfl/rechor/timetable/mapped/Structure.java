@@ -2,14 +2,11 @@ package ch.epfl.rechor.timetable.mapped;
 
 import static ch.epfl.rechor.Preconditions.checkArgument;
 
-
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
 /**
  * Represents the structure of flattened data
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public class Structure {
     private final int sizeTot;

@@ -2,13 +2,11 @@ package ch.epfl.rechor.timetable;
 
 import java.time.LocalDate;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
 /**
  * represents public transport at a given time
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public interface TimeTable {
 

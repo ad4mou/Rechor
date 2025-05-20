@@ -13,11 +13,6 @@ import javafx.util.Subscription;
 import java.util.ArrayList;
 import java.util.List;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
 /**
  * A UI component that combines a TextField with a dynamic popup array of station suggestions.
  * As the user types, this field queries a StopIndex to display matching stop names, allowing
@@ -25,6 +20,9 @@ import java.util.List;
  *
  * @param textfield the text field where the user enters the stop name
  * @param stopO     an observable value representing the selected or confirmed stop name
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public record StopField(TextField textfield, ObservableValue<String> stopO) {
 

@@ -8,17 +8,15 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
 /**
  * Represents a profile for journeys going to a certain station on a specific date
  * @param timeTable    The timetable containing all the data
  * @param date         The date of the profile
  * @param arrStationId The ID of the arrival station
- * @param stationFront A array of Pareto fronts for each station to know the most optimal journeys
+ * @param stationFront An array of Pareto fronts for each station to know the most optimal journeys
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public record Profile(TimeTable timeTable, LocalDate date, int arrStationId,
                       List<ParetoFront> stationFront) {

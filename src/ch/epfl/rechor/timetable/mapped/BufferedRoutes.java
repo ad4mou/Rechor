@@ -6,13 +6,12 @@ import java.nio.ByteBuffer;
 import java.util.List;
 import static ch.epfl.rechor.timetable.mapped.Structure.field;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
 
 /**
  * represents a flattened routes table
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public final class BufferedRoutes implements Routes {
     private static final int NAME_ID = 0;

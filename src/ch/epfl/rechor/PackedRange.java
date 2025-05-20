@@ -4,14 +4,11 @@ import static ch.epfl.rechor.Bits32_24_8.*;
 import static ch.epfl.rechor.Preconditions.*;
 
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
-
 /**
  * contains tools to manipulated int ranges packed in a 32 bit int number
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public final class PackedRange {
     private PackedRange() {

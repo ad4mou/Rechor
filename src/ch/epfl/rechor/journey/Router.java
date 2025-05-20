@@ -9,14 +9,12 @@ import java.util.Arrays;
 import static ch.epfl.rechor.PackedRange.*;
 import static ch.epfl.rechor.journey.PackedCriteria.*;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
 /**
  * represents an object that can calculate all the optimal journeys to reach a certain destination
  * @param timetable the timetable containing all the data
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public record Router(TimeTable timetable) {
 

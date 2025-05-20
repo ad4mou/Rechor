@@ -4,13 +4,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.StringJoiner;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
 
 /**
  * represents a JSON document
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public sealed interface Json {
 

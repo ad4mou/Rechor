@@ -1,13 +1,10 @@
 package ch.epfl.rechor.timetable;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
-
 /**
  * represents indexed station aliases
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public interface StationAliases extends Indexed {
 

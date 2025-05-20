@@ -12,13 +12,12 @@ import java.util.List;
 import static ch.epfl.rechor.Bits32_24_8.*;
 import static ch.epfl.rechor.journey.PackedCriteria.*;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
 
 /**
  * represents a Journey Extractor, create Journeys from a Profile
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public class JourneyExtractor {
     private JourneyExtractor() {}

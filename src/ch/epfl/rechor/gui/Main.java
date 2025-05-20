@@ -17,13 +17,11 @@ import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.*;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
 /**
- * java doc a faire
+ * This class launches the JavaFX application
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public final class Main extends Application {
     private Profile profile;

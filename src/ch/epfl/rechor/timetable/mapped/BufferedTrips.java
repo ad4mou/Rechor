@@ -7,13 +7,11 @@ import java.util.List;
 
 import static ch.epfl.rechor.timetable.mapped.Structure.field;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
 /**
  * represents a flattened table for the different trips
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public final class BufferedTrips implements Trips {
 

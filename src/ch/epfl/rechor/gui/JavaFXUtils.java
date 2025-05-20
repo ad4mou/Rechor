@@ -1,17 +1,14 @@
 package ch.epfl.rechor.gui;
 
-
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.layout.Pane;
 
 /**
  * a class for methods to clean up the code
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public final class JavaFXUtils {
     private JavaFXUtils(){}

@@ -6,13 +6,11 @@ import javafx.scene.image.Image;
 import java.util.EnumMap;
 import java.util.Map;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
 /**
  * represents the images associated with the Vehicle types
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public final class VehicleIcons {
     private static final Map<Vehicle, Image> map = new EnumMap<>(Vehicle.class);

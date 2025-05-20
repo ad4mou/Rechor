@@ -7,14 +7,11 @@ import java.util.List;
 
 import static ch.epfl.rechor.timetable.mapped.Structure.field;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
-
 /**
  * represents a flattened stations table
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public final class BufferedStations implements Stations {
     private static final int NAME_ID = 0;

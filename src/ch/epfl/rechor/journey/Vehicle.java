@@ -2,13 +2,12 @@ package ch.epfl.rechor.journey;
 
 import java.util.List;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
 
 /**
  * Class to represent a Vehicle(a means of Transport)
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public enum Vehicle {
     TRAM,

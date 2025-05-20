@@ -9,14 +9,13 @@ import java.util.Objects;
 
 import static ch.epfl.rechor.Preconditions.*;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
 
 /**
  * class to represent a journey to go from one place to another
  * @param legs the different steps taken during the journey
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public record Journey(List<Leg> legs) {
 

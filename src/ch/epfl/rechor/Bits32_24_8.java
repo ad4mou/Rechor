@@ -1,14 +1,13 @@
 package ch.epfl.rechor;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
 
 import static ch.epfl.rechor.Preconditions.checkArgument;
 
 /**
  * contains tools to manipulate the 24 and 8 bits numbers packed in 32 bits integer numbers
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public final class Bits32_24_8 {
     private Bits32_24_8() {

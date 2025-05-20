@@ -14,11 +14,6 @@ import java.util.List;
 import static java.nio.channels.FileChannel.MapMode.READ_ONLY;
 import static java.nio.charset.StandardCharsets.ISO_8859_1;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
 /**
  * Represents the timetable of a public transport
  * @param directory      the path to the folder
@@ -28,6 +23,9 @@ import static java.nio.charset.StandardCharsets.ISO_8859_1;
  * @param platforms      the platforms
  * @param routes         the different routes
  * @param transfers      all the transfers
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public record FileTimeTable(Path directory, List<String> stringTable, Stations stations,
                             StationAliases stationAliases, Platforms platforms, Routes routes,

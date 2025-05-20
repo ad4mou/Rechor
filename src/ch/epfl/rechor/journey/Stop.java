@@ -4,10 +4,6 @@ package ch.epfl.rechor.journey;
 import java.util.Objects;
 import static ch.epfl.rechor.Preconditions.*;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
 
 /**
  * class to represent a Transport Stop of a Journey
@@ -15,6 +11,9 @@ import static ch.epfl.rechor.Preconditions.*;
  * @param platformName the name of the platform
  * @param longitude    the longitude of the stop
  * @param latitude     the latitude of the stop
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public record Stop(String name, String platformName, double longitude, double latitude) {
 

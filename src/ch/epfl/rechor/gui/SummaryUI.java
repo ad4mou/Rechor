@@ -26,17 +26,15 @@ import java.util.ArrayList;
 import java.util.List;
 import static ch.epfl.rechor.gui.JavaFXUtils.*;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
 /**
- * It summarizes a array of journeys. It displays the journeys in a
+ * It summarizes an array of journeys. It displays the journeys in a
  * ListView using JourneyListCell
  *
  * @param rootNode         the root node of the summary UI
  * @param selectedJourneyO an observable value representing the currently selected journey
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO) {
     /**

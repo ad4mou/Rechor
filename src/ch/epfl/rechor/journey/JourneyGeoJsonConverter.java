@@ -5,13 +5,11 @@ import ch.epfl.rechor.Json.*;
 
 import java.util.*;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
 /**
  * represents a tool to convert a Journey to a GeoJSON document
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public final class JourneyGeoJsonConverter {
 

@@ -17,11 +17,6 @@ import java.time.format.DateTimeFormatterBuilder;
 import java.time.temporal.ChronoField;
 
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
 /**
  * A record representing the user interface component for querying journeys.
  * This UI allows users to input departure and arrival stops, select a date,
@@ -32,6 +27,10 @@ import java.time.temporal.ChronoField;
  * @param arrStopO the observable value for the arrival stop
  * @param dateO    the observable value for the selected date
  * @param timeO    the observable value for the selected time
+ *
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public record QueryUI(Node rootNode, ObservableValue<String> depStopO,
                       ObservableValue<String> arrStopO, ObservableValue<LocalDate> dateO,

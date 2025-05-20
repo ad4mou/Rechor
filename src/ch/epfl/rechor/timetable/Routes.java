@@ -2,13 +2,12 @@ package ch.epfl.rechor.timetable;
 
 import ch.epfl.rechor.journey.Vehicle;
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
 
 /**
  * represents indexed routes
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public interface Routes extends Indexed {
 

@@ -1,12 +1,6 @@
 package ch.epfl.rechor.timetable.mapped;
 
 
-/*
- *	@author:      Adam Damou (391907)
- *  @author: Sacha Barnave-Gaffney (391280)
- */
-
-
 import java.nio.ByteBuffer;
 
 import static ch.epfl.rechor.Preconditions.checkArgument;
@@ -14,6 +8,9 @@ import static ch.epfl.rechor.Preconditions.checkArgument;
 
 /**
  * represents a structured bytes table
+ *
+ * @author: Adam Damou (391907)
+ * @author: Sacha Barnave-Gaffney (391280)
  */
 public class StructuredBuffer {
     private final ByteBuffer buffer;
