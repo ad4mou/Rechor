@@ -20,10 +20,11 @@ import java.util.*;
 /**
  * This class launches the JavaFX application
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public final class Main extends Application {
+    public static final String TIMETABLE_FILENAME = "timetable";
     private Profile profile;
 
     /**
@@ -45,7 +46,7 @@ public final class Main extends Application {
      */
     @Override
     public void start(Stage primaryStage) throws Exception {
-        TimeTable timetable = FileTimeTable.in(Path.of("timetable")); //nom à changer
+        TimeTable timetable = FileTimeTable.in(Path.of(TIMETABLE_FILENAME));
         Router router = new Router(timetable);
 
         //Creation des listes de stations
@@ -100,13 +101,5 @@ public final class Main extends Application {
 
         Platform.runLater(() ->
                 scene.lookup("#depStop").requestFocus());
-    }
-
-    //try with indexOf instead, if it works, to remove :
-    static int stationId(Stations stations, String stationName) {
-        for (int i = 0; i < stations.size(); i++) {
-            if (stations.name(i).equals(stationName)) return i;
-        }
-        return -1;
     }
 }

@@ -6,7 +6,6 @@ import javafx.beans.value.ObservableValue;
 import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.util.converter.LocalTimeStringConverter;
 
@@ -72,11 +71,9 @@ public record QueryUI(Node rootNode, ObservableValue<String> depStopO,
 
         Button swap = new Button("↔");
         swap.setOnAction(e -> {
-            String s1 = depStop.textfield().getText();
-            String s2 = arrStop.textfield().getText();
-            depStop.setTo(s2);
-            arrStop.setTo(s1);
-
+            String s = depStop.textfield().getText();
+            depStop.setTo(arrStop.textfield().getText());
+            arrStop.setTo(s);
         });
 
         addAll(hBox1, dep, depStop.textfield(), swap, arr, arrStop.textfield());

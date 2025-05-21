@@ -1,7 +1,6 @@
 package ch.epfl.rechor.gui;
 
 
-import ch.epfl.rechor.FormatterFr;
 import ch.epfl.rechor.journey.Journey;
 import ch.epfl.rechor.journey.Journey.Leg;
 import ch.epfl.rechor.journey.Journey.Leg.*;
@@ -46,7 +45,8 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
      * @param time      an observable value representing the current time
      * @return a new SummaryUI instance with a populated and styled array view
      */
-    public static SummaryUI create(ObservableValue<List<Journey>> journeysO, ObservableValue<LocalTime> time) {
+    public static SummaryUI create(ObservableValue<List<Journey>> journeysO,
+                                                            ObservableValue<LocalTime> time) {
 
         ListView<Journey> view = withSheets(new ListView<>(), "summary.css");
         view.setCellFactory(j -> new JourneyListCell());
@@ -146,7 +146,7 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
                 arr.setText(formatTime(journey.arrTime()));
 
                 //Getting the first Transport Leg
-                List<Journey.Leg> legs = journey.legs();
+                List<Leg> legs = journey.legs();
                 Transport transport = legs.getFirst() instanceof Foot
                         ? (Transport) legs.get(1)
                         : (Transport) legs.getFirst();
@@ -169,7 +169,6 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
             }
         }
     }
-
     private static void selectForTime(LocalTime time, List<Journey> journeys,
                                       ListView<Journey> view){
         if (time != null) {

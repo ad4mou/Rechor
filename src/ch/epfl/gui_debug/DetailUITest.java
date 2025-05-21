@@ -49,7 +49,7 @@ public final class DetailUITest extends Application {
                 .get(32);
 
 
-        DetailUI detailUI = DetailUI.create(new SimpleObjectProperty<Journey>(journey));
+        DetailUI detailUI = DetailUI.create(new SimpleObjectProperty<>(journey));
         Pane root = new BorderPane(detailUI.rootNode());
 
 

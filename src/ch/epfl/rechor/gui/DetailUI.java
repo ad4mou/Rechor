@@ -5,6 +5,8 @@ import ch.epfl.rechor.journey.Journey.Leg;
 import ch.epfl.rechor.journey.Journey.Leg.*;
 import ch.epfl.rechor.journey.Stop;
 
+import javafx.beans.binding.Bindings;
+import javafx.beans.value.ObservableBooleanValue;
 import javafx.beans.value.ObservableValue;
 import javafx.geometry.Bounds;
 import javafx.geometry.Pos;
@@ -21,7 +23,6 @@ import javafx.scene.shape.Line;
 import javafx.scene.text.Text;
 import javafx.scene.image.ImageView;
 import javafx.stage.FileChooser;
-import javafx.util.Pair;
 
 import java.awt.*;
 import java.io.File;
@@ -29,8 +30,9 @@ import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.nio.file.Files;
-import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static ch.epfl.rechor.gui.JavaFXUtils.*;
 import static ch.epfl.rechor.FormatterFr.*;
@@ -71,7 +73,7 @@ public record DetailUI(Node rootNode) {
         // StackPane for annotations and legs
         StackPane stepsStackPane = new StackPane();
         Pane pane = withId(new Pane(), "annotations");
-        List<Pair<Circle, Circle>> connections = new ArrayList<>();
+        Map<Circle, Circle> connections = new HashMap<>();
         //Making the steps GripPane
         GridPane stepsGridPane = withId(
                 new GridPane() {
@@ -79,56 +81,48 @@ public record DetailUI(Node rootNode) {
                     protected void layoutChildren() {
                         super.layoutChildren();
                         pane.getChildren().clear();
-
-                        for (Pair<Circle, Circle> connection : connections) {
-                            Bounds startBound = connection.getKey().getBoundsInParent();
-                            Bounds endBound = connection.getValue().getBoundsInParent();
+                        connections.forEach((depCircle, arrCircle) -> {
+                            Bounds startBound = depCircle.getBoundsInParent();
+                            Bounds endBound = arrCircle.getBoundsInParent();
                             Line line = new Line(startBound.getCenterX(), startBound.getCenterY(),
-                                    endBound.getCenterX(), endBound.getCenterY());
+                                                    endBound.getCenterX(), endBound.getCenterY());
                             line.setStroke(Color.RED);
                             line.setStrokeWidth(2);
                             pane.getChildren().add(line);
-                        }
+                        });
                     }
                 }, "legs");
 
         addAll(stepsStackPane, pane, stepsGridPane);
-
 
         HBox hBox = withId(new HBox(), "buttons");
         addAll(mainVBox, stepsStackPane, hBox);
 
         hBox.setAlignment(Pos.CENTER);
         scrollPane.setContent(stackPane);
-
-        journeyO.addListener((obs, oldJourney, newJourney) -> {
-            boolean hasNoJourney = newJourney == null;
-            noJourneyVBox.setVisible(hasNoJourney);
-            stepsStackPane.setVisible(!hasNoJourney);
-        });
+        ObservableBooleanValue hasJourney = Bindings.createBooleanBinding(
+                                    () -> journeyO.getValue() != null, journeyO);
+        noJourneyVBox.visibleProperty().bind(Bindings.not(hasJourney));
+        mainVBox.visibleProperty().bind(hasJourney);
         journeyO.subscribe(journey -> {
             stepsGridPane.getChildren().clear();
             hBox.getChildren().clear();
             connections.clear();
-
             if (journey == null) return;
             int currentRow = 0;
             for (Leg leg : journey.legs()) {
                 switch (leg) {
-                    case Foot foot -> {
-                        Text text = new Text(formatLeg(foot));
-                        stepsGridPane.add(text, 2, currentRow++, 2, 1);
-
-                    }
+                    case Foot foot -> stepsGridPane.add(new Text(formatLeg(foot)), 2,
+                                                                currentRow++, 2, 1);
                     case Transport transport -> {
-
                         //Line 1
-                        Text depTime = withClass(new Text(formatTime(transport.depTime())), "departure");
+                        Text depTime = withClass(new Text(formatTime(transport.depTime())),
+                                                                            "departure");
                         Circle depCircle = new Circle(CIRCLE_RADIUS);
                         Stop stop = transport.depStop();
                         Text depStation = new Text(stop.name());
-                        Text depPlatform = withClass(new Text(formatPlatformName(stop)), "departure");
-
+                        Text depPlatform = withClass(new Text(formatPlatformName(stop)),
+                                                                        "departure");
                         stepsGridPane.addRow(currentRow++, depTime, depCircle, depStation,
                                                                                     depPlatform);
 
@@ -168,7 +162,6 @@ public record DetailUI(Node rootNode) {
                                                                         2, 1);
                         }
 
-
                         // arrival
                         Text arrTime = new Text(formatTime(transport.arrTime()));
                         Circle arrCircle = new Circle(CIRCLE_RADIUS);
@@ -177,7 +170,7 @@ public record DetailUI(Node rootNode) {
                         Text arrPlatform = new Text(formatPlatformName(arrStop));
                         stepsGridPane.addRow(currentRow++, arrTime, arrCircle, arrStation,
                                                                                     arrPlatform);
-                        connections.add(new Pair<>(depCircle, arrCircle));
+                        connections.put(depCircle, arrCircle);
                     }
                 }
             }
@@ -188,7 +181,7 @@ public record DetailUI(Node rootNode) {
                     Desktop.getDesktop().browse(new URI("https", "umap.osm.ch",
                             "/fr/map", "data=" + toGeoJson(journey), null));
                 }
-                 catch (IOException | URISyntaxException ex) {}
+                 catch (IOException | URISyntaxException ignored) {}
             });
             Button calendarButton = new Button("Calendrier");
             calendarButton.setOnAction(e -> {
@@ -196,16 +189,11 @@ public record DetailUI(Node rootNode) {
                 fileChooser.setTitle("iCalendar");
                 fileChooser.getExtensionFilters().add(
                         new FileChooser.ExtensionFilter("iCalendar", "*.ics"));
-                String defaultFileName = "voyage_" + journey.depTime().toLocalDate() + ".ics";
-                fileChooser.setInitialFileName(defaultFileName);
-
+                fileChooser.setInitialFileName("voyage_"+ journey.depTime().toLocalDate() +".ics");
                 File selectedFile = fileChooser.showSaveDialog(null);
-                if (selectedFile != null) {
-                    try {
-                        String icalendarContent = toIcalendar(journey);
-                        Files.writeString(selectedFile.toPath(), icalendarContent);
-                    } catch (IOException ex) {}
-                }
+                if (selectedFile != null) try {
+                        Files.writeString(selectedFile.toPath(), toIcalendar(journey));
+                    } catch (IOException ignored) {}
             });
             addAll(hBox, mapButton, calendarButton);
         });
