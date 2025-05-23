@@ -10,8 +10,8 @@ import static ch.epfl.rechor.timetable.mapped.Structure.field;
 /**
  * represents a flattened routes table
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public final class BufferedRoutes implements Routes {
     private static final int NAME_ID = 0;
@@ -32,6 +32,7 @@ public final class BufferedRoutes implements Routes {
     }
 
     /**
+     * Returns the type of vehicle on this route
      * @param id the index of the route.
      * @return the type of vehicle on this route
      * @throws IndexOutOfBoundsException if the index is invalid.
@@ -42,6 +43,7 @@ public final class BufferedRoutes implements Routes {
     }
 
     /**
+     * Returns the name of the route.
      * @param id the index of the route.
      * @return the name of the route.
      * @throws IndexOutOfBoundsException if the index is invalid.
@@ -52,6 +54,7 @@ public final class BufferedRoutes implements Routes {
     }
 
     /**
+     * Returns the size of the indexed data.
      * @return the size of the indexed data.
      */
     @Override

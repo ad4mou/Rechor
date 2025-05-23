@@ -15,8 +15,8 @@ import java.util.List;
  * @param arrStationId The ID of the arrival station
  * @param stationFront An array of Pareto fronts for each station to know the most optimal journeys
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public record Profile(TimeTable timeTable, LocalDate date, int arrStationId,
                       List<ParetoFront> stationFront) {
@@ -29,6 +29,7 @@ public record Profile(TimeTable timeTable, LocalDate date, int arrStationId,
     }
 
     /**
+     * Returns all the possible connections for the specified date
      * @return all the possible connections for the specified date
      */
     public Connections connections() {
@@ -36,6 +37,7 @@ public record Profile(TimeTable timeTable, LocalDate date, int arrStationId,
     }
 
     /**
+     * Returns all the possible trips for the specified date
      * @return all the possible trips for the specified date
      */
     public Trips trips() {
@@ -43,6 +45,7 @@ public record Profile(TimeTable timeTable, LocalDate date, int arrStationId,
     }
 
     /**
+     * Returns the Pareto front of the given station.
      * @param stationId The ID of the station.
      * @return the Pareto front of the given station.
      * @throws IllegalArgumentException If the station ID is invalid.
@@ -75,8 +78,9 @@ public record Profile(TimeTable timeTable, LocalDate date, int arrStationId,
         }
 
         /**
+         * Returns the Pareto front builder of the station
          * @param stationId The id of the station
-         * @return The Pareto front builder of the station
+         * @return the Pareto front builder of the station
          * @throws IndexOutOfBoundsException if the station id is invalid
          */
         public ParetoFront.Builder forStation(int stationId) {
@@ -94,6 +98,7 @@ public record Profile(TimeTable timeTable, LocalDate date, int arrStationId,
         }
 
         /**
+         * Returns the Pareto front builder of the given trip
          * @param tripId The ID of the trip
          * @return The Pareto front builder of the given trip
          * @throws IndexOutOfBoundsException if the trip id is invalid

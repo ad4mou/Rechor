@@ -11,8 +11,8 @@ import static ch.epfl.rechor.timetable.mapped.Structure.field;
 /**
  * represents a flattened station aliases table
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public final class BufferedStationAliases implements StationAliases {
     private static final int ALIAS_ID = 0;
@@ -21,9 +21,9 @@ public final class BufferedStationAliases implements StationAliases {
     private final StructuredBuffer buffer;
 
     /**
-     * creates a station aliases table
+     * Creates a station aliases table
      * @param stringTable the List of Strings used to find the values referenced in the data
-     * @param buffer      the bytes table containing all the data
+     * @param buffer      the byte table containing all the data
      */
     public BufferedStationAliases(List<String> stringTable, ByteBuffer buffer) {
         this.stringTable = stringTable;
@@ -34,6 +34,7 @@ public final class BufferedStationAliases implements StationAliases {
     }
 
     /**
+     * Returns the alias corresponding to the given index.
      * @param id the index of the alias.
      * @return the alias corresponding to the given index.
      * @throws IndexOutOfBoundsException if the index is invalid.
@@ -43,6 +44,7 @@ public final class BufferedStationAliases implements StationAliases {
     }
 
     /**
+     * Returns the station name corresponding to the alias
      * @param id the index of the alias
      * @return the station name corresponding to the alias
      * @throws IndexOutOfBoundsException if the index is invalid
@@ -53,6 +55,7 @@ public final class BufferedStationAliases implements StationAliases {
 
 
     /**
+     * Returns the size of the indexed data.
      * @return the size of the indexed data.
      */
     public int size() {

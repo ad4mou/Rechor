@@ -75,8 +75,14 @@ class StopIndexTest {
             return Pattern.compile(s, flags);
         }).toList();
 
-
         StopIndex stopIndex = new StopIndex(stationNames, map);
+        stopIndex.stopsMatching("lausanne gare", 30);
+        System.out.println("stopIndex = " + stopIndex.scores);
+
+
+
+
+
 
         String stop = "Bern Matte";
         String stop2 = "Bern, Zent";

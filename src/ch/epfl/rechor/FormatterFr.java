@@ -13,8 +13,8 @@ import java.time.temporal.ChronoField;
 /**
  * This class contains all the methods to format the data(durations, dates, Destination, etc...)
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public final class FormatterFr {
     private static final DateTimeFormatter fmt = new DateTimeFormatterBuilder()

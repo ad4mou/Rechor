@@ -9,8 +9,8 @@ import static ch.epfl.rechor.Preconditions.checkArgument;
 /**
  * represents a structured bytes table
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public class StructuredBuffer {
     private final ByteBuffer buffer;
@@ -30,6 +30,7 @@ public class StructuredBuffer {
     }
 
     /**
+     * Returns the number of elements that the table contains
      * @return the number of elements that the table contains
      */
     public int size() {
@@ -38,6 +39,7 @@ public class StructuredBuffer {
 
 
     /**
+     * Returns the unsigned 8 bits int corresponding to the given element's field in the table
      * @param fieldIndex   the index of the field
      * @param elementIndex the index of the element
      * @return the unsigned 8 bits int corresponding to the given element's field in the table
@@ -48,6 +50,7 @@ public class StructuredBuffer {
     }
 
     /**
+     * Returns the unsigned 16 bits int corresponding to the given element's field in the table
      * @param fieldIndex   the index of the field
      * @param elementIndex the index of the element
      * @return the unsigned 16 bits int corresponding to the given element's field in the table
@@ -58,6 +61,7 @@ public class StructuredBuffer {
     }
 
     /**
+     * Returns the 32 bits int corresponding to the given element's field in the table
      * @param fieldIndex   the index of the field
      * @param elementIndex the index of the element
      * @return the 32 bits int corresponding to the given element's field in the table

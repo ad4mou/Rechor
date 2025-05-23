@@ -32,8 +32,8 @@ import static ch.epfl.rechor.FormatterFr.*;
  * @param rootNode         the root node of the summary UI
  * @param selectedJourneyO an observable value representing the currently selected journey
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO) {
     /**
@@ -46,19 +46,18 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
      */
     public static SummaryUI create(ObservableValue<List<Journey>> journeysO,
                                                             ObservableValue<LocalTime> time) {
-        ListView<Journey> view = withSheets(new ListView<>(), "summary.css");
-        view.setCellFactory(j -> new JourneyListCell());
+        ListView<Journey> listView = withSheets(new ListView<>(), "summary.css");
+        listView.setCellFactory(j -> new JourneyListCell());
 
         journeysO.subscribe((List<Journey> journeys) -> {
-            view.getItems().setAll(journeys);
-            selectForTime(time.getValue(), journeys, view);
+            listView.getItems().setAll(journeys);
+            selectForTime(time.getValue(), journeys, listView);
         });
-        time.subscribe( t -> selectForTime(t, journeysO.getValue(), view));
-        return new SummaryUI(view, view.getSelectionModel().selectedItemProperty());
+        time.subscribe( t -> selectForTime(t, journeysO.getValue(), listView));
+        return new SummaryUI(listView, listView.getSelectionModel().selectedItemProperty());
 
     }
     /**
-     * @see ListCell
      * A ListCell for displaying journeys objects in a list view.
      * It has departure and arrival times, vehicle type of the first leg, route, journey duration,
      * and graphically represents transfers using circles along a horizontal line placed in a way to
@@ -123,6 +122,7 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
         }
 
         /**
+         * @see ListCell#updateItem(Object, boolean)
          * Updates the content of the ListCell
          *
          * @param journey the journey to display
@@ -132,6 +132,7 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
         public void updateItem(Journey journey, boolean empty){
             super.updateItem(journey, empty);
             if (empty || journey == null){
+                setText(null);
                 setGraphic(null);
             }
             else{

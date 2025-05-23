@@ -8,8 +8,8 @@ import java.util.stream.Collectors;
 /**
  * represents an index of stops names on which researches can be done
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public final class StopIndex {
     private final List<String> stops;
@@ -49,7 +49,8 @@ public final class StopIndex {
                         default -> Pattern.quote(x);
                     })
                     .collect(Collectors.joining());
-            int flags = p.equals(p.toLowerCase()) ? Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE : 0;
+            int flags = p.equals(p.toLowerCase()) ? Pattern.CASE_INSENSITIVE |
+                    Pattern.UNICODE_CASE : 0;
             return Pattern.compile(s, flags);
         }).toList();
 
@@ -77,7 +78,6 @@ public final class StopIndex {
             int start = matcher.start();
             int end = matcher.end();
             subScore += (int) (100.0 * (end - start) / stop.length());
-
             if (start == 0 || !Character.isLetter(stop.charAt(start - 1)))  subScore *= 4;
             if (end == stop.length() || !Character.isLetter(stop.charAt(end)))  subScore *= 2;
             score+=subScore;

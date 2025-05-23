@@ -21,10 +21,11 @@ import java.util.List;
  * @param textfield the text field where the user enters the stop name
  * @param stopO     an observable value representing the selected or confirmed stop name
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public record StopField(TextField textfield, ObservableValue<String> stopO) {
+    private static final int MAX_QUERY = 30;
 
     /**
      * Creates a new StopField using the given stop index to provide auto-completion suggestions.
@@ -58,7 +59,7 @@ public record StopField(TextField textfield, ObservableValue<String> stopO) {
                     popup.setAnchorY(textfield.localToScreen(b).getMaxY());
                 } ));
                 subscriptions.add(textfield.textProperty().subscribe(t ->{
-                    List<String> result = stopIndex.stopsMatching(t, 30);
+                    List<String> result = stopIndex.stopsMatching(t, MAX_QUERY);
                     list.getItems().setAll(result);
                     list.getSelectionModel().selectFirst();
                     if (result.isEmpty()) query.set("");

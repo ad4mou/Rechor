@@ -5,8 +5,8 @@ import static ch.epfl.rechor.Preconditions.checkArgument;
 /**
  * Represents the structure of flattened data
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public class Structure {
     private final int sizeTot;
@@ -41,6 +41,7 @@ public class Structure {
     }
 
     /**
+     * Returns the total size of the structure in bytes
      * @return the total size of the structure in bytes
      */
     public int totalSize() {
@@ -83,6 +84,7 @@ public class Structure {
      */
     public record Field(int index, FieldType type) {
         /**
+         * Constructor that checks that types is not null
          * @throws NullPointerException if type is null
          */
         public Field {

@@ -5,10 +5,10 @@ import static ch.epfl.rechor.Preconditions.*;
 
 
 /**
- * contains tools to manipulated int ranges packed in a 32 bit int number
+ * contains tools to manipulate int ranges packed in a 32-bit integer
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public final class PackedRange {
     private PackedRange() {
@@ -16,6 +16,7 @@ public final class PackedRange {
 
     /**
      * Packs a start value (inclusive) and an end value (exclusive) into a single 32-bit integer
+     *
      * @param startInclusive The inclusive start value of the range
      * @param endExclusive   The exclusive end value of the range
      * @return A packed 32-bit integer representing the range
@@ -31,6 +32,7 @@ public final class PackedRange {
 
     /**
      * Extracts the length of the range from the packed 32-bit integer
+     *
      * @param interval The packed 32-bit integer representing the range
      * @return The length of the range
      */
@@ -40,6 +42,7 @@ public final class PackedRange {
 
     /**
      * Extracts the start value (inclusive) of the range from the packed 32-bit integer
+     *
      * @param interval The packed 32-bit integer representing the range
      * @return The start value (inclusive) of the range
      */
@@ -49,6 +52,7 @@ public final class PackedRange {
 
     /**
      * Extracts the end value (exclusive) of the range from the packed 32-bit integer
+     *
      * @param interval The packed 32-bit integer representing the range
      * @return The end value (exclusive) of the range
      */

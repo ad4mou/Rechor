@@ -10,8 +10,8 @@ import static ch.epfl.rechor.timetable.mapped.Structure.field;
 /**
  * represents a flattened stations table
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public final class BufferedStations implements Stations {
     private static final int NAME_ID = 0;
@@ -22,9 +22,9 @@ public final class BufferedStations implements Stations {
     private final StructuredBuffer buffer;
 
     /**
-     * creates a stations table
+     * creates a table of stations
      * @param stringTable the List of Strings used to find the values referenced in the data
-     * @param buffer      the bytes table containing all the data
+     * @param buffer      the byte table containing all the data
      */
     public BufferedStations(List<String> stringTable, ByteBuffer buffer) {
         this.stringTable = stringTable;
@@ -36,6 +36,7 @@ public final class BufferedStations implements Stations {
     }
 
     /**
+     * Returns the name of the station for the given index
      * @param id the index of the station.
      * @return the name of the station for the given index
      * @throws IndexOutOfBoundsException if id is invalid.
@@ -58,6 +59,7 @@ public final class BufferedStations implements Stations {
     }
 
     /**
+     * Returns the latitude, in degrees, of the station for the given index.
      * @param id the index of the station.
      * @return the latitude of the station
      * @throws IndexOutOfBoundsException if the index is invalid.
@@ -68,6 +70,7 @@ public final class BufferedStations implements Stations {
     }
 
     /**
+     * Returns the size of the indexed data.
      * @return the size of the indexed data.
      */
     @Override

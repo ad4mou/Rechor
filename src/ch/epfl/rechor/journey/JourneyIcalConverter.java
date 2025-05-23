@@ -14,8 +14,8 @@ import static ch.epfl.rechor.IcalBuilder.Name.*;
 /**
  * represents a converter of a Journey to an Icalendar event
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public final class JourneyIcalConverter {
 
@@ -25,6 +25,7 @@ public final class JourneyIcalConverter {
     /**
      * Converts a given Journey object into an iCalendar event string The method generates an
      * iCalendar format (.ics)
+     *
      * @param journey The journey object containing the details of the trip
      * @return A string in iCalendar format representing the event
      */

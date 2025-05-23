@@ -8,8 +8,8 @@ import java.util.StringJoiner;
 /**
  * represents a JSON document
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public sealed interface Json {
 

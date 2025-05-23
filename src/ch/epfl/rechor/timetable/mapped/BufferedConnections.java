@@ -14,8 +14,8 @@ import static ch.epfl.rechor.timetable.mapped.Structure.field;
 /**
  * represents a flattened connections table
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public final class BufferedConnections implements Connections {
     private static final int DEP_STOP_ID = 0;
@@ -29,8 +29,8 @@ public final class BufferedConnections implements Connections {
 
     /**
      * creates a connections table
-     * @param buffer     the bytes table containing all the data for the connections themselves
-     * @param succBuffer the bytes table containing all the data about the next connection of each
+     * @param buffer     the byte table containing all the data for the connections themselves
+     * @param succBuffer the byte table containing all the data about the next connection of each
      *                   connection
      */
 
@@ -45,6 +45,7 @@ public final class BufferedConnections implements Connections {
     }
 
     /**
+     * Returns the index of the departure stop.
      * @param id the index of the connection.
      * @return the index of the departure stop.
      * @throws IndexOutOfBoundsException if the index is invalid.
@@ -55,6 +56,7 @@ public final class BufferedConnections implements Connections {
     }
 
     /**
+     * Returns the departure time of the given connection
      * @param id the index of the connection.
      * @return the departure time of the given connection
      * @throws IndexOutOfBoundsException if the index is invalid.
@@ -65,6 +67,7 @@ public final class BufferedConnections implements Connections {
     }
 
     /**
+     * Returns the index of the arrival stop of the connection
      * @param id the index of the connection
      * @return the index of the arrival stop of the connection
      * @throws IndexOutOfBoundsException if the index is invalid
@@ -75,6 +78,7 @@ public final class BufferedConnections implements Connections {
     }
 
     /**
+     * Returns the arrival time of the connection
      * @param id the index of the connection
      * @return the arrival time of the connection
      * @throws IndexOutOfBoundsException if the index is invalid
@@ -85,6 +89,7 @@ public final class BufferedConnections implements Connections {
     }
 
     /**
+     * Returns the index of the trip to which the connection belongs
      * @param id the index of the connection.
      * @return the index of the trip to which the connection belongs
      * @throws IndexOutOfBoundsException if the index is invalid.
@@ -95,6 +100,7 @@ public final class BufferedConnections implements Connections {
     }
 
     /**
+     * Returns the position of the given connection within its trip.
      * @param id the index of the connection
      * @return the position of the given connection within its trip.
      * @throws IndexOutOfBoundsException if the index is invalid.
@@ -105,6 +111,7 @@ public final class BufferedConnections implements Connections {
     }
 
     /**
+     * Returns the index of the next connection in the trip.
      * @param id the index of the connection.
      * @return the index of the next connection in the trip.
      * @throws IndexOutOfBoundsException if the index is invalid.
@@ -115,6 +122,7 @@ public final class BufferedConnections implements Connections {
     }
 
     /**
+     * Returns the size of the indexed data.
      * @return the size of the indexed data.
      */
     @Override

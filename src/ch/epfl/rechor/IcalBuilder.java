@@ -10,8 +10,8 @@ import java.util.List;
 /**
  * class to create Icalendar Events
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public final class IcalBuilder {
     private final StringBuilder event;
@@ -36,7 +36,8 @@ public final class IcalBuilder {
     }
 
     /**
-     * adds an attribute to the event with a string
+     * adds an attribute to the event with a string, returns the event
+     * with this attribute added to it
      *
      * @param name  the name of the attribute
      * @param value the string of the attribute which is folded if its length exceeds 75 characters
@@ -63,7 +64,8 @@ public final class IcalBuilder {
     }
 
     /**
-     * adds an attribute to the event with a date
+     * adds an attribute to the event with a date, returns the event with
+     * this attribute added to it
      *
      * @param name     the name of the attribute
      * @param dateTime the date of that attribute
@@ -79,7 +81,7 @@ public final class IcalBuilder {
     }
 
     /**
-     * Begins a component of the event
+     * Begins a component of the event, returns the event with the component started
      *
      * @param component the component, can be VEVENT or VCALENDAR
      * @return the event with the component started
@@ -94,7 +96,7 @@ public final class IcalBuilder {
     }
 
     /**
-     * ends the last component to have been started
+     * ends the last component to have been started, returns the event with the last component ended
      *
      * @return the event with the last component ended
      */
@@ -110,7 +112,7 @@ public final class IcalBuilder {
     }
 
     /**
-     * builds the event
+     * builds the event, returns the event as a string in iCalendar format
      *
      * @return the event as a string in iCalendar format
      */

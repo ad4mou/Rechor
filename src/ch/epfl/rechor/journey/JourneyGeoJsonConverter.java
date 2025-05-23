@@ -7,8 +7,8 @@ import java.util.*;
 /**
  * represents a tool to convert a Journey to a GeoJSON document
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public final class JourneyGeoJsonConverter {
 

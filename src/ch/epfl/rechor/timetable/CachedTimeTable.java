@@ -5,8 +5,8 @@ import java.time.LocalDate;
 /**
  * Represents a timetable that caches data to avoid redundant loading
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public final class CachedTimeTable implements TimeTable{
     private final TimeTable underlyingTimeTable;
@@ -23,6 +23,7 @@ public final class CachedTimeTable implements TimeTable{
     }
 
     /**
+     * Returns the Stations indexed at the given time.
      * @return the Stations indexed at the given time.
      */
     @Override
@@ -31,6 +32,7 @@ public final class CachedTimeTable implements TimeTable{
     }
 
     /**
+     * Returns the indexed aliases of stations at the given time
      * @return the indexed aliases of stations at the given time
      */
     @Override
@@ -39,6 +41,7 @@ public final class CachedTimeTable implements TimeTable{
     }
 
     /**
+     * Returns the indexed platforms indexed at the given time.
      * @return the indexed platforms indexed at the given time.
      */
     @Override
@@ -47,6 +50,7 @@ public final class CachedTimeTable implements TimeTable{
     }
 
     /**
+     * Returns true if the given index is a station index, false otherwise.
      * @param stopId the stop index to check
      * @return true if the given index is a station index, false otherwise.
      */
@@ -56,6 +60,7 @@ public final class CachedTimeTable implements TimeTable{
     }
 
     /**
+     * Returns the indexed routes at the given time
      * @return the indexed routes at the given time
      */
     @Override
@@ -64,6 +69,7 @@ public final class CachedTimeTable implements TimeTable{
     }
 
     /**
+     * Returns the indexed transfers indexed at the given time
      * @return the indexed transfers indexed at the given time
      */
     @Override
@@ -72,6 +78,7 @@ public final class CachedTimeTable implements TimeTable{
     }
 
     /**
+     * Returns the active trips on the given date.
      * @param newDate the date for which active trips are requested.
      * @return the active trips on the given date.
      */
@@ -86,6 +93,7 @@ public final class CachedTimeTable implements TimeTable{
     }
 
     /**
+     * Returns the active connections on the given date
      * @param newDate the date for which active connections are requested.
      * @return the active connections on the given date
      */

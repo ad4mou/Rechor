@@ -24,8 +24,8 @@ import static java.nio.charset.StandardCharsets.ISO_8859_1;
  * @param routes         the different routes
  * @param transfers      all the transfers
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public record FileTimeTable(Path directory, List<String> stringTable, Stations stations,
                             StationAliases stationAliases, Platforms platforms, Routes routes,
@@ -63,6 +63,7 @@ public record FileTimeTable(Path directory, List<String> stringTable, Stations s
     }
 
     /**
+     * Returns a byteBuffer containing the bytes in the given file
      * @param directory the directory in which the file is
      * @param filename  the name of the file
      * @return a byteBuffer containing the bytes in the given file
@@ -77,6 +78,7 @@ public record FileTimeTable(Path directory, List<String> stringTable, Stations s
     }
 
     /**
+     * Returns the active trips on the given date.
      * @param date the date for which active trips are requested.
      * @return the active trips on the given date.
      */
@@ -94,6 +96,7 @@ public record FileTimeTable(Path directory, List<String> stringTable, Stations s
     }
 
     /**
+     * Returns the active connections on the given date
      * @param date the date for which active connections are requested.
      * @return the active connections on the given date
      */

@@ -13,8 +13,8 @@ import static ch.epfl.rechor.journey.PackedCriteria.*;
  *
  * @param timetable the timetable containing all the data
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public record Router(TimeTable timetable) {
 
@@ -82,7 +82,8 @@ public record Router(TimeTable timetable) {
             depId = timetable.stationId(connections.depStopId(connection));
             stationFront = profile.forStation(depId);
             if ((stationFront != null)
-                    && stationFront.fullyDominates(front, connections.depMins(connection))) continue;
+                    && stationFront.fullyDominates(front, connections.depMins(connection)))
+                                                                                        continue;
 
             //Updating the stations' Pareto Fronts
             arrivingAt = transfers.arrivingAt(depId);

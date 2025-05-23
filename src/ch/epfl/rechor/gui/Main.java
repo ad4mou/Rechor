@@ -38,11 +38,11 @@ public final class Main extends Application {
 
     /**
      * Starts the JavaFX application by setting up the user interface and data.
-     * This method initializes the timetable, router, and UI components. These results are then
+     * This method initialises the timetable, router, and UI components. These results are then
      * displayed in summary and detail views.
      *
      * @param primaryStage the main window of the application
-     * @throws Exception if an error occurs during initialization
+     * @throws Exception if an error occurs during initialisation
      */
     @Override
     public void start(Stage primaryStage) throws Exception {

@@ -5,50 +5,65 @@ import java.time.LocalDate;
 /**
  * represents public transport at a given time
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public interface TimeTable {
 
     /**
-     * return the Stations indexed at the given time.
+     * returns the Stations indexed at the given time.
+     *
      * @return the Stations indexed at the given time.
      */
     Stations stations();
 
     /**
+     * returns the indexed aliases of stations at the given time
+     *
      * @return the indexed aliases of stations at the given time
      */
     StationAliases stationAliases();
 
     /**
+     * returns the indexed platforms indexed at the given time.
+     *
      * @return the indexed platforms indexed at the given time.
      */
     Platforms platforms();
 
     /**
-     * @return the indexed routes  at the given time
+     * returns the indexed routes at the given time
+     *
+     * @return the indexed routes at the given time
      */
     Routes routes();
 
     /**
+     * returns the indexed transfers indexed at the given time
+     *
      * @return the indexed transfers indexed at the given time
      */
     Transfers transfers();
 
     /**
+     * returns the active trips on the given date.
+     *
      * @param date the date for which active trips are requested.
      * @return the active trips on the given date.
      */
     Trips tripsFor(LocalDate date);
 
     /**
+     * returns the active connections on the given date
+     *
      * @param date the date for which active connections are requested.
      * @return the active connections on the given date
      */
     Connections connectionsFor(LocalDate date);
 
     /**
+     * returns true if the given index is a station index, false otherwise.
+     *
      * @param stopId the stop index to check
      * @return true if the given index is a station index, false otherwise.
      */
@@ -57,6 +72,8 @@ public interface TimeTable {
     }
 
     /**
+     * returns true if the given index is a platform index, false otherwise.
+     *
      * @param stopId the stop index to check
      * @return true if the given index is a platform index, false otherwise.
      */
@@ -66,6 +83,8 @@ public interface TimeTable {
     }
 
     /**
+     * returns the corresponding station index
+     *
      * @param stopId the stop index
      * @return the corresponding station index
      */
@@ -78,6 +97,8 @@ public interface TimeTable {
     }
 
     /**
+     * returns the platform name if the stop is a platform, or null if it is a station
+     *
      * @param stopId the stop index
      * @return the platform name if the stop is a platform, or null if it is a station
      */

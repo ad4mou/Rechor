@@ -14,8 +14,8 @@ import static ch.epfl.rechor.timetable.mapped.Structure.field;
 /**
  * represents flattened transfers table
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public final class BufferedTransfers implements Transfers {
     private static final int DEP_STATION_ID = 0;
@@ -59,6 +59,7 @@ public final class BufferedTransfers implements Transfers {
     }
 
     /**
+     * Returns the index of the departure station for the given transfer
      * @param id the index of the transfer.
      * @return the index of the departure station for the given transfer
      * @throws IndexOutOfBoundsException if the index is invalid.
@@ -69,6 +70,7 @@ public final class BufferedTransfers implements Transfers {
     }
 
     /**
+     * Returns the number of minutes of the transfer.
      * @param id the index of the transfer.
      * @return the number of minutes of the transfer.
      * @throws IndexOutOfBoundsException if the index is invalid.
@@ -79,6 +81,8 @@ public final class BufferedTransfers implements Transfers {
     }
 
     /**
+     * Returns the packed interval of all changes indexes of which the given station is the
+     * destination
      * @param stationId the index of the arrival station.
      * @return the packed interval of all changes indexes of which the given station is the
      * destination
@@ -90,6 +94,7 @@ public final class BufferedTransfers implements Transfers {
     }
 
     /**
+     * Returns the number of minutes between the departure and arrival stations.
      * @param depStationId the index of the departure station.
      * @param arrStationId the index of the arrival station.
      * @return the number of minutes between the departure and arrival stations.
@@ -108,6 +113,7 @@ public final class BufferedTransfers implements Transfers {
     }
 
     /**
+     * Returns the size of the indexed data.
      * @return the size of the indexed data.
      */
     @Override

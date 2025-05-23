@@ -9,8 +9,6 @@ import javafx.beans.binding.Bindings;
 import javafx.beans.value.ObservableBooleanValue;
 import javafx.beans.value.ObservableValue;
 import javafx.geometry.Bounds;
-import javafx.geometry.Pos;
-import javafx.geometry.VPos;
 import javafx.scene.Node;
 import javafx.scene.control.Accordion;
 import javafx.scene.control.Button;
@@ -44,8 +42,8 @@ import static ch.epfl.rechor.journey.JourneyIcalConverter.*;
  *
  * @param rootNode the node at the root of DetailUI's the scene graph
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public record DetailUI(Node rootNode) {
     private static final double ICON_SIZE = 31;
@@ -102,8 +100,6 @@ public record DetailUI(Node rootNode) {
         HBox hBox = withId(new HBox(), "buttons");
         addAll(mainVBox, stepsStackPane, hBox);
 
-        //TODO Pourquoi cette ligne ?
-        hBox.setAlignment(Pos.CENTER);
 
         scrollPane.setContent(stackPane);
         //Setting the visibility of the "Aucun Voyage" Text and the journey details pane
@@ -136,15 +132,13 @@ public record DetailUI(Node rootNode) {
                                                                                     depPlatform);
 
                         //Line 2
-                        ImageView vehicleIcon = new ImageView(VehicleIcons.iconFor(transport.vehicle()));
+                        ImageView vehicleIcon = new ImageView(VehicleIcons
+                                                                .iconFor(transport.vehicle()));
                         vehicleIcon.setFitWidth(ICON_SIZE);
                         vehicleIcon.setFitHeight(ICON_SIZE);
 
                         Text destination = new Text(formatRouteDestination(transport));
                         stepsGridPane.add(vehicleIcon, 0, currentRow);
-
-                        //TODO Pourquoi cette ligne ?
-                        GridPane.setValignment(vehicleIcon, VPos.CENTER); // optional, for alignment
                         stepsGridPane.add(destination, 2, currentRow++, 2, 1);
 
                         //  Making the intermediate stops accordion
@@ -160,16 +154,11 @@ public record DetailUI(Node rootNode) {
                                 grid.addRow(i, arrivalTime, departureTime, stationName);
                             }
 
-                            //TODO Pourquoi ces ligne ?
-                            grid.setVgap(0);  // No vertical gap between rows
-                            grid.setHgap(0);  // No horizontal gap between columns
-
                             String stops = intStops.size() == 1 ? " arrêt, " : " arrêts, ";
                             TitledPane titledPane = new TitledPane(intStops.size() + stops +
                                                     formatDuration(transport.duration()), grid);
                             Accordion accordion = new Accordion(titledPane);
-                            stepsGridPane.add(accordion, 2, currentRow++,
-                                                                        2, 1);
+                            stepsGridPane.add(accordion, 2, currentRow++, 2, 1);
                         }
 
                         // arrival
@@ -202,8 +191,8 @@ public record DetailUI(Node rootNode) {
                 fileChooser.setInitialFileName("voyage_"+ journey.depTime().toLocalDate() +".ics");
                 File selectedFile = fileChooser.showSaveDialog(null);
                 if (selectedFile != null) try {
-                        Files.writeString(selectedFile.toPath(), toIcalendar(journey));
-                    } catch (IOException ignored) {}
+                    Files.writeString(selectedFile.toPath(), toIcalendar(journey));
+                } catch (IOException ignored){}
             });
             addAll(hBox, mapButton, calendarButton);
         });

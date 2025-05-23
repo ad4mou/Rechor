@@ -3,13 +3,15 @@ package ch.epfl.rechor.timetable;
 /**
  * represents indexed transfers
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public interface Transfers extends Indexed {
 
 
     /**
+     * returns the index of the departure station for the given transfer
+     *
      * @param id the index of the transfer.
      * @return the index of the departure station for the given transfer
      * @throws IndexOutOfBoundsException if the index is invalid.
@@ -17,13 +19,18 @@ public interface Transfers extends Indexed {
     int depStationId(int id);
 
     /**
+     * returns the duration of the transfer.
+     *
      * @param id the index of the transfer.
-     * @return the number of minutes of the transfer.
+     * @return the duration of the transfer.
      * @throws IndexOutOfBoundsException if the index is invalid.
      */
     int minutes(int id);
 
     /**
+     * returns the packed interval of all changes indexes of which the given station is the
+     * destination
+     *
      * @param stationId the index of the arrival station.
      * @return the packed interval of all changes indexes of which the given station is the
      * destination
@@ -32,6 +39,8 @@ public interface Transfers extends Indexed {
     int arrivingAt(int stationId);
 
     /**
+     * returns the number of minutes between the departure and arrival stations.
+     *
      * @param depStationId the index of the departure station.
      * @param arrStationId the index of the arrival station.
      * @return the number of minutes between the departure and arrival stations.

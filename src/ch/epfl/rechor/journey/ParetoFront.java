@@ -9,14 +9,14 @@ import java.util.function.LongConsumer;
 import static ch.epfl.rechor.journey.PackedCriteria.*;
 
 /**
- * Represents a Pareto Front of optimization criteria
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * Represents a Pareto Front of optimisation criteria
+ *
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public final class ParetoFront {
     public static final ParetoFront EMPTY = new ParetoFront(new long[0]);
     private final long[] front;
-
 
     /**
      * Constructor of ParetoFront
@@ -27,6 +27,8 @@ public final class ParetoFront {
     }
 
     /**
+     * returns the size of the Pareto Front
+     *
      * @return the size of the Pareto Front
      */
     public int size() {
@@ -34,6 +36,8 @@ public final class ParetoFront {
     }
 
     /**
+     * returns the criteria in the Pareto Front that has these values
+     *
      * @param arrMins arrival Minutes
      * @param changes number of changes
      * @return the criteria in the Pareto Front that has these values
@@ -49,6 +53,7 @@ public final class ParetoFront {
 
     /**
      * makes all the criteria of the front do a given action
+     *
      * @param action the action to do
      */
     public void forEach(LongConsumer action) {
@@ -58,6 +63,8 @@ public final class ParetoFront {
     }
 
     /**
+     * returns the front and all its criteria in string format
+     *
      * @return the front and all its criteria in string format
      */
     @Override
@@ -143,6 +150,8 @@ public final class ParetoFront {
         }
 
         /**
+         * returns true if the front is empty and false otherwise
+         *
          * @return true if the front is empty and false otherwise
          */
         public boolean isEmpty() {
@@ -150,6 +159,8 @@ public final class ParetoFront {
         }
 
         /**
+         * returns the front builder with all the criteria removed
+         *
          * @return the front builder with all the criteria removed
          */
         public Builder clear() {
@@ -217,10 +228,12 @@ public final class ParetoFront {
         }
 
         /**
+         * return the Builder with a criteria that has the given values added to it
+         *
          * @param arrMins the arrival minutes
          * @param changes the changes during the trip
          * @param payload the useful data
-         * @return the Builder a criteria that has the given values added to it
+         * @return the Builder with a criteria that has the given values added to it
          */
         public Builder add(int arrMins, int changes, int payload) {
             add(pack(arrMins, changes, payload));
@@ -228,6 +241,8 @@ public final class ParetoFront {
         }
 
         /**
+         * return the Builder with all the criteria of the given Builder added to it
+         *
          * @param that another Builder
          * @return the Builder with all the criteria of the given Builder added to it
          */
@@ -237,9 +252,12 @@ public final class ParetoFront {
         }
 
         /**
+         * returns True if at least a criteria dominates all the other Builder's criteria with
+         *          * the given departure minutes and False otherwise
+         *
          * @param that    another Builder
          * @param depMins departure minutes
-         * @return True if at least a criteria dominates all the other Builder's criterias with
+         * @return True if at least a criteria dominates all the other Builder's criteria with
          * the given departure minutes and False otherwise
          */
         public boolean fullyDominates(Builder that, int depMins) {
@@ -271,6 +289,7 @@ public final class ParetoFront {
         }
 
         /**
+         * returns the built Pareto Front
          *
          * @return the built Pareto Front
          */
@@ -284,6 +303,8 @@ public final class ParetoFront {
         }
 
         /**
+         * returns the Builder and all its criteria in string format
+         *
          * @return the Builder and all its criteria in string format
          */
         public String toString() {

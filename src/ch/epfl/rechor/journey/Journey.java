@@ -15,8 +15,8 @@ import static ch.epfl.rechor.Preconditions.*;
  *
  * @param legs the different steps taken during the journey
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public record Journey(List<Leg> legs) {
 

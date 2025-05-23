@@ -12,8 +12,8 @@ import static ch.epfl.rechor.Preconditions.*;
  * @param longitude    the longitude of the stop
  * @param latitude     the latitude of the stop
  *
- * @author: Adam Damou (391907)
- * @author: Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public record Stop(String name, String platformName, double longitude, double latitude) {
 
