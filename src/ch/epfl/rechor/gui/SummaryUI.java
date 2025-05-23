@@ -26,7 +26,7 @@ import static ch.epfl.rechor.gui.JavaFXUtils.*;
 import static ch.epfl.rechor.FormatterFr.*;
 
 /**
- * It summarizes an array of journeys. It displays the journeys in a
+ * It summarises an array of journeys. It displays the journeys in a
  * ListView using JourneyListCell
  *
  * @param rootNode         the root node of the summary UI

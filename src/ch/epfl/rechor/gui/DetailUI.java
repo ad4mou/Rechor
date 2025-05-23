@@ -22,9 +22,11 @@ import javafx.scene.text.Text;
 import javafx.scene.image.ImageView;
 import javafx.stage.FileChooser;
 
+import javax.print.URIException;
 import java.awt.*;
 import java.io.File;
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.nio.file.Files;
@@ -133,7 +135,7 @@ public record DetailUI(Node rootNode) {
 
                         //Line 2
                         ImageView vehicleIcon = new ImageView(VehicleIcons
-                                                                .iconFor(transport.vehicle()));
+                                                                    .iconFor(transport.vehicle()));
                         vehicleIcon.setFitWidth(ICON_SIZE);
                         vehicleIcon.setFitHeight(ICON_SIZE);
 
@@ -180,7 +182,12 @@ public record DetailUI(Node rootNode) {
                     Desktop.getDesktop().browse(new URI("https", "umap.osm.ch",
                             "/fr/map", "data=" + toGeoJson(journey), null));
                 }
-                 catch (IOException | URISyntaxException ignored) {}
+                 catch (IOException exception) {
+                    throw new UncheckedIOException(exception);
+                 }
+                catch (URISyntaxException exception){
+                    throw new RuntimeException();
+                }
             });
             Button calendarButton = new Button("Calendrier");
             calendarButton.setOnAction(e -> {
@@ -192,7 +199,9 @@ public record DetailUI(Node rootNode) {
                 File selectedFile = fileChooser.showSaveDialog(null);
                 if (selectedFile != null) try {
                     Files.writeString(selectedFile.toPath(), toIcalendar(journey));
-                } catch (IOException ignored){}
+                } catch (IOException exception){
+                    throw new UncheckedIOException(exception);
+                }
             });
             addAll(hBox, mapButton, calendarButton);
         });
