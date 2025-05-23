@@ -1,6 +1,5 @@
 package ch.epfl.rechor.gui;
 
-
 import ch.epfl.rechor.journey.Journey;
 import ch.epfl.rechor.journey.Journey.Leg;
 import ch.epfl.rechor.journey.Journey.Leg.*;
@@ -47,7 +46,6 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
      */
     public static SummaryUI create(ObservableValue<List<Journey>> journeysO,
                                                             ObservableValue<LocalTime> time) {
-
         ListView<Journey> view = withSheets(new ListView<>(), "summary.css");
         view.setCellFactory(j -> new JourneyListCell());
 
@@ -56,13 +54,12 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
             selectForTime(time.getValue(), journeys, view);
         });
         time.subscribe( t -> selectForTime(t, journeysO.getValue(), view));
-
         return new SummaryUI(view, view.getSelectionModel().selectedItemProperty());
 
     }
     /**
      * @see ListCell
-     * A ListCell for displaying journeys objects in a array view.
+     * A ListCell for displaying journeys objects in a list view.
      * It has departure and arrival times, vehicle type of the first leg, route, journey duration,
      * and graphically represents transfers using circles along a horizontal line placed in a way to
      * show the chronological order
@@ -82,22 +79,18 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
         public JourneyListCell(){
             //left
             borderPane.setLeft(dep);
-
             //top
             imageView.setFitHeight(20);
             imageView.setFitWidth(20);
             HBox routeHbox = withClass(new HBox(), "route");
             addAll(routeHbox, imageView, direction);
             borderPane.setTop(routeHbox);
-
             //Top
             HBox durationHbox = withClass(new HBox(), "duration");
             add(durationHbox, duration);
             borderPane.setBottom(durationHbox);
-
             //Right
             borderPane.setRight(arr);
-
             //Center
             Pane pane = new Pane() {
                 @Override
@@ -117,9 +110,9 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
 
                     double lineY = line.getStartY();
                     Circle depCircle = withClass(new Circle(line.getStartX(), lineY, 3),
-                            "dep-arr");
+                                                                            "dep-arr");
                     Circle arrCircle = withClass(new Circle(line.getEndX(), lineY, 3),
-                            "dep-arr");
+                                                                            "dep-arr");
                     Group group = new Group();
                     group.getChildren().addAll(circles);
                     group.getChildren().addAll(depCircle, arrCircle);
@@ -130,7 +123,8 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
         }
 
         /**
-         * Updates the content of this ListCell
+         * Updates the content of the ListCell
+         *
          * @param journey the journey to display
          * @param empty   whether this cell should be empty
          */

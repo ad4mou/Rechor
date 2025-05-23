@@ -2,7 +2,6 @@ package ch.epfl.rechor.journey;
 
 import ch.epfl.rechor.Bits32_24_8;
 import ch.epfl.rechor.timetable.*;
-
 import java.time.LocalDate;
 import java.util.Arrays;
 
@@ -11,6 +10,7 @@ import static ch.epfl.rechor.journey.PackedCriteria.*;
 
 /**
  * represents an object that can calculate all the optimal journeys to reach a certain destination
+ *
  * @param timetable the timetable containing all the data
  *
  * @author: Adam Damou (391907)
@@ -19,6 +19,9 @@ import static ch.epfl.rechor.journey.PackedCriteria.*;
 public record Router(TimeTable timetable) {
 
     /**
+     * returns the profile of all optimal journeys to reach the given destination at the given date
+     * uses the CSA Algorithm
+     *
      * @param date the date of all the optimal journeys, i.e. the date of the profile
      * @param arrStationId the arrival station id
      * @return the profile of all optimal journeys to reach the given destination at the given date
@@ -30,10 +33,11 @@ public record Router(TimeTable timetable) {
         Transfers transfers = timetable.transfers();
 
         final int size = timetable.connectionsFor(date).size();
+
+        //making a list of all the transfers and their durations to go to the arrival station
         int[] walkTime = new int[timetable.stations().size()];
         Arrays.fill(walkTime, -1);
         int arrivingAt = transfers.arrivingAt(arrStationId);
-
         for (int i = startInclusive(arrivingAt); i < endExclusive(arrivingAt); i++)
             walkTime[transfers.depStationId(i)] = transfers.minutes(i);
 
@@ -59,7 +63,6 @@ public record Router(TimeTable timetable) {
             tripId = connections.tripId(connection);
             tripFront = profile.forTrip(tripId);
             if (tripFront != null)  front.addAll(tripFront);
-
 
             //Option 3
             stationFront = profile.forStation(arrId);

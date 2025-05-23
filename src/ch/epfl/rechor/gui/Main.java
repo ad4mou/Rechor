@@ -18,7 +18,7 @@ import java.time.LocalDate;
 import java.util.*;
 
 /**
- * This class launches the JavaFX application
+ * This class launches the ReCHor application
  *
  * @author Adam Damou (391907)
  * @author Sacha Barnave-Gaffney (391280)
@@ -49,7 +49,6 @@ public final class Main extends Application {
         TimeTable timetable = FileTimeTable.in(Path.of(TIMETABLE_FILENAME));
         Router router = new Router(timetable);
 
-        //Creation des listes de stations
         Stations stations = timetable.stations();
         List<String> stationNames = new ArrayList<>();
         StationAliases aliases = timetable.stationAliases();
@@ -67,7 +66,6 @@ public final class Main extends Application {
         borderPane.setTop(query.rootNode());
 
         SplitPane splitPane = new SplitPane();
-
 
         ObservableValue<String> dep = query.depStopO();
         ObservableValue<String> arr = query.arrStopO();

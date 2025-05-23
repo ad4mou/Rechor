@@ -1,7 +1,7 @@
 package ch.epfl.rechor;
 
 /**
- * Preconditions has a single method that helps simplify readablity when chechking for an excpetion.
+ * Preconditions has a single method that helps simplify readablity when chechking for an excpetion
  *	@author:      Adam Damou (391907)
  *  @author: Sacha Barnave-Gaffney (391280)
  */

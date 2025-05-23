@@ -26,10 +26,11 @@ public final class FormatterFr {
     /**
      * private constructor to make it impossible to instantiate this class
      */
-    private FormatterFr() {
-    }
+    private FormatterFr() {}
 
     /**
+     * returns the duration in hours and minutes with spaces and units
+     *
      * @param duration the duration to format
      * @return the duration in hours and minutes with spaces and units
      */
@@ -43,6 +44,8 @@ public final class FormatterFr {
     }
 
     /**
+     * returns the date with just hours and minutes in format "16h30"
+     *
      * @param dateTime the date to format
      * @return the date with just hours and minutes in format "16h30"
      */
@@ -51,6 +54,8 @@ public final class FormatterFr {
     }
 
     /**
+     * returns the platform name formatted for example "voie 1"
+     *
      * @param stop the Transport station
      * @return the platform name formatted for example "voie 1"
      */
@@ -63,6 +68,8 @@ public final class FormatterFr {
     }
 
     /**
+     * returns the Foot Leg type and duration formatted
+     *
      * @param footLeg is a walk to take another transport
      * @return the Foot Leg type and duration formatted
      */
@@ -76,6 +83,8 @@ public final class FormatterFr {
     }
 
     /**
+     * returns the time and stop name of the departure and arrival stops, formatted.
+     *
      * @param leg a transport journey
      * @return for the departure and arrival, time and stop name formatted
      */
@@ -102,6 +111,8 @@ public final class FormatterFr {
     }
 
     /**
+     * returns the Destination of the current transport formatted
+     *
      * @param transportLeg a transport journey
      * @return the Destination of the current transport formatted
      */

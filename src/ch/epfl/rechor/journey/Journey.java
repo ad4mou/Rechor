@@ -12,6 +12,7 @@ import static ch.epfl.rechor.Preconditions.*;
 
 /**
  * class to represent a journey to go from one place to another
+ *
  * @param legs the different steps taken during the journey
  *
  * @author: Adam Damou (391907)
@@ -20,6 +21,7 @@ import static ch.epfl.rechor.Preconditions.*;
 public record Journey(List<Leg> legs) {
 
     /**
+     * returns the departure stop of a leg
      * @return the departure stop of a leg
      */
     public Stop depStop() {
@@ -27,6 +29,7 @@ public record Journey(List<Leg> legs) {
     }
 
     /**
+     * returns the arrival stop of a leg
      * @return the arrival stop of a leg
      */
     public Stop arrStop() {
@@ -34,6 +37,7 @@ public record Journey(List<Leg> legs) {
     }
 
     /**
+     * returns the departure time of a leg
      * @return the departure time of a leg
      */
     public LocalDateTime depTime() {
@@ -41,6 +45,7 @@ public record Journey(List<Leg> legs) {
     }
 
     /**
+     * returns arrival time of a leg
      * @return arrival time of a leg
      */
     public LocalDateTime arrTime() {
@@ -48,6 +53,7 @@ public record Journey(List<Leg> legs) {
     }
 
     /**
+     * returns the duration of a leg
      * @return the duration of a leg
      */
     public Duration duration() {
@@ -55,36 +61,42 @@ public record Journey(List<Leg> legs) {
     }
 
     /**
-     * interface to represent a step of the journey, it can be using transports of walking
+     * interface to represent a step of the journey, it can be using transports or walking
      */
     public sealed interface Leg {
 
         /**
+         * returns the departure stop of a leg
          * @return the departure stop of a leg
          */
         Stop depStop();
 
         /**
+         * returns the departure time of a leg
          * @return the departure time of a leg
          */
         LocalDateTime depTime();
 
         /**
+         * returns the arrival stop of a leg
          * @return the arrival stop of a leg
          */
         Stop arrStop();
 
         /**
+         * returns arrival time of a leg
          * @return arrival time of a leg
          */
         LocalDateTime arrTime();
 
         /**
+         * returns the intermediate stops of a leg
          * @return the intermediate stops of a leg
          */
         List<IntermediateStop> intermediateStops();
 
         /**
+         * returns the duration of a leg
          * @return the duration of a leg
          */
         default Duration duration() {
@@ -92,7 +104,7 @@ public record Journey(List<Leg> legs) {
         }
 
         /**
-         * To know if a Leg is Transport of Foot
+         * To know if a Leg is Transport of Foot, returns True for Transport and False for Foot
          *
          * @return True for Transport and False for Foot
          */
@@ -151,9 +163,6 @@ public record Journey(List<Leg> legs) {
 
             }
 
-            /**
-             * To know if a Leg is Transport of Foot
-             */
             @Override
             public boolean legType() {
                 return true;
@@ -188,16 +197,13 @@ public record Journey(List<Leg> legs) {
             }
 
             /**
-             * @return an empty array because a Foot Leg never has intermediate stops
+             * @return an empty list because a Foot Leg never has intermediate stops
              */
             @Override
             public List<IntermediateStop> intermediateStops() {
                 return Collections.emptyList();
             }
 
-            /**
-             * To know if a Leg is Transport of Foot
-             */
             @Override
             public boolean legType() {
                 return false;

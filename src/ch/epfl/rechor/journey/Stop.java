@@ -4,9 +4,9 @@ package ch.epfl.rechor.journey;
 import java.util.Objects;
 import static ch.epfl.rechor.Preconditions.*;
 
-
 /**
  * class to represent a Transport Stop of a Journey
+ *
  * @param name         the name of the stop
  * @param platformName the name of the platform
  * @param longitude    the longitude of the stop

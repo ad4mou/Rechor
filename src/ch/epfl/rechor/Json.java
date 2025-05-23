@@ -18,6 +18,8 @@ public sealed interface Json {
      * @param array the array of JSON data to convert
      */
     record JArray(List<Json> array) implements Json{
+
+
         @Override
         public String toString() {
             StringJoiner stringJoiner = new StringJoiner(",","[","]");
@@ -31,6 +33,10 @@ public sealed interface Json {
      * @param map the map associating JSON Data with String to convert to JSON
      */
     record JObject(Map<Json, String> map) implements Json{
+        /**
+         * Returns a string representation of the object.
+         * @return  a string representation of the object.
+         */
         @Override
         public String toString() {
             StringJoiner stringJoiner = new StringJoiner(",","{","}");
@@ -39,11 +45,16 @@ public sealed interface Json {
         }
     }
 
+
     /**
      * represents a JSON String
      * @param stringJson the String to convert to JSON
      */
     record JString(String stringJson) implements Json{
+        /**
+         * Returns a string representation of the object.
+         * @return  a string representation of the object.
+         */
         @Override
         public String toString() {
             return "\"" + stringJson + "\"";
@@ -55,6 +66,10 @@ public sealed interface Json {
      * @param doubleJson the double number ton convert to JSON
      */
     record JNumber(double doubleJson) implements Json{
+        /**
+         * Returns a string representation of the object.
+         * @return  a string representation of the object.
+         */
         @Override
         public String toString() {
             return String.valueOf(doubleJson);

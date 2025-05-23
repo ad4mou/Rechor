@@ -2,7 +2,6 @@ package ch.epfl.rechor.journey;
 
 import ch.epfl.rechor.Json;
 import ch.epfl.rechor.Json.*;
-
 import java.util.*;
 
 /**
@@ -20,11 +19,12 @@ public final class JourneyGeoJsonConverter {
     }
 
     /**
+     * returns the journey as a string in format GeoJSON.
+     *
      * @param journey the journey to convert
      * @return the journey as a string in format GeoJSON
      */
     public static String toGeoJson(Journey journey) {
-
 
         List<Json> coordinates = journey.legs().stream().flatMap(leg -> {
                     List<Json> legCoordinates = new ArrayList<>();
@@ -48,10 +48,12 @@ public final class JourneyGeoJsonConverter {
         map.put(coords, array.toString());
         JObject object = new JObject(map);
 
-        return object.toString().replaceAll("\\s+", "");
+        return object.toString().replaceAll("\\s+", ""); //removing whitespaces
     }
 
     /**
+     * returns the position of the stop as a JArray containing its latitude and longitude
+     *
      * @param stop a stop
      * @return the position of the stop as a JArray containing its latitude and longitude
      */

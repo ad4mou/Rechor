@@ -19,7 +19,7 @@ import java.time.temporal.ChronoField;
 /**
  * A record representing the user interface component for querying journeys.
  * This UI allows users to input departure and arrival stops, select a date,
- * and enter a time.
+ * and enter a time
  *
  * @param rootNode the root Node of the query UI
  * @param depStopO the observable value for the departure stop
@@ -75,7 +75,6 @@ public record QueryUI(Node rootNode, ObservableValue<String> depStopO,
             depStop.setTo(arrStop.textfield().getText());
             arrStop.setTo(s);
         });
-
         addAll(hBox1, dep, depStop.textfield(), swap, arr, arrStop.textfield());
 
         Label date = new Label("Date\u202f:");

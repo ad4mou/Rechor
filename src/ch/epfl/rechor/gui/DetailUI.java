@@ -50,11 +50,15 @@ import static ch.epfl.rechor.journey.JourneyIcalConverter.*;
 public record DetailUI(Node rootNode) {
     private static final double ICON_SIZE = 31;
     private static final double CIRCLE_RADIUS = 3;
+
     /**
+     * creates the DetailUI Interface of the given observable journey
+     *
      * @param journeyO the journey to show
      * @return a scene graph of DetailUI showing the given journey
      */
     public static DetailUI create(ObservableValue<Journey> journeyO) {
+
         //Creation of JavaFX layout
         ScrollPane scrollPane = withSheetsAndId(new ScrollPane(),
                                         "detail.css", "detail");
@@ -62,9 +66,9 @@ public record DetailUI(Node rootNode) {
         scrollPane.setContent(stackPane);
         VBox mainVBox = new VBox();
         add(stackPane, mainVBox);
-        // if there is no journey
-        VBox noJourneyVBox = withId(new VBox(), "no-journey");
 
+        // The text for when there is no journey
+        VBox noJourneyVBox = withId(new VBox(), "no-journey");
         Text noJourneyText = new Text("Aucun voyage");
 
         add(noJourneyVBox, noJourneyText);
@@ -98,12 +102,17 @@ public record DetailUI(Node rootNode) {
         HBox hBox = withId(new HBox(), "buttons");
         addAll(mainVBox, stepsStackPane, hBox);
 
+        //TODO Pourquoi cette ligne ?
         hBox.setAlignment(Pos.CENTER);
+
         scrollPane.setContent(stackPane);
+        //Setting the visibility of the "Aucun Voyage" Text and the journey details pane
         ObservableBooleanValue hasJourney = Bindings.createBooleanBinding(
                                     () -> journeyO.getValue() != null, journeyO);
         noJourneyVBox.visibleProperty().bind(Bindings.not(hasJourney));
         mainVBox.visibleProperty().bind(hasJourney);
+
+        //Updating the view following the journey changes
         journeyO.subscribe(journey -> {
             stepsGridPane.getChildren().clear();
             hBox.getChildren().clear();
@@ -116,7 +125,7 @@ public record DetailUI(Node rootNode) {
                                                                 currentRow++, 2, 1);
                     case Transport transport -> {
                         //Line 1
-                        Text depTime = withClass(new Text(formatTime(transport.depTime())),
+                        Text depTime = withClass(new Text( formatTime(transport.depTime())),
                                                                             "departure");
                         Circle depCircle = new Circle(CIRCLE_RADIUS);
                         Stop stop = transport.depStop();
@@ -133,14 +142,15 @@ public record DetailUI(Node rootNode) {
 
                         Text destination = new Text(formatRouteDestination(transport));
                         stepsGridPane.add(vehicleIcon, 0, currentRow);
+
+                        //TODO Pourquoi cette ligne ?
                         GridPane.setValignment(vehicleIcon, VPos.CENTER); // optional, for alignment
                         stepsGridPane.add(destination, 2, currentRow++, 2, 1);
 
-                        //  intermediate stops
+                        //  Making the intermediate stops accordion
                         List<IntermediateStop> intStops = transport.intermediateStops();
                         if (!intStops.isEmpty()) {
                             GridPane.setRowSpan(vehicleIcon, 2);
-
                             GridPane grid = withClass(new GridPane(), "intermediate-stops");
                             for (int i = 0; i < intStops.size(); i++) {
                                 IntermediateStop intStop = intStops.get(i);
@@ -150,7 +160,7 @@ public record DetailUI(Node rootNode) {
                                 grid.addRow(i, arrivalTime, departureTime, stationName);
                             }
 
-                            // are these really necessary ? TODO
+                            //TODO Pourquoi ces ligne ?
                             grid.setVgap(0);  // No vertical gap between rows
                             grid.setHgap(0);  // No horizontal gap between columns
 
@@ -174,7 +184,7 @@ public record DetailUI(Node rootNode) {
                     }
                 }
             }
-            //Creating the map button
+            //Creating the buttons
             Button mapButton = new Button("Carte");
             mapButton.setOnAction(e -> {
                 try {

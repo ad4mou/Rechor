@@ -17,6 +17,7 @@ public final class StopIndex {
 
     /**
      * Constructor of a StopIndex
+     *
      * @param stops   the indexed array of station names
      * @param aliases a map associating aliases of stops to their main stop name
      */
@@ -26,9 +27,11 @@ public final class StopIndex {
     }
 
     /**
+     * returns a list of the stops that match the query, sorted by descending relevance
+     *
      * @param query a query entered to search for a stop
      * @param max   the max number of names to return
-     * @return an array of the stops that match the query, sorted by descending relevance
+     * @return a list of the stops that match the query, sorted by descending relevance
      */
     public List<String> stopsMatching(String query, int max) {
 
