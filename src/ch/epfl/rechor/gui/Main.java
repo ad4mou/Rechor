@@ -24,7 +24,7 @@ import java.util.*;
  * @author Sacha Barnave-Gaffney (391280)
  */
 public final class Main extends Application {
-    public static final String TIMETABLE_FILENAME = "timetable";
+    public static final String TIMETABLE_FILENAME = "timetable-19";
     private Profile profile;
 
     /**
@@ -54,6 +54,7 @@ public final class Main extends Application {
         StationAliases aliases = timetable.stationAliases();
         Map<String, String> map = new TreeMap<>();
 
+        //Making the list of stationNames and the aliases map for the StopIndex
         for (int i = 0; i < stations.size(); i++) {
             stationNames.add(stations.name(i));
         }
@@ -71,6 +72,7 @@ public final class Main extends Application {
         ObservableValue<String> arr = query.arrStopO();
         ObservableValue<LocalDate> date = query.dateO();
 
+        //Creating the list of journeys, it depends on the departure, the arrival and the date
         ObservableValue<List<Journey>> journeysO = Bindings.createObjectBinding(
                 () -> {
                     LocalDate dateValue = date.getValue();

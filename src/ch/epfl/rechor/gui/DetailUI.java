@@ -58,7 +58,7 @@ public record DetailUI(Node rootNode) {
      */
     public static DetailUI create(ObservableValue<Journey> journeyO) {
 
-        //Creation of JavaFX layout
+        //Creation of the JavaFX layout
         ScrollPane scrollPane = withSheetsAndId(new ScrollPane(),
                                         "detail.css", "detail");
         StackPane stackPane = new StackPane();
@@ -76,8 +76,10 @@ public record DetailUI(Node rootNode) {
         // StackPane for annotations and legs
         StackPane stepsStackPane = new StackPane();
         Pane pane = withId(new Pane(), "annotations");
+
+        //this map stores the circles to create red lines linking them
         Map<Circle, Circle> connections = new HashMap<>();
-        //Making the steps GripPane
+        //Making the steps GripPane to represent the legs of the journey
         GridPane stepsGridPane = withId(
                 new GridPane() {
                     @Override
@@ -103,6 +105,7 @@ public record DetailUI(Node rootNode) {
 
 
         scrollPane.setContent(stackPane);
+
         //Setting the visibility of the "Aucun Voyage" Text and the journey details pane
         ObservableBooleanValue hasJourney = Bindings.createBooleanBinding(
                                     () -> journeyO.getValue() != null, journeyO);
@@ -121,7 +124,7 @@ public record DetailUI(Node rootNode) {
                     case Foot foot -> stepsGridPane.add(new Text(formatLeg(foot)), 2,
                                                                 currentRow++, 2, 1);
                     case Transport transport -> {
-                        //Line 1
+                        //Line 1 showing the departure
                         Text depTime = withClass(new Text( formatTime(transport.depTime())),
                                                                             "departure");
                         Circle depCircle = new Circle(CIRCLE_RADIUS);
@@ -132,7 +135,7 @@ public record DetailUI(Node rootNode) {
                         stepsGridPane.addRow(currentRow++, depTime, depCircle, depStation,
                                                                                     depPlatform);
 
-                        //Line 2
+                        //Line 2 showing the vehicle and destination
                         ImageView vehicleIcon = new ImageView(VehicleIcons
                                                                     .iconFor(transport.vehicle()));
                         vehicleIcon.setFitWidth(ICON_SIZE);
@@ -142,7 +145,7 @@ public record DetailUI(Node rootNode) {
                         stepsGridPane.add(vehicleIcon, 0, currentRow);
                         stepsGridPane.add(destination, 2, currentRow++, 2, 1);
 
-                        //  Making the intermediate stops accordion
+                        // Line 3 showing the intermediate stops accordion (if there are any)
                         List<IntermediateStop> intStops = transport.intermediateStops();
                         if (!intStops.isEmpty()) {
                             GridPane.setRowSpan(vehicleIcon, 2);
@@ -161,8 +164,7 @@ public record DetailUI(Node rootNode) {
                             Accordion accordion = new Accordion(titledPane);
                             stepsGridPane.add(accordion, 2, currentRow++, 2, 1);
                         }
-
-                        // arrival
+                        // Line 4 showing the arrival
                         Text arrTime = new Text(formatTime(transport.arrTime()));
                         Circle arrCircle = new Circle(CIRCLE_RADIUS);
                         Stop arrStop = transport.arrStop();
@@ -174,37 +176,42 @@ public record DetailUI(Node rootNode) {
                     }
                 }
             }
-            //Creating the buttons
-            Button mapButton = new Button("Carte");
-            mapButton.setOnAction(e -> {
-                try {
-                    Desktop.getDesktop().browse(new URI("https", "umap.osm.ch",
-                            "/fr/map", "data=" + toGeoJson(journey), null));
-                }
-                 catch (IOException exception) {
-                    throw new UncheckedIOException(exception);
-                 }
-                catch (URISyntaxException exception){
-                    throw new RuntimeException();
-                }
-            });
-            Button calendarButton = new Button("Calendrier");
-            calendarButton.setOnAction(e -> {
-                FileChooser fileChooser = new FileChooser();
-                fileChooser.setTitle("iCalendar");
-                fileChooser.getExtensionFilters().add(
-                        new FileChooser.ExtensionFilter("iCalendar", "*.ics"));
-                fileChooser.setInitialFileName("voyage_"+ journey.depTime().toLocalDate() +".ics");
-                File selectedFile = fileChooser.showSaveDialog(null);
-                if (selectedFile != null) try {
-                    Files.writeString(selectedFile.toPath(), toIcalendar(journey));
-                } catch (IOException exception){
-                    throw new UncheckedIOException(exception);
-                }
-            });
-            addAll(hBox, mapButton, calendarButton);
+            addAll(hBox, mapButton(journey), calendarButton(journey));
         });
         return new DetailUI(scrollPane);
     }
 
+    private static Button calendarButton(Journey journey) {
+        Button calendarButton = new Button("Calendrier");
+        calendarButton.setOnAction(e -> {
+            FileChooser fileChooser = new FileChooser();
+            fileChooser.setTitle("iCalendar");
+            fileChooser.getExtensionFilters().add(
+                    new FileChooser.ExtensionFilter("iCalendar", "*.ics"));
+            fileChooser.setInitialFileName("voyage_"+ journey.depTime().toLocalDate() +".ics");
+            File selectedFile = fileChooser.showSaveDialog(null);
+            if (selectedFile != null) try {
+                Files.writeString(selectedFile.toPath(), toIcalendar(journey));
+            } catch (IOException exception){
+                throw new UncheckedIOException(exception);
+            }
+        });
+        return calendarButton;
+    }
+    private static Button mapButton(Journey journey) {
+        Button mapButton = new Button("Carte");
+        mapButton.setOnAction(e -> {
+            try {
+                Desktop.getDesktop().browse(new URI("https", "umap.osm.ch", "/fr/map",
+                                                        "data=" + toGeoJson(journey), null));
+            }
+             catch (IOException exception) {
+                throw new UncheckedIOException(exception);
+             }
+            catch (URISyntaxException exception){
+                throw new RuntimeException();
+            }
+        });
+        return mapButton;
+    }
 }

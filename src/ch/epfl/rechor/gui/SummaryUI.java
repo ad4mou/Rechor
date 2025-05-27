@@ -19,6 +19,7 @@ import javafx.scene.shape.Line;
 import javafx.scene.text.Text;
 
 import java.time.Duration;
+import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -49,10 +50,12 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
         ListView<Journey> listView = withSheets(new ListView<>(), "summary.css");
         listView.setCellFactory(j -> new JourneyListCell());
 
+        //Updating following the journey list changes
         journeysO.subscribe((List<Journey> journeys) -> {
             listView.getItems().setAll(journeys);
             selectForTime(time.getValue(), journeys, listView);
         });
+        //Updating following the time changes
         time.subscribe( t -> selectForTime(t, journeysO.getValue(), listView));
         return new SummaryUI(listView, listView.getSelectionModel().selectedItemProperty());
 
@@ -90,7 +93,7 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
             borderPane.setBottom(durationHbox);
             //Right
             borderPane.setRight(arr);
-            //Center
+            //Center, places all the circles and lines accordingly
             Pane pane = new Pane() {
                 @Override
                 protected void layoutChildren() {
@@ -109,12 +112,17 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
 
                     double lineY = line.getStartY();
                     Circle depCircle = withClass(new Circle(line.getStartX(), lineY, 3),
-                                                                            "dep-arr");
+                                                                                "dep-arr");
                     Circle arrCircle = withClass(new Circle(line.getEndX(), lineY, 3),
                                                                             "dep-arr");
                     Group group = new Group();
-                    group.getChildren().addAll(circles);
-                    group.getChildren().addAll(depCircle, arrCircle);
+                    depCircle.setUserData(0.0);
+                    arrCircle.setUserData(1.0);
+                    circles.add(depCircle);
+                    circles.add(arrCircle);
+//                    group.getChildren().addAll(circles);
+//                    group.getChildren().addAll( arrCircle);
+                    group.getChildren().setAll(circles);
                     addAll(this, line, group);
                 }
             };
@@ -136,6 +144,7 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
                 setGraphic(null);
             }
             else{
+                //Setting all the journey details
                 setGraphic(borderPane);
                 dep.setText(formatTime(journey.depTime()));
                 arr.setText(formatTime(journey.arrTime()));
@@ -150,6 +159,7 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
                 direction.setText(formatRouteDestination(transport));
                 duration.setText(formatDuration(journey.duration()));
 
+                //Calculates the position of the white transfer circles
                 circles.clear();
                 for (int i = 1; i < legs.size() - 1 ; i++) {
                     Leg leg = legs.get(i);
@@ -164,11 +174,14 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
             }
         }
     }
+
+    //Scrolls to the selected time in the UI
     private static void selectForTime(LocalTime time, List<Journey> journeys,
                                       ListView<Journey> view){
         if (time != null) {
             for (int i = 0; i < journeys.size(); i++) {
-                if (!journeys.get(i).depTime().toLocalTime().isBefore(time)) {
+                LocalDate today = journeys.getFirst().arrTime().toLocalDate();
+                if (!journeys.get(i).depTime().isBefore(time.atDate(today))) {
                     view.scrollTo(i);
                     view.getSelectionModel().select(i);
                     return;
