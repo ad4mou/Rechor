@@ -22,7 +22,6 @@ import javafx.scene.text.Text;
 import javafx.scene.image.ImageView;
 import javafx.stage.FileChooser;
 
-import javax.print.URIException;
 import java.awt.*;
 import java.io.File;
 import java.io.IOException;

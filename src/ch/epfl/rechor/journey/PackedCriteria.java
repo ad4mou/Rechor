@@ -153,7 +153,7 @@ public class PackedCriteria {
      * @param criteria The packed criteria
      * @return The packed criteria with an additional change
      */
-    public static long withAdditionalChange(long criteria) {;
+    public static long withAdditionalChange(long criteria) {
         return criteria + (1L << INTEGER_BIT_SIZE);
 
     }

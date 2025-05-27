@@ -29,7 +29,7 @@ public record StopField(TextField textfield, ObservableValue<String> stopO) {
 
     /**
      * Creates a new StopField using the given stop index to provide auto-completion suggestions.
-     * A popup appears showing a array of up to 30 matching stops. The user can navigate the array
+     * A popup appears showing an array of up to 30 matching stops. The user can navigate the array
      * with the up and down arrow keys, and the final selection is stored in stopO.
      *
      * @param stopIndex the @link StopIndex used to retrieve matching stop names
