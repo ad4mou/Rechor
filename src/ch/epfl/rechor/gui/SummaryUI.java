@@ -109,8 +109,7 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
                     for (Circle c : circles) {
                         double factor = (double) c.getUserData();
                         c.setCenterY(line.getStartY());
-                        if (factor == 1.0) c.setCenterX(factor * line.getEndX());
-                        else c.setCenterX(factor * line.getEndX() + PADDING);
+                        c.setCenterX(factor * (line.getEndX() - line.getStartX()) + PADDING);
 
                     }
                     Group group = new Group();

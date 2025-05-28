@@ -24,7 +24,7 @@ import java.util.*;
  * @author Sacha Barnave-Gaffney (391280)
  */
 public final class Main extends Application {
-    public static final String TIMETABLE_FILENAME = "timetable-19";
+    public static final String TIMETABLE_FILENAME = "timetable";
     private Profile profile;
 
     /**
