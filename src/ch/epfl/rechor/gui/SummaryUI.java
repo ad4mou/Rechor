@@ -37,6 +37,7 @@ import static ch.epfl.rechor.FormatterFr.*;
  * @author Sacha Barnave-Gaffney (391280)
  */
 public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO) {
+
     /**
      * Creates a new SummaryUI from an observable array of journeys and a current time.
      * The array view is styled with the "summary.css" stylesheet
@@ -75,6 +76,8 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
         private final Text duration = new Text();
         private final List<Circle> circles = new ArrayList<>();
 
+        private static final int PADDING = 5;
+
         /**
          * Constructs a new JourneyListCell and sets up the layout and styling.
          */
@@ -100,28 +103,17 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
                     super.layoutChildren();
                     getChildren().clear();
                     this.setPrefSize(0, 0);
-
-                    Line line = new Line(5, getHeight() / 2,
-                            getWidth() - 5, getHeight() / 2);
+                    Line line = new Line(PADDING, getHeight() / 2,
+                            getWidth() - PADDING, getHeight() / 2);
                     line.setStrokeWidth(2);
                     for (Circle c : circles) {
                         double factor = (double) c.getUserData();
                         c.setCenterY(line.getStartY());
-                        c.setCenterX(factor * line.getEndX() + 5);
-                    }
+                        if (factor == 1.0) c.setCenterX(factor * line.getEndX());
+                        else c.setCenterX(factor * line.getEndX() + PADDING);
 
-                    double lineY = line.getStartY();
-                    Circle depCircle = withClass(new Circle(line.getStartX(), lineY, 3),
-                                                                                "dep-arr");
-                    Circle arrCircle = withClass(new Circle(line.getEndX(), lineY, 3),
-                                                                            "dep-arr");
+                    }
                     Group group = new Group();
-                    depCircle.setUserData(0.0);
-                    arrCircle.setUserData(1.0);
-                    circles.add(depCircle);
-                    circles.add(arrCircle);
-//                    group.getChildren().addAll(circles);
-//                    group.getChildren().addAll( arrCircle);
                     group.getChildren().setAll(circles);
                     addAll(this, line, group);
                 }
@@ -171,6 +163,12 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
                         circles.add(circle);
                     }
                 }
+                Circle depCircle = withClass(new Circle(3), "dep-arr");
+                Circle arrCircle = withClass(new Circle(3), "dep-arr");
+                depCircle.setUserData(0.0);
+                arrCircle.setUserData(1.0);
+                circles.add(depCircle);
+                circles.add(arrCircle);
             }
         }
     }
