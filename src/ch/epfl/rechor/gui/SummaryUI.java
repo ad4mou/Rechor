@@ -33,8 +33,8 @@ import static ch.epfl.rechor.FormatterFr.*;
  * @param rootNode         the root node of the summary UI
  * @param selectedJourneyO an observable value representing the currently selected journey
  *
- * @author Adam Damou (391907)
- * @author Sacha Barnave-Gaffney (391280)
+ * @author Adam Damou (CIRCLE_RADIUS91907)
+ * @author Sacha Barnave-Gaffney (CIRCLE_RADIUS91280)
  */
 public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO) {
 
@@ -77,6 +77,8 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
         private final List<Circle> circles = new ArrayList<>();
 
         private static final int PADDING = 5;
+        private static final double CIRCLE_RADIUS = 3;
+        public static final String DEP_ARR_STYLE_CLASS = "dep-arr";
 
         /**
          * Constructs a new JourneyListCell and sets up the layout and styling.
@@ -157,13 +159,13 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
                     if (leg instanceof Foot){
                         Duration factor = Duration.between(journey.depTime(), leg.depTime());
                         double div = (double) factor.toMinutes()/ journey.duration().toMinutes();
-                        Circle circle = withClass(new Circle(3), "transfer");
+                        Circle circle = withClass(new Circle(CIRCLE_RADIUS), "transfer");
                         circle.setUserData(div);
                         circles.add(circle);
                     }
                 }
-                Circle depCircle = withClass(new Circle(3), "dep-arr");
-                Circle arrCircle = withClass(new Circle(3), "dep-arr");
+                Circle depCircle = withClass(new Circle(CIRCLE_RADIUS), DEP_ARR_STYLE_CLASS);
+                Circle arrCircle = withClass(new Circle(CIRCLE_RADIUS), DEP_ARR_STYLE_CLASS);
                 depCircle.setUserData(0.0);
                 arrCircle.setUserData(1.0);
                 circles.add(depCircle);

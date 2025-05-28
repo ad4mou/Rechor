@@ -181,6 +181,7 @@ public record DetailUI(Node rootNode) {
         return new DetailUI(scrollPane);
     }
 
+    //Makes the button to save the journey to iCalendar format
     private static Button calendarButton(Journey journey) {
         Button calendarButton = new Button("Calendrier");
         calendarButton.setOnAction(e -> {
@@ -198,6 +199,7 @@ public record DetailUI(Node rootNode) {
         });
         return calendarButton;
     }
+    //Makes the button showing the journey on a map
     private static Button mapButton(Journey journey) {
         Button mapButton = new Button("Carte");
         mapButton.setOnAction(e -> {
