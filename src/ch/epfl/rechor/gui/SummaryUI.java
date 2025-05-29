@@ -33,8 +33,8 @@ import static ch.epfl.rechor.FormatterFr.*;
  * @param rootNode         the root node of the summary UI
  * @param selectedJourneyO an observable value representing the currently selected journey
  *
- * @author Adam Damou (CIRCLE_RADIUS91907)
- * @author Sacha Barnave-Gaffney (CIRCLE_RADIUS91280)
+ * @author Adam Damou (391907)
+ * @author Sacha Barnave-Gaffney (391280)
  */
 public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO) {
 

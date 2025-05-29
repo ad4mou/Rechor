@@ -11,6 +11,8 @@ import java.util.*;
  * @author Sacha Barnave-Gaffney (391280)
  */
 public final class JourneyGeoJsonConverter {
+    private static final Map<Json, String> map = createMap();
+    private static final Json coords = new JString("coordinates");
 
     /**
      * private constructor to prevent instanciation
@@ -25,7 +27,6 @@ public final class JourneyGeoJsonConverter {
      * @return the journey as a string in format GeoJSON
      */
     public static String toGeoJson(Journey journey) {
-
         List<Json> coordinates = journey.legs().stream().flatMap(leg -> {
                     List<Json> legCoordinates = new ArrayList<>();
                     legCoordinates.add(position(leg.depStop()));
@@ -38,13 +39,6 @@ public final class JourneyGeoJsonConverter {
                 .distinct()
                 .toList();
         JArray array = new JArray(coordinates);
-
-        Map<Json, String> map = new HashMap<>();
-        Json type = new JString("type");
-        Json line = new JString("LineString");
-        map.put(type, line.toString());
-
-        Json coords = new JString("coordinates");
         map.put(coords, array.toString());
         JObject object = new JObject(map);
 
@@ -61,5 +55,15 @@ public final class JourneyGeoJsonConverter {
         JNumber longitude = new JNumber(Math.round(stop.longitude() * 100000.0) / 100000.0);
         JNumber latitude = new JNumber(Math.round(stop.latitude() * 100000.0) / 100000.0);
         return new JArray(List.of(longitude, latitude));
+    }
+    /**
+     * Creates the map to create the JObject, adds only the constant part of it
+     */
+    private static Map<Json, String> createMap(){
+        Map<Json, String> map = new HashMap<>();
+        Json type = new JString("type");
+        Json line = new JString("LineString");
+        map.put(type, line.toString());
+        return map;
     }
 }

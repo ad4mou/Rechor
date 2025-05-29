@@ -34,6 +34,7 @@ public record Router(TimeTable timetable) {
 
         final int size = timetable.connectionsFor(date).size();
 
+
         //making a list of all the transfers and their durations to go to the arrival station
         int[] walkTime = new int[timetable.stations().size()];
         Arrays.fill(walkTime, -1);

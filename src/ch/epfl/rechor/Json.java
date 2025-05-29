@@ -18,8 +18,10 @@ public sealed interface Json {
      * @param array the array of JSON data to convert
      */
     record JArray(List<Json> array) implements Json{
-
-
+        /**
+         * Returns a string representation of the object.
+         * @return  a string representation of the object.
+         */
         @Override
         public String toString() {
             StringJoiner stringJoiner = new StringJoiner(",","[","]");
@@ -44,7 +46,6 @@ public sealed interface Json {
             return stringJoiner.toString();
         }
     }
-
 
     /**
      * represents a JSON String

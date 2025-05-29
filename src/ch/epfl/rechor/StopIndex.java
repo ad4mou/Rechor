@@ -4,6 +4,7 @@ import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * represents an index of stops names on which researches can be done
@@ -14,6 +15,7 @@ import java.util.stream.Collectors;
 public final class StopIndex {
     private final List<String> stops;
     private final Map<String, String> aliases;
+    private static final Pattern regularExpression = Pattern.compile("[aceiou]");
 
     /**
      * Constructor of a StopIndex
@@ -36,9 +38,8 @@ public final class StopIndex {
     public List<String> stopsMatching(String query, int max) {
 
         List<String> subqueries = Arrays.asList(query.split("\\s+"));
-        Pattern RE = Pattern.compile("[aceiou]");
         List<Pattern> patterns = subqueries.stream().map(p -> {
-            String s = Arrays.stream(RE.splitWithDelimiters(p, 0))
+            String s = Arrays.stream(regularExpression.splitWithDelimiters(p, 0))
                     .map(x -> switch (x) {
                         case "a" -> "[aáàâä]";
                         case "c" -> "[cç]";
@@ -50,7 +51,7 @@ public final class StopIndex {
                     })
                     .collect(Collectors.joining());
             int flags = p.equals(p.toLowerCase()) ? Pattern.CASE_INSENSITIVE |
-                    Pattern.UNICODE_CASE : 0;
+                                                    Pattern.UNICODE_CASE : 0;
             return Pattern.compile(s, flags);
         }).toList();
 
