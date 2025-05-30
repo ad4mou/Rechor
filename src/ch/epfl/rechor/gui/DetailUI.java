@@ -49,7 +49,6 @@ import static ch.epfl.rechor.journey.JourneyIcalConverter.*;
 public record DetailUI(Node rootNode) {
     private static final double ICON_SIZE = 31;
     private static final double CIRCLE_RADIUS = 3;
-    private static final FileChooser fileChooser = createFileChooser();
 
     /**
      * creates the DetailUI Interface of the given observable journey
@@ -186,6 +185,10 @@ public record DetailUI(Node rootNode) {
     private static Button calendarButton(Journey journey) {
         Button calendarButton = new Button("Calendrier");
         calendarButton.setOnAction(e -> {
+            FileChooser fileChooser = new FileChooser();
+            fileChooser.setTitle("iCalendar");
+            fileChooser.getExtensionFilters().add(
+                    new FileChooser.ExtensionFilter("iCalendar", "*.ics"));
             fileChooser.setInitialFileName("voyage_"+ journey.depTime().toLocalDate() +".ics");
             File selectedFile = fileChooser.showSaveDialog(null);
             if (selectedFile != null) try {
@@ -212,13 +215,5 @@ public record DetailUI(Node rootNode) {
             }
         });
         return mapButton;
-    }
-    //Creates the FileChooser to avoid creating it every time
-    private static FileChooser createFileChooser(){
-        FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("iCalendar");
-        fileChooser.getExtensionFilters().add(
-                        new FileChooser.ExtensionFilter("iCalendar", "*.ics"));
-        return fileChooser;
     }
 }

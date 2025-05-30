@@ -35,14 +35,13 @@ public record QueryUI(Node rootNode, ObservableValue<String> depStopO,
                       ObservableValue<String> arrStopO, ObservableValue<LocalDate> dateO,
                       ObservableValue<LocalTime> timeO) {
 
-    private static final TextFormatter<LocalTime> timeFormatter = new TextFormatter<>(
-            new LocalTimeStringConverter(
+    private static final LocalTimeStringConverter converter = new LocalTimeStringConverter(
                     new DateTimeFormatterBuilder()
                             .appendValue(ChronoField.HOUR_OF_DAY, 2)
                             .appendLiteral(":")
                             .appendValue(ChronoField.MINUTE_OF_HOUR, 2)
                             .toFormatter(),
-                    DateTimeFormatter.ofPattern("H:mm")));
+                    DateTimeFormatter.ofPattern("H:mm"));
 
     /**
      * Creates a new QueryUI based on the given stop index.
@@ -82,6 +81,7 @@ public record QueryUI(Node rootNode, ObservableValue<String> depStopO,
 
         Label hour = new Label("Heure\u202f:");
         TextField time = withId(new TextField(), "time");
+        TextFormatter<LocalTime> timeFormatter = new TextFormatter<>(converter);
         timeFormatter.setValue(LocalTime.now());
         time.setTextFormatter(timeFormatter);
 

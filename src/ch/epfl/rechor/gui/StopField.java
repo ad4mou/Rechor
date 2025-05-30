@@ -73,7 +73,7 @@ public record StopField(TextField textfield, ObservableValue<String> stopO) {
                 textfield.setText(query.get());
             }
         });
-
+        //Making the arrow keys scroll up and down
         textfield.addEventHandler(KeyEvent.KEY_PRESSED, event -> {
             if (event.getCode() == KeyCode.UP){
                 int index = list.getSelectionModel().getSelectedIndex() - 1;
@@ -93,7 +93,6 @@ public record StopField(TextField textfield, ObservableValue<String> stopO) {
             }
 
         });
-        //add results of query
         popup.getContent().add(list);
         return new StopField(textfield, stopO);
 }

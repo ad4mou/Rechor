@@ -14,6 +14,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 import javafx.scene.text.Text;
@@ -108,6 +109,7 @@ public record SummaryUI(Node rootNode, ObservableValue<Journey> selectedJourneyO
                     Line line = new Line(PADDING, getHeight() / 2,
                             getWidth() - PADDING, getHeight() / 2);
                     line.setStrokeWidth(2);
+                    line.setStroke(Color.GRAY);
                     for (Circle c : circles) {
                         double factor = (double) c.getUserData();
                         c.setCenterY(line.getStartY());
