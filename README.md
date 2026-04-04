@@ -38,9 +38,13 @@
   5. Optionally:                                                                                                                                                                        
     - Click Map to visualize the route on uMap
     - Click Export to save the journey as an .ics file                                                                                                                                  
-                  
-                                                                                                                                                                                        
+                                                  
   Course          
 
   CS-108 — Practice of Object-Oriented Programming                                                                                                                                      
   École Polytechnique Fédérale de Lausanne (EPFL)
+
+<img width="1600" height="1242" alt="ReCHor GUI" src="https://github.com/user-attachments/assets/3becdbc9-ab92-4cc9-a4b7-d133008a4ef9" />
+<img width="872" height="485" alt="ReCHor UMAP" src="https://github.com/user-attachments/assets/cb146ff6-9190-434a-9a1e-dc8d3ef56d4d" />
+
+  
